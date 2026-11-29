@@ -1,3 +1,4 @@
+import { Features } from "@/components/sections/Features";
 import { Header } from "@/components/sections/Header";
 import { Hero } from "@/components/sections/Hero";
 import { How } from "@/components/sections/How";
@@ -7,7 +8,6 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 
 /** Phase D·E에서 채울 섹션 자리. id는 헤더 CTA·앵커 이동에 쓴다. */
 const SECTIONS = [
-  { id: "features", label: "Features", step: "D5" },
   { id: "event", label: "Event", step: "E1·E2" },
   { id: "faq", label: "FAQ", step: "D6" },
 ] as const;
@@ -21,6 +21,7 @@ export default function Home() {
         <Hero />
         <Problem />
         <How />
+        <Features />
 
         {SECTIONS.map(({ id, label, step }) => (
           <section

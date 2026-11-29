@@ -2,9 +2,9 @@ import { GazePath } from "@/components/gaze/GazePath";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { findEvent } from "@/lib/events/events";
+import { PLAY_STORE_URL } from "@/lib/links";
 
 const EVENT_ID = "csat-2027-gaze-report";
-const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=camp.visual.cheonjimun";
 
 const formatKstDate = (date: Date) =>
   new Intl.DateTimeFormat("ko-KR", { month: "long", day: "numeric", timeZone: "Asia/Seoul" }).format(date);

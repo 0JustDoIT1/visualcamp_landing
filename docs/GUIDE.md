@@ -366,7 +366,7 @@ src/
 - [x] **D4. How [Claude]** — 3단계(데스크톱 3열 / 모바일 세로). 카메라 안내는 D6 FAQ로 이동
 - [x] **D5. Features [Claude]** — 카드 3개, 다시 물 주기는 3·14·35일 간격을 시각적으로
 - [x] **D6. FAQ [Claude]** — 아코디언 3개, 키보드로 열고 닫기 가능 (`details`/`summary` 같은 내장 요소 우선)
-- [ ] **D7. Footer [Claude]** — 서비스명, 앱 링크, 문의처
+- [x] **D7. Footer [Claude]** — 서비스명, 앱 링크, 문의처(이메일). 외부 링크는 `src/lib/links.ts`에 모은다
 
 각 단계 완료 기준: 375px·768px·1280px 폭에서 확인, `npm run lint`, `npm run typecheck`
 섹션 2~3개마다 `npm run verify` 후 커밋·푸시한다.

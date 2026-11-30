@@ -5,8 +5,8 @@ import { HIDE_UNTIL_SHOWN, RevealOnView } from "@/components/ui/RevealOnView";
 import { SproutDivider } from "@/components/ui/Sprout";
 
 /**
- * 문제 제기. "시간이 부족했다"는 기억을 "같은 문장을 다시 읽고 있었다"로 바꿔,
- * 이해가 끊긴 지점을 찾아 주는 시선추적의 필요로 잇는다.
+ * 문제 제기. "시간이 부족했다"는 기억을 "같은 문장을 다시 읽고 있었다"로 바꾼다.
+ * 해결(다시 읽은 곳을 찾아 연습)은 다음 How 섹션이 맡는다.
  * 예시 문장은 Hero와 같은 지문에서 이어지는 두 문장.
  * 화면에 들어오면 한 번: 둘째 줄 끝에 시선이 멈추고 → 첫째 줄로 되돌아가는 선이 그려지고 → 화살표·첫째 줄 점이 나타난다.
  */
@@ -30,7 +30,7 @@ export function Problem() {
             <RereadLines />
           </RevealOnView>
           <figcaption className="mt-4 text-center text-body text-muted">
-            어디서 되돌아갔는지 알면, 무엇을 연습해야 할지도 보여요.
+            비문학에서 시간이 새는 곳은 어려운 내용보다, 놓친 문장으로 되돌아가는 순간일 수 있어요.
           </figcaption>
         </figure>
       </Container>

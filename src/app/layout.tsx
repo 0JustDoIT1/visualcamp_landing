@@ -30,7 +30,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <link rel="stylesheet" href={PRETENDARD_CSS} crossOrigin="anonymous" />
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      {/* 모바일 하단 고정 CTA(MobileCta)에 본문이 가려지지 않게 하단 여백 */}
+      <body className="flex min-h-full flex-col pb-20 md:pb-0">{children}</body>
     </html>
   );
 }

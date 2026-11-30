@@ -1,45 +1,121 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { Sprout } from "@/components/ui/Sprout";
 
-/** 이만큼 내려가면 배경·경계선을 켠다 (px) */
-const SCROLL_THRESHOLD = 8;
+const NAV_LINKS = [
+  { href: "#how", label: "학습 방식" },
+  { href: "#event", label: "35일 이벤트" },
+  { href: "#faq", label: "FAQ" },
+] as const;
 
-function subscribe(onChange: () => void) {
-  window.addEventListener("scroll", onChange, { passive: true });
-  return () => window.removeEventListener("scroll", onChange);
-}
+const MENU_ID = "mobile-menu";
 
-const getScrolled = () => window.scrollY > SCROLL_THRESHOLD;
-/** 서버 렌더링 때는 맨 위 상태(투명)로 그린다. */
-const getServerScrolled = () => false;
+const NAV_LINK_CLASS =
+  "rounded-control text-body font-medium text-ink transition-colors duration-150 hover:text-leaf-text " +
+  "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-leaf";
 
 /**
- * 고정 헤더. 어디를 읽고 있든 신청 CTA가 보이게 한다.
- * 맨 위에서는 투명해서 Hero와 하나로 보이고, 스크롤하면 배경·경계선이 생겨 아래 내용과 겹쳐도 읽힌다.
+ * 고정 헤더. 데스크톱은 메뉴 + 신청 CTA, 모바일은 햄버거 메뉴(신청은 하단 고정 CTA가 맡는다).
+ * 모바일 메뉴는 링크를 누르거나 Esc를 누르면 닫히고, Esc로 닫으면 포커스를 메뉴 버튼으로 돌려준다.
  */
 export function Header() {
-  const scrolled = useSyncExternalStore(subscribe, getScrolled, getServerScrolled);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen]);
+
+  const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header
-      className={`sticky top-0 z-50 border-b transition-colors duration-200 ${
-        scrolled ? "border-border bg-bg/90 backdrop-blur" : "border-transparent bg-transparent"
-      }`}
-    >
-      <Container className="flex h-16 items-center justify-between">
+    <header className="sticky top-0 z-50 border-b border-border bg-bg/90 backdrop-blur">
+      <Container className="flex h-16 items-center justify-between gap-6">
         <a
           href="#hero"
-          className="rounded-control text-h3 font-bold text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-leaf"
+          onClick={closeMenu}
+          className="inline-flex items-center gap-2 rounded-control text-h3 font-extrabold text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-leaf"
         >
+          <Sprout className="size-7" />
           천지문
         </a>
-        <Button href="#event" size="sm">
-          신청하기
-        </Button>
+
+        {/* 데스크톱 메뉴 */}
+        <nav aria-label="주요 메뉴" className="hidden md:block">
+          <ul className="flex items-center gap-3">
+            {NAV_LINKS.map((link, index) => (
+              <li key={link.href} className="flex items-center gap-3">
+                {index > 0 && (
+                  <span aria-hidden className="text-muted">
+                    ·
+                  </span>
+                )}
+                <a href={link.href} className={NAV_LINK_CLASS}>
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="hidden md:block">
+          <Button href="#event" size="sm">
+            35일 다시 읽기 신청
+          </Button>
+        </div>
+
+        {/* 모바일 메뉴 버튼 */}
+        <button
+          ref={menuButtonRef}
+          type="button"
+          aria-expanded={menuOpen}
+          aria-controls={MENU_ID}
+          aria-label={menuOpen ? "메뉴 닫기" : "메뉴 열기"}
+          onClick={() => setMenuOpen((open) => !open)}
+          className="relative -mr-2 inline-flex size-11 items-center justify-center rounded-control focus-visible:outline-2 focus-visible:outline-leaf md:hidden"
+        >
+          <span aria-hidden className="flex w-6 flex-col gap-1.5">
+            <span
+              className={`h-0.5 rounded-full bg-ink transition-transform duration-200 motion-reduce:transition-none ${menuOpen ? "translate-y-2 rotate-45" : ""}`}
+            />
+            <span className={`h-0.5 rounded-full bg-ink transition-opacity duration-200 ${menuOpen ? "opacity-0" : ""}`} />
+            <span
+              className={`h-0.5 rounded-full bg-ink transition-transform duration-200 motion-reduce:transition-none ${menuOpen ? "-translate-y-2 -rotate-45" : ""}`}
+            />
+          </span>
+        </button>
       </Container>
+
+      {/* 모바일 메뉴 패널 */}
+      <nav
+        id={MENU_ID}
+        aria-label="주요 메뉴"
+        hidden={!menuOpen}
+        className="border-t border-border bg-bg md:hidden"
+      >
+        <Container>
+          <ul className="flex flex-col py-2">
+            {NAV_LINKS.map((link) => (
+              <li key={link.href}>
+                <a href={link.href} onClick={closeMenu} className={`block py-3 ${NAV_LINK_CLASS}`}>
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </nav>
     </header>
   );
 }

@@ -1,138 +1,104 @@
 /**
- * Hero의 지문 목업과 시선 경로.
- * 지문 글자와 시선 표시를 하나의 SVG 좌표계에 그려 화면 폭이 바뀌어도 점이 항상 같은 글자 위에 있게 한다.
- * 애니메이션은 motion-safe에서만 1회 재생하고, 움직임 줄이기 설정이면 완성 상태로 보인다.
+ * Hero의 지문 카드와 시선 흐름.
+ * 지문 글자와 시선 표시를 하나의 SVG 좌표계에 그려 화면 폭이 바뀌어도 표시가 같은 줄에 붙어 있게 한다.
+ * 강조한 줄(다시 읽은 문장) 아래로 시선이 지나간 경로와 멈춘 점을 1회 그리고,
+ * 움직임 줄이기 설정이면 처음부터 완성 상태로 보인다.
  */
 
-/** 자작 지문 (간격 반복 학습). 줄바꿈을 고정하고 textLength로 줄 폭을 맞춘다. */
+/** 실제 기출 지문 앞부분 인용 (출처는 카드 머리와 아래 캡션에 표시) */
+export const PASSAGE_SOURCE = "2013학년도 6월 모의평가 「태양빛의 산란」";
+
 const LINES = [
-  "사람은 새로 배운 내용을 하루가 지나면 절반",
-  "이상 잊는다. 그러나 잊어 갈 무렵 다시 떠올리면",
-  "기억은 이전보다 오래 남는다. 이처럼 간격을",
-  "두고 되살리는 과정을 반복하면, 같은 내용을",
-  "한 번에 오래 공부할 때보다 기억이 단단해진다.",
+  "태양빛은 흰색으로 보이지만 실제로는 다양한",
+  "파장의 가시광선이 혼합되어 나타난 것이다.",
+  "프리즘을 통과시키면 흰색의 가시광선은 파장에",
+  "따라 붉은빛부터 보랏빛까지의 무지갯빛으로",
+  "분해된다.",
 ] as const;
+
+/** 다시 읽은(강조) 줄 */
+const HIGHLIGHT_LINE = 1;
 
 const TEXT_X = 32;
 const TEXT_WIDTH = 456;
-const FIRST_BASELINE = 104;
-const LINE_HEIGHT = 40;
+const FIRST_BASELINE = 112;
+const LINE_HEIGHT = 46;
+/** 마지막 줄은 짧아 자연 폭으로 둔다 */
+const LAST_LINE = LINES.length - 1;
 
-/** 줄 번호(0부터)의 글자 가운데 높이 */
-const midY = (line: number) => FIRST_BASELINE + line * LINE_HEIGHT - 7;
+const baseline = (line: number) => FIRST_BASELINE + line * LINE_HEIGHT;
 
-/**
- * 시선이 멈춘 지점 (읽은 순서). x는 해당 낱말의 가운데, r은 머문 시간에 비례.
- * 5번 "되살리는"에서 오래 머문 뒤 2번 "잊어 갈 무렵"으로 되돌아간다.
- */
-const FIXATIONS = [
-  { x: 210.5, line: 0, r: 6, delay: 0.3 }, // 배운 내용
-  { x: 287.7, line: 1, r: 10, delay: 0.6 }, // 잊어 갈 무렵
-  { x: 268.1, line: 2, r: 6, delay: 0.9 }, // 오래 남는다
-  { x: 453.5, line: 2, r: 8, delay: 1.2 }, // 간격을
-  { x: 131.0, line: 3, r: 13, delay: 1.5 }, // 되살리는 (오래 머묾)
-  { x: 427.5, line: 4, r: 7, delay: 3.1 }, // 단단해진다 (다시 읽은 뒤 계속)
+/** 강조 줄 아래 시선 경로: 물결 곡선 위 멈춘 점 3개 */
+const GAZE_Y = baseline(HIGHLIGHT_LINE) + 16;
+const GAZE_POINTS = [
+  { x: 70, delay: 0.5 },
+  { x: 250, delay: 1.0 },
+  { x: 440, delay: 1.5 },
 ] as const;
-
-const REGRESSION_DELAY = 1.9; // 5번 이후 되돌아감
-const REREAD_DELAY = 2.8; // 2번 지점 다시 읽기
-
-const from = FIXATIONS[4];
-const to = FIXATIONS[1];
-const REGRESSION_PATH = `M ${from.x + 4} ${midY(from.line) - from.r - 2} C ${from.x + 10} ${midY(from.line) - 70}, ${to.x - 90} ${midY(to.line) - 40}, ${to.x - 14} ${midY(to.line) - 12}`;
+const GAZE_PATH = `M ${GAZE_POINTS[0].x} ${GAZE_Y} C 130 ${GAZE_Y + 18}, 190 ${GAZE_Y + 18}, ${GAZE_POINTS[1].x} ${GAZE_Y} S 380 ${GAZE_Y - 18}, ${GAZE_POINTS[2].x} ${GAZE_Y}`;
 
 export function GazePath() {
   return (
-    <figure className="w-full">
-      <svg
-        viewBox="0 0 520 304"
-        role="img"
-        aria-labelledby="gaze-title gaze-desc"
-        className="h-auto w-full"
-      >
-        <title id="gaze-title">지문 위 시선 경로</title>
-        <desc id="gaze-desc">
-          수능 비문학 지문을 읽는 동안 시선이 멈춘 지점이 점으로 표시되고, 넷째 줄 &lsquo;되살리는&rsquo;에서 오래
-          머문 뒤 둘째 줄 &lsquo;잊어 갈 무렵&rsquo;으로 되돌아가 다시 읽는 경로가 곡선으로 그려진 그림.
-        </desc>
+    <svg viewBox="0 0 520 360" role="img" aria-labelledby="gaze-title gaze-desc" className="h-auto w-full">
+      <title id="gaze-title">지문 위 시선 흐름</title>
+      <desc id="gaze-desc">
+        수능 비문학 지문을 읽는 동안 둘째 문장을 다시 읽으며 시선이 머문 지점 세 곳이 점으로, 지나간 경로가
+        곡선으로 표시된 그림. 지문 출처는 {PASSAGE_SOURCE}.
+      </desc>
 
-        <defs>
-          <marker
-            id="gaze-arrow"
-            viewBox="0 0 10 10"
-            refX="6"
-            refY="5"
-            markerWidth="6"
-            markerHeight="6"
-            orient="auto-start-reverse"
-          >
-            <path d="M 0 0 L 10 5 L 0 10 z" className="fill-leaf" />
-          </marker>
-        </defs>
+      {/* 카드 */}
+      <rect x="1" y="1" width="518" height="358" rx="20" className="fill-surface stroke-border" />
 
-        {/* 시험지 카드 */}
-        <rect x="1" y="1" width="518" height="302" rx="16" className="fill-surface stroke-border" />
-        <text x={TEXT_X} y="46" className="fill-muted font-serif text-[13px]">
-          [1~3] 다음 글을 읽고 물음에 답하시오.
+      {/* 카드 머리: 분류 · 출처 / 진행 */}
+      <text x={TEXT_X} y="46" className="fill-muted text-[13px]">
+        비문학 읽기 <tspan className="fill-border">|</tspan> 과학 · 2013 6월 모의평가
+      </text>
+      <text x={TEXT_X + TEXT_WIDTH} y="46" textAnchor="end" className="fill-muted text-[13px]">
+        1 / 3
+      </text>
+      <line x1={TEXT_X} y1="64" x2={TEXT_X + TEXT_WIDTH} y2="64" className="stroke-border" />
+
+      {/* 다시 읽은 줄 강조 */}
+      <rect
+        x={TEXT_X - 10}
+        y={baseline(HIGHLIGHT_LINE) - 26}
+        width={TEXT_WIDTH + 20}
+        height="38"
+        rx="19"
+        className="fill-highlight"
+      />
+
+      {/* 지문 */}
+      {LINES.map((line, i) => (
+        <text
+          key={line}
+          x={TEXT_X}
+          y={baseline(i)}
+          {...(i === LAST_LINE ? {} : { textLength: TEXT_WIDTH, lengthAdjust: "spacing" })}
+          className="fill-ink font-serif text-[19px]"
+        >
+          {line}
         </text>
-        <line x1={TEXT_X} y1="62" x2={TEXT_X + TEXT_WIDTH} y2="62" className="stroke-border" />
+      ))}
 
-        {/* 지문 */}
-        {LINES.map((line, i) => (
-          <text
-            key={line}
-            x={TEXT_X}
-            y={FIRST_BASELINE + i * LINE_HEIGHT}
-            textLength={TEXT_WIDTH}
-            lengthAdjust="spacing"
-            className="fill-ink font-serif text-[19px]"
-          >
-            {line}
-          </text>
-        ))}
-
-        {/* 멈춘 지점 */}
-        {FIXATIONS.map((f) => (
-          <circle
-            key={`${f.x}-${f.line}`}
-            cx={f.x}
-            cy={midY(f.line)}
-            r={f.r}
-            style={{ animationDelay: `${f.delay}s` }}
-            className="origin-center fill-leaf/25 stroke-leaf stroke-[1.5] [transform-box:fill-box] motion-safe:animate-gaze-dot"
-          />
-        ))}
-
-        {/* 되돌아간 경로 */}
-        <path
-          d={REGRESSION_PATH}
-          pathLength={1}
-          strokeDasharray={1}
-          markerEnd="url(#gaze-arrow)"
-          style={{ animationDelay: `${REGRESSION_DELAY}s` }}
-          className="fill-none stroke-leaf stroke-2 motion-safe:animate-gaze-path"
-        />
-
-        {/* 다시 읽은 지점 */}
+      {/* 시선 경로 */}
+      <path
+        d={GAZE_PATH}
+        pathLength={1}
+        strokeDasharray={1}
+        style={{ animationDelay: "0.3s" }}
+        className="fill-none stroke-leaf stroke-2 motion-safe:animate-gaze-path"
+      />
+      {GAZE_POINTS.map((p) => (
         <circle
-          cx={to.x}
-          cy={midY(to.line)}
-          r={to.r + 7}
-          style={{ animationDelay: `${REREAD_DELAY}s` }}
-          className="origin-center fill-none stroke-leaf stroke-[1.5] [transform-box:fill-box] motion-safe:animate-gaze-dot"
+          key={p.x}
+          cx={p.x}
+          cy={GAZE_Y}
+          r="6"
+          style={{ animationDelay: `${p.delay}s` }}
+          className="origin-center fill-leaf stroke-surface stroke-2 [transform-box:fill-box] motion-safe:animate-gaze-dot"
         />
-      </svg>
-
-      <figcaption className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-caption text-muted">
-        <span className="inline-flex items-center gap-2">
-          <span aria-hidden className="size-3 rounded-full border-[1.5px] border-leaf bg-leaf/25" />
-          시선이 멈춘 곳 (클수록 오래)
-        </span>
-        <span className="inline-flex items-center gap-2">
-          <span aria-hidden className="h-0.5 w-5 bg-leaf" />
-          앞 문장으로 되돌아간 경로
-        </span>
-      </figcaption>
-    </figure>
+      ))}
+    </svg>
   );
 }

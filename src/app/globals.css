@@ -23,7 +23,7 @@
   --color-highlight: #eef5d5; /* 지문 강조 줄 */
 
   /* 타입 스케일: 375px~1280px 사이에서 자연스럽게 커진다 */
-  --text-display: clamp(2rem, 1.48rem + 2.21vw, 3.25rem); /* 32 → 52px, Hero */
+  --text-display: clamp(2rem, 1.69rem + 1.33vw, 2.75rem); /* 32 → 44px, Hero (2열에서 두 줄에 들어가는 크기) */
   --text-display--line-height: 1.3;
   --text-display--font-weight: 800;
   --text-h2: clamp(1.625rem, 1.37rem + 1.1vw, 2.25rem); /* 26 → 36px, 섹션 제목 */

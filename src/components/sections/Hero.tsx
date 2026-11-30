@@ -1,52 +1,65 @@
-import { GazePath } from "@/components/gaze/GazePath";
+import { GazePath, PASSAGE_SOURCE } from "@/components/gaze/GazePath";
+import { ReportCard, TodayCard } from "@/components/gaze/LearningCards";
 import { Button } from "@/components/ui/Button";
+import { Chip } from "@/components/ui/Chip";
 import { Container } from "@/components/ui/Container";
-import { findEvent } from "@/lib/events/events";
+import { Leaves } from "@/components/ui/Leaves";
+import { Sprout } from "@/components/ui/Sprout";
 import { PLAY_STORE_URL } from "@/lib/links";
 
-const EVENT_ID = "csat-2027-gaze-report";
-
-const formatKstDate = (date: Date) =>
-  new Intl.DateTimeFormat("ko-KR", { month: "long", day: "numeric", timeZone: "Asia/Seoul" }).format(date);
-
-/** 신청 기간 표시. 마감은 미포함이라 마감 1ms 전 날짜(마지막 신청 가능일)를 보여 준다. */
-function formatPeriod() {
-  const event = findEvent(EVENT_ID);
-  if (!event) return null;
-  const lastDay = new Date(event.closesAt.getTime() - 1);
-  return `${formatKstDate(event.opensAt)} – ${formatKstDate(lastDay)}`;
-}
+const HIGHLIGHTS = ["하루 3개 지문", "읽기 흐름 분석", "나만의 리포트"] as const;
 
 /**
- * 첫 화면. 왼쪽은 메시지와 신청 CTA, 오른쪽은 지문 위 시선 경로(증거).
- * 모바일은 카피 → 목업 순서의 세로 배치.
+ * 첫 화면. 왼쪽은 무엇인지(칩·제목)와 무엇을 하라는지(CTA), 오른쪽은 증거(지문 위 시선 흐름 + 앱 화면 카드).
+ * 지문 카드는 오른쪽 칸 폭을 다 쓰고(글자 크기 유지), 학습·리포트 카드는 그 아래 두 칸.
+ * 제목이 두 줄에 들어가도록 2열은 1280px 이상에서만, 그 미만은 카피 → 그림 순으로 쌓는다.
  */
 export function Hero() {
-  const period = formatPeriod();
-
   return (
-    <section id="hero" aria-labelledby="hero-title" className="scroll-mt-16 py-section">
-      <Container className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+    <section id="hero" aria-labelledby="hero-title" className="relative scroll-mt-16 overflow-hidden py-section">
+      <Leaves corner="top-right" />
+      <Leaves corner="bottom-left" />
+
+      <Container className="relative grid items-center gap-12 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] xl:gap-10">
         <div>
-          <p className="text-caption font-semibold text-leaf-text">2027 수능 비문학, 35일 다시 읽기</p>
-          <h1 id="hero-title" className="mt-4 text-display text-ink">
+          <Chip>시선추적 기반 국어 비문학 학습 앱</Chip>
+          <h1 id="hero-title" className="mt-6 text-display text-ink">
             올해 수능 비문학,
             <br />
             당신의 눈은 어디서 멈췄을까.
           </h1>
-          <p className="mt-6 max-w-xl text-body-lg text-muted">
-            내가 다시 읽은 문장과 약한 유형을 시선으로 확인하고, 35일 동안 다시 읽어 보세요.
-          </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <p className="mt-5 text-body-lg text-muted">읽은 정답만이 아니라, 지문을 읽는 흐름까지.</p>
+
+          <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
             <Button href="#event">35일 다시 읽기 신청</Button>
             <Button href={PLAY_STORE_URL} variant="link" target="_blank" rel="noopener noreferrer">
-              앱 살펴보기
+              앱 살펴보기 <span aria-hidden>↗</span>
             </Button>
           </div>
-          {period && <p className="mt-4 text-caption text-muted">신청 기간 {period}</p>}
+
+          <ul className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-1 text-caption text-muted">
+            <li aria-hidden>
+              <Sprout className="size-5" />
+            </li>
+            {HIGHLIGHTS.map((item, index) => (
+              <li key={item} className="flex items-center gap-3">
+                {index > 0 && <span aria-hidden>·</span>}
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <GazePath />
+        <div className="flex min-w-0 flex-col gap-4">
+          <figure>
+            <GazePath />
+            <figcaption className="mt-2 text-[12px] text-muted">지문 출처: {PASSAGE_SOURCE}</figcaption>
+          </figure>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <TodayCard />
+            <ReportCard />
+          </div>
+        </div>
       </Container>
     </section>
   );

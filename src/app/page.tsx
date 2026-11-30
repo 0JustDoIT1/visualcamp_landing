@@ -4,6 +4,7 @@ import { Footer } from "@/components/sections/Footer";
 import { Header } from "@/components/sections/Header";
 import { Hero } from "@/components/sections/Hero";
 import { How } from "@/components/sections/How";
+import { MobileCta } from "@/components/sections/MobileCta";
 import { Problem } from "@/components/sections/Problem";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -41,6 +42,7 @@ export default function Home() {
       </main>
 
       <Footer />
+      <MobileCta />
     </>
   );
 }

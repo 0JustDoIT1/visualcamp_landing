@@ -1,4 +1,4 @@
-import { GazePath, PASSAGE_SOURCE } from "@/components/gaze/GazePath";
+import { GazeReplay } from "@/components/gaze/GazeReplay";
 import { ReportCard, TodayCard } from "@/components/gaze/LearningCards";
 import { Button } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
@@ -51,10 +51,7 @@ export function Hero() {
         </div>
 
         <div className="flex min-w-0 flex-col gap-4">
-          <figure>
-            <GazePath />
-            <figcaption className="mt-2 text-[12px] text-muted">지문 출처: {PASSAGE_SOURCE}</figcaption>
-          </figure>
+          <GazeReplay />
           <div className="grid gap-4 sm:grid-cols-2">
             <TodayCard />
             <ReportCard />

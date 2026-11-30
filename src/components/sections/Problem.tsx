@@ -1,4 +1,4 @@
-import { PASSAGE_SOURCE } from "@/components/gaze/GazePath";
+import { PASSAGE_SOURCE } from "@/components/gaze/gaze-data";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SproutDivider } from "@/components/ui/Sprout";

@@ -44,9 +44,10 @@
   /* 간격: 기본 4px 단위(--spacing)는 Tailwind 기본값 그대로, 섹션 사이만 통일 */
   --spacing-section: clamp(4rem, 2.55rem + 6.19vw, 7.5rem); /* 64 → 120px */
 
-  /* 모션: Hero 시선 경로 1회 재생 (motion-safe에서만 쓴다) */
+  /* 모션: Hero 시선 재생 (motion-safe에서만 쓴다) */
   --animate-gaze-dot: gaze-dot 0.45s ease-out both;
   --animate-gaze-path: gaze-path 0.9s ease-in-out both;
+  --animate-gaze-fade: gaze-fade 0.3s ease-out both;
 
   @keyframes gaze-dot {
     from {
@@ -56,6 +57,15 @@
     to {
       opacity: 1;
       transform: scale(1);
+    }
+  }
+
+  @keyframes gaze-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
     }
   }
 

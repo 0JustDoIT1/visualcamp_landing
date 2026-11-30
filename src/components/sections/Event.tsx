@@ -26,7 +26,7 @@ const STEPS: Step[] = [
     label: "STEP 1 · 신청 즉시",
     aside: (
       <span className="rounded-chip border border-leaf px-3 py-1 text-caption font-semibold text-leaf-text">
-        새로운 리포트 제안
+        처음 공개
       </span>
     ),
     icon: <BookIcon />,
@@ -80,7 +80,6 @@ export function Event() {
                 <span className="font-normal">{period}</span>
               </Chip>
             )}
-            <Chip>신청부터 참여까지 무료</Chip>
           </div>
 
           <ol className="relative mt-10">
@@ -121,18 +120,11 @@ export function Event() {
           id="apply"
           className="self-start rounded-card border border-border bg-surface p-6 shadow-[0_12px_32px_-20px_rgb(19_35_63/0.35)] md:p-8"
         >
-          <h3 className="border-l-4 border-leaf pl-3 text-h2 text-ink">수능 비문학 다시 읽기 신청</h3>
+          <h3 className="border-l-4 border-leaf pl-3 text-h2 text-ink">무료 신청</h3>
           <ApplicationForm eventId={EVENT_ID} period={period} />
         </div>
       </Container>
 
-      <Container className="relative mt-12">
-        <p className="flex items-center justify-center gap-4 text-center text-body text-ink">
-          <span aria-hidden className="hidden h-px w-24 bg-leaf/40 md:block" />
-          신청 후 올해 수능 지문과 시선 리포트를 바로 확인할 수 있어요.
-          <span aria-hidden className="hidden h-px w-24 bg-leaf/40 md:block" />
-        </p>
-      </Container>
     </section>
   );
 }

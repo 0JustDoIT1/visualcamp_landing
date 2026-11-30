@@ -67,7 +67,8 @@ export function Features() {
         </ul>
 
         <div className="mt-10 flex justify-center lg:justify-end">
-          <Button href={PLAY_STORE_URL} variant="dark" target="_blank" rel="noopener noreferrer">
+          {/* 신청(주 CTA)과 겨루지 않게 보조 링크로 */}
+          <Button href={PLAY_STORE_URL} variant="link" target="_blank" rel="noopener noreferrer">
             나의 읽기 흐름, 천지문에서 보기 <span aria-hidden>↗</span>
           </Button>
         </div>

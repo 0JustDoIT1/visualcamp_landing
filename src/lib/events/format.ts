@@ -12,6 +12,11 @@ export function formatDotDate(date: Date): string {
   return `${get("year")}.${get("month")}.${get("day")}`;
 }
 
+/** KST 기준 "1월 4일" 형식 (첫 화면처럼 짧게 알릴 때) */
+export function formatMonthDay(date: Date): string {
+  return new Intl.DateTimeFormat("ko-KR", { month: "long", day: "numeric", timeZone: "Asia/Seoul" }).format(date);
+}
+
 /** 마감은 미포함이라, 화면에는 마감 1ms 전 날짜(마지막 신청 가능일)를 보여 준다. */
 export function lastOpenDay(event: EventDefinition): Date {
   return new Date(event.closesAt.getTime() - 1);

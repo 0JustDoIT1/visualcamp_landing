@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Noto_Serif_KR } from "next/font/google";
 import { Toaster } from "sonner";
 import { Sprout } from "@/components/ui/Sprout";
@@ -19,11 +19,45 @@ const notoSerifKr = Noto_Serif_KR({
 const PRETENDARD_CSS =
   "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css";
 
-/** 상세 메타데이터(Open Graph, favicon)는 F2에서 추가한다. */
+const TITLE = "2027 수능 비문학, 35일 다시 읽기 | 천지문";
+const DESCRIPTION =
+  "올해 수능 비문학, 당신의 눈은 어디서 멈췄을까. 시선추적 리포트로 내 읽기를 확인하고 35일 동안 다시 읽어 보세요.";
+
+/**
+ * 공유 미리보기·대표 주소에 쓰는 사이트 주소. 주소를 코드에 적지 않고 Vercel이 넣어 주는 프로덕션 도메인을 쓴다.
+ * 로컬·CI에서는 localhost (미리보기 이미지는 배포된 주소에서만 의미가 있다).
+ */
+const SITE_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : "http://localhost:3000";
+
+/**
+ * 링크가 카카오톡·메신저로 퍼질 때 보이는 미리보기가 첫인상이라, 제목·설명·이미지를 페이지 첫 화면과 같은 말로 맞춘다.
+ * 아이콘(icon.svg·favicon.ico·apple-icon.png)과 미리보기 이미지(opengraph-image.png)는 app/ 파일 규칙으로 자동 연결된다.
+ */
 export const metadata: Metadata = {
-  title: "2027 수능 비문학, 35일 다시 읽기 | 천지문",
-  description:
-    "올해 수능 비문학, 당신의 눈은 어디서 멈췄을까. 시선추적 리포트로 내 읽기를 확인하고 35일 동안 다시 읽어 보세요.",
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "ko_KR",
+    siteName: "천지문",
+    url: "/",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
+};
+
+/** 모바일 브라우저 주소창 색을 페이지 배경(bg 토큰)과 맞춘다. */
+export const viewport: Viewport = {
+  themeColor: "#f8f6f0",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

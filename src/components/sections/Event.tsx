@@ -54,7 +54,7 @@ export function Event() {
   const period = event ? formatApplyPeriod(event) : null;
 
   return (
-    <section id="event" aria-labelledby="event-title" className="relative scroll-mt-16 overflow-hidden pb-section">
+    <section id="event" aria-labelledby="event-title" className="relative overflow-hidden pb-section">
       <Leaves corner="top-left" />
       <Leaves corner="top-right" />
 
@@ -118,7 +118,7 @@ export function Event() {
         {/* 신청 폼. 헤더·Hero·CTA 띠·모바일 하단 버튼의 신청 CTA가 이 위치(#apply)로 바로 온다. */}
         <div
           id="apply"
-          className="scroll-mt-20 self-start rounded-card border border-border bg-surface p-6 shadow-[0_12px_32px_-20px_rgb(19_35_63/0.35)] md:p-8"
+          className="self-start rounded-card border border-border bg-surface p-6 shadow-[0_12px_32px_-20px_rgb(19_35_63/0.35)] md:p-8"
         >
           <h3 className="border-l-4 border-leaf pl-3 text-h2 text-ink">35일 다시 읽기 신청</h3>
           <ApplicationForm eventId={EVENT_ID} period={period} />

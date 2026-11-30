@@ -12,7 +12,7 @@ import { PLAY_STORE_URL } from "@/lib/links";
  */
 export function Hero() {
   return (
-    <section id="hero" aria-labelledby="hero-title" className="relative scroll-mt-16 overflow-hidden py-section">
+    <section id="hero" aria-labelledby="hero-title" className="relative overflow-hidden py-section">
       <Leaves corner="top-right" />
       <Leaves corner="bottom-left" />
 

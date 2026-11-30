@@ -99,6 +99,18 @@
 /* 메뉴·신청 버튼으로 섹션 이동 시 부드럽게 (움직임 줄이기면 바로 이동) */
 html {
   scroll-behavior: smooth;
+  /*
+   * 고정 영역만큼 스크롤 기준을 비워, 앵커 이동·키보드 포커스 이동 시 대상이 가려지지 않게 한다 (WCAG 2.4.11).
+   * 위: sticky 헤더 64px + 포커스 링 여유 8px. 아래(768px 미만): 하단 고정 CTA 73px + 여유.
+   */
+  scroll-padding-top: 4.5rem;
+  scroll-padding-bottom: 5.5rem;
+}
+
+@media (width >= 48rem) {
+  html {
+    scroll-padding-bottom: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

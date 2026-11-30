@@ -30,7 +30,7 @@ const FEATURES: { title: string; description: string; visual: ReactNode }[] = [
  */
 export function Features() {
   return (
-    <section id="features" aria-labelledby="features-title" className="scroll-mt-16 pb-section">
+    <section id="features" aria-labelledby="features-title" className="pb-section">
       <Container>
         <SproutDivider className="mb-12" />
         {/* 시안처럼 섹션 제목을 화면에 두지 않고, 카드 제목이 내용을 말한다. 구조상 제목은 스크린리더용. */}

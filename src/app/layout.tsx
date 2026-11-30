@@ -31,7 +31,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <link rel="stylesheet" href={PRETENDARD_CSS} crossOrigin="anonymous" />
       </head>
       {/* 모바일 하단 고정 CTA(MobileCta)에 본문이 가려지지 않게 하단 여백 */}
-      <body className="flex min-h-full flex-col pb-20 md:pb-0">{children}</body>
+      <body className="flex min-h-full flex-col pb-20 md:pb-0">
+        {/* 본문 바로가기: 키보드 사용자가 헤더 메뉴를 건너뛰게. 평소엔 숨기고 포커스될 때만 왼쪽 위에 보인다. */}
+        <a
+          href="#main"
+          className="sr-only rounded-chip bg-navy text-body font-bold text-primary focus:not-sr-only focus:fixed focus:px-5 focus:py-3 focus:top-3 focus:left-3 focus:z-[60] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf"
+        >
+          본문으로 건너뛰기
+        </a>
+        {children}
+      </body>
     </html>
   );
 }

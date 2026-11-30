@@ -32,7 +32,7 @@ export type ButtonProps = LinkButtonProps | ActionButtonProps;
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf";
 
 const BASE =
-  "inline-flex items-center justify-center gap-2 font-bold transition-colors duration-150 " +
+  "inline-flex items-center justify-center gap-2 font-bold whitespace-nowrap transition-colors duration-150 " +
   `${FOCUS} disabled:cursor-not-allowed disabled:opacity-50`;
 
 // 같은 속성의 클래스는 적힌 순서가 아니라 CSS 생성 순서로 이기므로, className으로 덮어쓰지 말고 size로 고른다.

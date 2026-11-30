@@ -10,7 +10,7 @@ import { SproutDivider } from "@/components/ui/Sprout";
  */
 export function Problem() {
   return (
-    <section id="problem" aria-labelledby="problem-title" className="scroll-mt-16 pb-section">
+    <section id="problem" aria-labelledby="problem-title" className="pb-section">
       <Container>
         <SproutDivider className="mb-10" />
         <SectionHeading

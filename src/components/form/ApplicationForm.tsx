@@ -99,7 +99,7 @@ export function ApplicationForm({ eventId, period }: ApplicationFormProps) {
             type="checkbox"
             aria-invalid={!!errors.agreePrivacy}
             aria-describedby={errors.agreePrivacy ? "apply-consent-error" : undefined}
-            className="mt-1 size-5 shrink-0 cursor-pointer rounded accent-leaf"
+            className="mt-1 size-5 shrink-0 cursor-pointer rounded accent-leaf focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf"
             {...register("agreePrivacy")}
           />
           개인정보 수집·이용에 동의합니다 (필수)

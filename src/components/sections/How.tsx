@@ -1,17 +1,50 @@
 import type { ReactNode } from "react";
+import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { HIDE_UNTIL_SHOWN } from "@/components/ui/RevealOnView";
+import { HIDE_UNTIL_SHOWN, RevealOnView } from "@/components/ui/RevealOnView";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Sprout } from "@/components/ui/Sprout";
+import { PLAY_STORE_URL } from "@/lib/links";
+import { PASSAGE_DOMAINS } from "@/lib/passage-domains";
 
-const STEPS: { title: string; visual: ReactNode }[] = [
-  { title: "지문을 읽어요", visual: <SentenceVisual mode="read" meta={["비문학 읽기 | 과학", "1 / 3"]} /> },
-  { title: "시선이 되돌아간 문장을 찾아요", visual: <SentenceVisual mode="found" meta={["시선 기록", "되돌아감 1회"]} /> },
-  { title: "그 문장을 다시 연습해요", visual: <SentenceVisual mode="practice" meta={["다시 읽기", "3일 뒤"]} /> },
+type Step = {
+  title: string;
+  visual: ReactNode;
+  /** 이 단계를 받쳐 주는 앱 기능 (카드 아래 한 줄) */
+  feature: { name: string; detail: ReactNode };
+};
+
+const STEPS: Step[] = [
+  {
+    title: "지문을 읽어요",
+    visual: <SentenceVisual mode="read" meta={["비문학 읽기 | 과학", "1 / 3"]} />,
+    feature: { name: "매일 3개 · 5개 분야 기출", detail: <DomainChips /> },
+  },
+  {
+    title: "시선이 되돌아간 문장을 찾아요",
+    visual: <SentenceVisual mode="found" meta={["시선 기록", "되돌아감 1회"]} />,
+    feature: { name: "시선으로 자동 표시", detail: "멈칫하고 되돌아간 문장을 앱이 칠해 줘요." },
+  },
+  {
+    title: "그 문장을 다시 연습해요",
+    visual: <SentenceVisual mode="practice" meta={["다시 읽기", "3일 뒤"]} />,
+    feature: { name: "다시 물 주기 · 3·14·35일 뒤", detail: <ReviewTimeline /> },
+  },
 ];
 
+/** 다시 물 주기 복습 간격 (일). 간격이 벌어지는 모습을 실제 비율로 그린다. */
+const REVIEW_DAYS = [3, 14, 35] as const;
+const LAST_DAY = REVIEW_DAYS[REVIEW_DAYS.length - 1];
+/** 타임라인 재생 (초): 선이 자라는 시간(globals.css --animate-grow-x와 같게), 점이 채워진 뒤 새싹이 돋기까지 */
+const GROW_SECONDS = 1.2;
+const SPROUT_LAG = 0.2;
+/** 물 줄 때마다 커지는 새싹 (3일 → 14일 → 35일) */
+const SPROUT_SIZES = ["size-4", "size-5", "size-6"] as const;
+
 /**
- * 작동 방식. Problem의 "같은 문장을 다시 읽고 있던 것"에 대한 해결: 읽고 → 되돌아간 문장을 찾고 → 그 문장을 연습한다.
- * 3단계 "다시 연습"은 Features의 다시 물 주기, Event의 35일 다시 읽기로 이어진다.
+ * 작동 방식 + 기능. Problem의 "같은 문장을 다시 읽고 있던 것"에 대한 해결: 읽고 → 되돌아간 문장을 찾고 → 그 문장을 연습한다.
+ * 단계마다 받쳐 주는 앱 기능(매일 3지문·5개 분야, 시선 표시, 다시 물 주기)을 카드 아래에 붙여 한 섹션으로 보여 준다.
+ * 3단계 다시 물 주기는 Event의 35일 다시 읽기로 이어진다.
  * 카드마다 같은 세 문장을 두고 강조만 바꿔(읽기 → 되돌아간 문장 칠 → 그 문장만 다시) 흐름을 보여 준다.
  * 그림은 장식이라 숨기고, 단계 이름이 같은 정보를 글로 전달한다.
  * 카메라 안내는 흐름을 짧게 두려고 FAQ에만 둔다.
@@ -34,11 +67,12 @@ export function How() {
           align="center"
         />
 
-        <ol className="mt-12 grid gap-4 md:gap-6 lg:grid-cols-3 lg:gap-10">
+        {/* 1024px+는 세 카드의 머리·문장 상자·기능 줄을 subgrid로 같은 높이에 맞춘다 (구분선이 한 줄로) */}
+        <ol className="mt-12 grid gap-4 md:gap-6 lg:grid-cols-3 lg:grid-rows-[auto_1fr_auto] lg:gap-x-10 lg:gap-y-0">
           {STEPS.map((step, index) => (
             <li
               key={step.title}
-              className="relative flex flex-col rounded-card border border-border bg-surface p-5 shadow-[0_8px_24px_-18px_rgb(19_35_63/0.3)] md:p-6"
+              className="relative flex flex-col rounded-card border border-border bg-surface p-5 shadow-[0_8px_24px_-18px_rgb(19_35_63/0.3)] md:p-6 lg:row-span-3 lg:grid lg:grid-rows-subgrid"
             >
               <div className="flex items-center gap-3">
                 <span aria-hidden className="rounded-chip bg-leaf-soft px-3 py-1 text-caption font-bold text-leaf-text">
@@ -48,6 +82,10 @@ export function How() {
               </div>
               <div aria-hidden className="mt-5 flex-1 rounded-control border border-border bg-bg/60 p-4">
                 {step.visual}
+              </div>
+              <div className="mt-4 border-t border-border pt-4">
+                <p className="text-body font-bold text-leaf-text">{step.feature.name}</p>
+                <div className="mt-2 text-caption text-muted">{step.feature.detail}</div>
               </div>
               {index < STEPS.length - 1 && (
                 <span
@@ -61,7 +99,11 @@ export function How() {
           ))}
         </ol>
 
-        <p className="mt-8 text-center text-body-lg text-ink">정답보다, 다시 읽은 곳이 먼저 보여요.</p>
+        <div className="mt-8 flex justify-center">
+          <Button href={PLAY_STORE_URL} variant="link" target="_blank" rel="noopener noreferrer">
+            나의 읽기 흐름, 천지문에서 보기 <span aria-hidden>↗</span>
+          </Button>
+        </div>
       </Container>
     </section>
   );
@@ -125,41 +167,62 @@ function SentenceVisual({ mode, meta }: { mode: SentenceMode; meta: [string, str
   );
 }
 
-/**
- * 조각마다 잎 초록 농도만 다른 도넛 (최대 6조각). Features에서도 쓴다.
- * stagger(초)를 주면 RevealOnView 안에서 조각이 그 간격으로 하나씩 나타난다.
- */
-// 농도는 선 색 투명도로 준다 (opacity는 등장 애니메이션이 쓰므로 겹치지 않게)
-const DONUT_SHADES = ["stroke-leaf/90", "stroke-leaf/60", "stroke-leaf/75", "stroke-leaf/45", "stroke-leaf/80", "stroke-leaf/55"];
-
-export function Donut({
-  segments,
-  stagger,
-  className = "",
-}: {
-  segments: number;
-  stagger?: number;
-  className?: string;
-}) {
-  // 한 조각 = 둘레 10 중 9 칠하고 1 비움
-  const total = segments * 10;
+/** 5개 분야 칩 (지문 구성. 분야별 분석 기능을 뜻하지 않는다) */
+function DomainChips() {
   return (
-    <svg viewBox="0 0 100 100" className={`-rotate-90 ${className}`}>
-      {DONUT_SHADES.slice(0, segments).map((shade, i) => (
-        <circle
-          key={i}
-          cx="50"
-          cy="50"
-          r="36"
-          pathLength={total}
-          strokeDasharray={`9 ${total - 9}`}
-          strokeDashoffset={-i * 10}
-          style={stagger === undefined ? undefined : { animationDelay: `${i * stagger}s` }}
-          className={`fill-none stroke-[18] ${shade} ${
-            stagger === undefined ? "" : `group-data-[reveal=shown]/reveal:motion-safe:animate-gaze-fade ${HIDE_UNTIL_SHOWN}`
-          }`}
-        />
+    <ul className="flex flex-wrap gap-1.5">
+      {PASSAGE_DOMAINS.map((domain) => (
+        <li key={domain} className="rounded-chip bg-leaf-soft px-2.5 py-0.5 text-[12px] font-semibold text-leaf-text">
+          {domain}
+        </li>
       ))}
-    </svg>
+    </ul>
+  );
+}
+
+/**
+ * 다시 물 주기: 틀린 날부터 35일까지 복습 시점을 실제 비율대로, 세 번 모두 채워진 완주 모습 (장식, 같은 정보는 위 글에 있음).
+ * 화면에 들어오면 한 번: 선이 35일 쪽으로 자라며 지나는 시점마다 ✓가 채워지고, 물 줄 때마다 새싹이 더 크게 돋는다.
+ */
+function ReviewTimeline() {
+  return (
+    <div aria-hidden>
+      <RevealOnView className="relative mx-6 h-[72px]">
+        <span
+          className={`absolute top-[37px] left-0 h-0.5 w-full origin-left bg-leaf/40 group-data-[reveal=shown]/reveal:motion-safe:animate-grow-x ${HIDE_UNTIL_SHOWN}`}
+        />
+        {REVIEW_DAYS.map((day, i) => {
+          const left = `${(day / LAST_DAY) * 100}%`;
+          // 자라는 선이 그 지점에 닿을 때 점이 채워진다
+          const dotDelay = (day / LAST_DAY) * GROW_SECONDS;
+          const delay = { animationDelay: `${dotDelay}s` };
+          return (
+            <span key={day}>
+              {/* 새싹 밑동이 점 바로 위(28px)에 오게 아래 기준으로 세운다 */}
+              <span style={{ left }} className="absolute top-[28px] -translate-x-1/2 -translate-y-full">
+                <span
+                  style={{ animationDelay: `${dotDelay + SPROUT_LAG}s` }}
+                  className={`block origin-bottom group-data-[reveal=shown]/reveal:motion-safe:animate-gaze-dot ${HIDE_UNTIL_SHOWN}`}
+                >
+                  <Sprout className={SPROUT_SIZES[i]} />
+                </span>
+              </span>
+              <span
+                style={{ left, ...delay }}
+                className={`absolute top-[28px] flex size-5 -translate-x-1/2 items-center justify-center rounded-full bg-leaf text-[10px] font-bold text-surface group-data-[reveal=shown]/reveal:motion-safe:animate-gaze-dot ${HIDE_UNTIL_SHOWN}`}
+              >
+                ✓
+              </span>
+              <span
+                style={{ left, ...delay }}
+                className={`absolute top-[54px] -translate-x-1/2 text-[12px] font-semibold whitespace-nowrap text-ink group-data-[reveal=shown]/reveal:motion-safe:animate-gaze-fade ${HIDE_UNTIL_SHOWN}`}
+              >
+                {day}일 뒤
+              </span>
+            </span>
+          );
+        })}
+      </RevealOnView>
+    </div>
   );
 }

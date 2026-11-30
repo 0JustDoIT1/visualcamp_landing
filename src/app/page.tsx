@@ -1,7 +1,6 @@
 import { CtaBand } from "@/components/sections/CtaBand";
 import { Event } from "@/components/sections/Event";
 import { Faq } from "@/components/sections/Faq";
-import { Features } from "@/components/sections/Features";
 import { Footer } from "@/components/sections/Footer";
 import { Header } from "@/components/sections/Header";
 import { Hero } from "@/components/sections/Hero";
@@ -18,7 +17,6 @@ export default function Home() {
         <Hero />
         <Problem />
         <How />
-        <Features />
         <Event />
         <Faq />
         <CtaBand />

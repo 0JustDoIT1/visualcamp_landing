@@ -26,6 +26,7 @@ const FAQS = [
  * 자주 묻는 질문. 브라우저 기본 <details>/<summary>를 써서
  * 키보드(Enter·Space) 조작과 스크린리더의 펼침/접힘 안내를 JS 없이 얻는다.
  * 같은 name을 준 details는 하나를 열면 나머지가 닫힌다 (브라우저 기본 배타 아코디언).
+ * 펼침 움직임(스프링)은 globals.css의 .faq-item이 맡는다.
  */
 export function Faq() {
   return (
@@ -46,7 +47,7 @@ export function Faq() {
         <div className="mx-auto mt-10 max-w-4xl border-t border-border">
           {FAQS.map((faq, index) => (
             // 가장 큰 걱정(카메라)의 답은 처음부터 보이게 연다.
-            <details key={faq.question} name="faq" open={index === 0} className="group border-b border-border">
+            <details key={faq.question} name="faq" open={index === 0} className="faq-item group border-b border-border">
               <summary className="flex cursor-pointer list-none items-center gap-4 rounded-control py-5 text-body-lg font-bold text-ink transition-colors duration-150 hover:text-leaf-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf md:gap-5 [&::-webkit-details-marker]:hidden">
                 <span
                   aria-hidden

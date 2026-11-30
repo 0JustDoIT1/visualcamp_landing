@@ -1,12 +1,14 @@
 import { PASSAGE_SOURCE } from "@/components/gaze/gaze-data";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { RevealOnView } from "@/components/ui/RevealOnView";
 import { SproutDivider } from "@/components/ui/Sprout";
 
 /**
  * 문제 제기. "시간이 부족했다"는 기억을 "같은 문장을 다시 읽고 있었다"로 바꿔,
  * 이해가 끊긴 지점을 찾아 주는 시선추적의 필요로 잇는다.
- * 예시 문장은 Hero와 같은 지문에서 이어지는 두 문장 (정지 그림, 모션은 Hero에서만).
+ * 예시 문장은 Hero와 같은 지문에서 이어지는 두 문장.
+ * 화면에 들어오면 한 번: 둘째 줄 끝에 시선이 멈추고 → 첫째 줄로 되돌아가는 선이 그려지고 → 화살표·첫째 줄 점이 나타난다.
  */
 export function Problem() {
   return (
@@ -24,7 +26,9 @@ export function Problem() {
           align="center"
         />
         <figure className="mx-auto mt-10 max-w-xl">
-          <RereadLines />
+          <RevealOnView>
+            <RereadLines />
+          </RevealOnView>
           <figcaption className="mt-4 text-center text-body text-muted">
             어디서 되돌아갔는지 알면, 무엇을 연습해야 할지도 보여요.
           </figcaption>
@@ -55,7 +59,14 @@ const dotY = (line: number) => BASELINES[line] - 7;
 
 /** 둘째 줄을 읽다가 첫째 줄로 되돌아간 경로 (오른쪽으로 크게 돌아 위로) */
 const RIGHT_EDGE = Math.max(dotX(0), dotX(1));
-const RETURN_PATH = `M ${dotX(1) + 8} ${dotY(1)} C ${RIGHT_EDGE + 60} ${dotY(1)}, ${RIGHT_EDGE + 60} ${dotY(0)}, ${dotX(0) + 14} ${dotY(0)}`;
+const RETURN_END_X = dotX(0) + 14;
+const RETURN_PATH = `M ${dotX(1) + 8} ${dotY(1)} C ${RIGHT_EDGE + 60} ${dotY(1)}, ${RIGHT_EDGE + 60} ${dotY(0)}, ${RETURN_END_X} ${dotY(0)}`;
+/** 선 끝 화살촉 (왼쪽을 향함). 선이 다 그려진 뒤 나타나야 해서 marker 대신 따로 그린다. */
+const ARROW_HEAD = `M ${RETURN_END_X - 6} ${dotY(0)} L ${RETURN_END_X + 8} ${dotY(0) - 7} L ${RETURN_END_X + 8} ${dotY(0) + 7} Z`;
+
+/** 재생 순서 (초): 둘째 줄 점 → 되돌아가는 선 → 첫째 줄 점·화살촉 */
+const TIMING = { dot: [1.25, 0], path: 0.35, arrow: 1.2 } as const;
+const HIDE_UNTIL_SHOWN = "group-data-[reveal=pending]/reveal:opacity-0";
 
 function RereadLines() {
   return (
@@ -64,20 +75,6 @@ function RereadLines() {
       <desc id="reread-desc">
         지문의 두 문장 중 둘째 문장 끝에서 시선이 첫째 문장 끝으로 다시 거슬러 올라간 모습. 출처는 {PASSAGE_SOURCE}.
       </desc>
-
-      <defs>
-        <marker
-          id="reread-arrow"
-          viewBox="0 0 10 10"
-          refX="6"
-          refY="5"
-          markerWidth="7"
-          markerHeight="7"
-          orient="auto-start-reverse"
-        >
-          <path d="M 0 0 L 10 5 L 0 10 z" className="fill-leaf" />
-        </marker>
-      </defs>
 
       {LINES.map((line, i) => (
         <g key={line}>
@@ -98,11 +95,28 @@ function RereadLines() {
           >
             {line}
           </text>
-          <circle cx={dotX(i)} cy={dotY(i)} r="6" className="fill-leaf stroke-bg stroke-2" />
+          <circle
+            cx={dotX(i)}
+            cy={dotY(i)}
+            r="6"
+            style={{ animationDelay: `${TIMING.dot[i]}s` }}
+            className={`origin-center fill-leaf stroke-bg stroke-2 [transform-box:fill-box] group-data-[reveal=shown]/reveal:motion-safe:animate-gaze-dot ${HIDE_UNTIL_SHOWN}`}
+          />
         </g>
       ))}
 
-      <path d={RETURN_PATH} markerEnd="url(#reread-arrow)" className="fill-none stroke-leaf stroke-2" />
+      <path
+        d={RETURN_PATH}
+        pathLength={1}
+        strokeDasharray="1"
+        style={{ animationDelay: `${TIMING.path}s` }}
+        className={`fill-none stroke-leaf stroke-2 group-data-[reveal=shown]/reveal:motion-safe:animate-gaze-path ${HIDE_UNTIL_SHOWN}`}
+      />
+      <path
+        d={ARROW_HEAD}
+        style={{ animationDelay: `${TIMING.arrow}s` }}
+        className={`fill-leaf group-data-[reveal=shown]/reveal:motion-safe:animate-gaze-fade ${HIDE_UNTIL_SHOWN}`}
+      />
     </svg>
   );
 }

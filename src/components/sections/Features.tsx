@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Donut } from "@/components/sections/How";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { RevealOnView } from "@/components/ui/RevealOnView";
 import { Sprout, SproutDivider } from "@/components/ui/Sprout";
 import { WEAK_TYPE_LABELS, WEAK_TYPES } from "@/lib/weak-types";
 import { PLAY_STORE_URL } from "@/lib/links";
@@ -9,6 +10,11 @@ import { PLAY_STORE_URL } from "@/lib/links";
 /** 다시 물 주기 복습 간격 (일). 간격이 벌어지는 모습을 실제 비율로 그린다. */
 const REVIEW_DAYS = [3, 14, 35] as const;
 const LAST_DAY = REVIEW_DAYS[REVIEW_DAYS.length - 1];
+
+/** 재생: 선이 자라는 시간(globals.css --animate-grow-x와 같게), 새싹이 돋는 시점 (초) */
+const GROW_SECONDS = 1.2;
+const SPROUT_DELAY = 0.5;
+const HIDE_UNTIL_SHOWN = "group-data-[reveal=pending]/reveal:opacity-0";
 
 /** 6유형 이름 (앱이 시선으로 분석하는 유형) */
 const WEAK_TYPE_NAMES = WEAK_TYPES.map((type) => WEAK_TYPE_LABELS[type]);
@@ -110,38 +116,48 @@ function TypesVisual() {
 /**
  * 선의 시작(틀린 날)부터 35일까지, 복습 시점을 실제 비율대로. 첫 복습에 새싹이 돋는다.
  * 3일 지점이 시작과 가까워 시작점 표시는 두지 않는다 (글자 겹침 방지, 시안과 같음).
+ * 화면에 들어오면 한 번: 선이 35일 쪽으로 자라며 지나는 복습 시점마다 점이 돋고, 첫 복습에 새싹이 올라온다.
  */
 function ReviewVisual() {
   return (
-    <div className="relative mx-6 h-24 flex-1">
-      <span className="absolute top-[50px] left-0 h-0.5 w-full bg-leaf/40" />
+    <RevealOnView className="relative mx-6 h-24 flex-1">
+      <span
+        className={`absolute top-[50px] left-0 h-0.5 w-full origin-left bg-leaf/40 group-data-[reveal=shown]/reveal:motion-safe:animate-grow-x ${HIDE_UNTIL_SHOWN}`}
+      />
       {REVIEW_DAYS.map((day, i) => {
         const left = `${(day / LAST_DAY) * 100}%`;
         const done = i === 0;
+        // 자라는 선이 그 지점에 닿을 때 점이 돋는다
+        const delay = { animationDelay: `${(day / LAST_DAY) * GROW_SECONDS}s` };
         return (
           <span key={day}>
             {done && (
               <span style={{ left }} className="absolute top-0 -translate-x-1/2">
-                <Sprout className="size-7" />
+                <span
+                  style={{ animationDelay: `${SPROUT_DELAY}s` }}
+                  className={`block origin-bottom group-data-[reveal=shown]/reveal:motion-safe:animate-gaze-dot ${HIDE_UNTIL_SHOWN}`}
+                >
+                  <Sprout className="size-7" />
+                </span>
               </span>
             )}
             <span
-              style={{ left }}
-              className={`absolute top-[40px] flex size-6 -translate-x-1/2 items-center justify-center rounded-full border-2 text-[11px] font-bold ${
+              style={{ left, ...delay }}
+              className={`absolute top-[40px] flex size-6 -translate-x-1/2 items-center justify-center rounded-full border-2 text-[11px] font-bold group-data-[reveal=shown]/reveal:motion-safe:animate-gaze-dot ${HIDE_UNTIL_SHOWN} ${
                 done ? "border-leaf bg-leaf text-surface" : "border-leaf bg-surface"
               }`}
             >
               {done ? "✓" : ""}
             </span>
             <span
-              style={{ left }}
-              className="absolute top-[72px] -translate-x-1/2 text-caption font-semibold whitespace-nowrap text-ink"
+              style={{ left, ...delay }}
+              className={`absolute top-[72px] -translate-x-1/2 text-caption font-semibold whitespace-nowrap text-ink group-data-[reveal=shown]/reveal:motion-safe:animate-gaze-fade ${HIDE_UNTIL_SHOWN}`}
             >
               {day}일 뒤
             </span>
           </span>
         );
       })}
-    </div>
+    </RevealOnView>
   );
 }

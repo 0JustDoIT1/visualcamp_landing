@@ -44,10 +44,21 @@
   /* 간격: 기본 4px 단위(--spacing)는 Tailwind 기본값 그대로, 섹션 사이만 통일 */
   --spacing-section: clamp(3.5rem, 2.48rem + 4.42vw, 6rem); /* 56 → 96px (위아래 섹션 여백이 겹쳐도 과하지 않게) */
 
-  /* 모션: Hero 시선 재생 (motion-safe에서만 쓴다) */
+  /* 모션: 시선 재생·섹션 1회 재생 (motion-safe에서만 쓴다) */
   --animate-gaze-dot: gaze-dot 0.45s ease-out both;
   --animate-gaze-path: gaze-path 0.9s ease-in-out both;
   --animate-gaze-fade: gaze-fade 0.3s ease-out both;
+  --animate-grow-x: grow-x 1.2s ease-out both;
+
+  /* 왼쪽에서 오른쪽으로 자라는 선 (origin-left와 함께) */
+  @keyframes grow-x {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
 
   @keyframes gaze-dot {
     from {

@@ -1,131 +1,143 @@
 import type { ReactNode } from "react";
+import { Donut } from "@/components/sections/How";
+import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { WEAK_TYPE_LABELS, WEAK_TYPES, type WeakType } from "@/lib/applications/schema";
+import { Sprout, SproutDivider } from "@/components/ui/Sprout";
+import { WEAK_TYPE_LABELS, WEAK_TYPES } from "@/lib/applications/schema";
+import { PLAY_STORE_URL } from "@/lib/links";
 
-/** 다시 물 주기 복습 간격 (일) */
+/** 다시 물 주기 복습 간격 (일). 간격이 벌어지는 모습을 실제 비율로 그린다. */
 const REVIEW_DAYS = [3, 14, 35] as const;
 const LAST_DAY = REVIEW_DAYS[REVIEW_DAYS.length - 1];
 
-/** 6유형 그림에서 강조할 예시 유형 (실제 데이터 아님) */
-const EXAMPLE_WEAK_TYPES: readonly WeakType[] = ["INFERENCE", "APPLICATION"];
+/** 6유형 이름은 신청 스키마의 라벨과 같은 표현을 쓴다. */
+const WEAK_TYPE_NAMES = WEAK_TYPES.map((type) => WEAK_TYPE_LABELS[type]);
 
 const FEATURES: { title: string; description: string; visual: ReactNode }[] = [
-  {
-    title: "하루 3지문",
-    description: "부담 없는 분량으로 매일 읽습니다. 지문마다 시선이 함께 기록됩니다.",
-    visual: <DailyPassagesVisual />,
-  },
-  {
-    title: "6개 유형 약점 분석",
-    description: "틀린 문제보다 먼저, 오래 머물고 되돌아간 유형을 짚어 줍니다.",
-    visual: <WeakTypesVisual />,
-  },
+  { title: "매일 3개 지문", description: "꾸준한 비문학 읽기 루틴", visual: <WeekVisual /> },
+  { title: "6개 유형 약점 분석", description: WEAK_TYPE_NAMES.join(" · "), visual: <TypesVisual /> },
   {
     title: "다시 물 주기",
-    description: "틀린 문항을 3일, 14일, 35일 뒤에 다시 풀어 기억을 단단하게 만듭니다.",
-    visual: <ReviewIntervalVisual />,
+    description: "틀린 문항의 근거를 3·14·35일 뒤 다시 확인",
+    visual: <ReviewVisual />,
   },
 ];
 
 /**
  * 기능. 찾은 약점을 무엇으로 나아지게 하는지 보여 준다.
- * 카드 세 개가 "읽기 → 약점 확인 → 잊기 전에 다시"라는 하나의 루틴으로 이어지고,
+ * 카드 세 개가 "매일 읽기 → 약점 확인 → 잊기 전에 다시"라는 하나의 루틴으로 이어지고,
  * 다시 물 주기는 다음 Event 섹션의 STEP 2와 같은 기능이다.
  */
 export function Features() {
   return (
-    <section id="features" aria-labelledby="features-title" className="scroll-mt-16 border-t border-border py-section">
+    <section id="features" aria-labelledby="features-title" className="scroll-mt-16 pb-section">
       <Container>
-        <SectionHeading
-          id="features-title"
-          eyebrow="천지문으로 공부하면"
-          title="읽고, 막힌 곳을 알고, 잊기 전에 다시"
-        />
+        <SproutDivider className="mb-12" />
+        {/* 시안처럼 섹션 제목을 화면에 두지 않고, 카드 제목이 내용을 말한다. 구조상 제목은 스크린리더용. */}
+        <h2 id="features-title" className="sr-only">
+          천지문의 주요 기능
+        </h2>
 
-        <ul className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+        <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {FEATURES.map((feature, index) => (
             <li
               key={feature.title}
-              className={`flex flex-col rounded-card border border-border bg-surface p-6 md:p-8 ${
+              className={`flex flex-col rounded-card border border-border bg-surface p-6 shadow-[0_8px_24px_-18px_rgb(19_35_63/0.3)] ${
                 index === FEATURES.length - 1 ? "md:col-span-2 lg:col-span-1" : ""
               }`}
             >
-              {/* 그림은 장식. 같은 정보가 설명 문장에 있다. */}
-              <div aria-hidden className="flex h-28 items-center rounded-control bg-bg px-4">
+              <h3 className="border-l-4 border-leaf pl-3 text-h3 font-extrabold text-ink">{feature.title}</h3>
+              <p className="mt-2 text-caption text-muted">{feature.description}</p>
+              <div aria-hidden className="mt-5 flex flex-1 items-center">
                 {feature.visual}
               </div>
-              <h3 className="mt-6 text-h3 text-ink">{feature.title}</h3>
-              <p className="mt-3 text-body text-muted">{feature.description}</p>
             </li>
           ))}
         </ul>
+
+        <div className="mt-10 flex justify-center lg:justify-end">
+          <Button href={PLAY_STORE_URL} variant="dark" target="_blank" rel="noopener noreferrer">
+            나의 읽기 흐름, 천지문에서 보기 <span aria-hidden>↗</span>
+          </Button>
+        </div>
       </Container>
     </section>
   );
 }
 
-/** 짧은 지문 3개를 줄 막대로 */
-function DailyPassagesVisual() {
-  const lineWidths = ["w-full", "w-5/6", "w-2/3"];
+/** 요일 체크: 월·화·수 완료 (장식 예시) */
+function WeekVisual() {
+  const days = ["월", "화", "수", "목", "금", "토", "일"];
   return (
-    <div className="grid w-full grid-cols-3 gap-3">
-      {[1, 2, 3].map((n) => (
-        <div key={n} className="flex flex-col gap-1.5 rounded-md border border-border bg-surface p-2.5">
-          {lineWidths.map((width) => (
-            <span key={width} className={`h-1.5 rounded-full bg-border ${width}`} />
-          ))}
+    <div className="grid w-full grid-cols-7 gap-1 rounded-control border border-border bg-bg/60 px-3 py-4 text-center">
+      {days.map((day, i) => (
+        <div key={day} className="flex flex-col items-center gap-2">
+          <span className="text-caption text-muted">{day}</span>
+          {i < 3 ? (
+            <span className="flex size-7 items-center justify-center rounded-full bg-leaf text-[13px] font-bold text-surface">
+              ✓
+            </span>
+          ) : (
+            <span className="size-7 rounded-full border-2 border-border bg-surface" />
+          )}
         </div>
       ))}
     </div>
   );
 }
 
-/** 6유형 칩 중 예시 2개를 강조 */
-function WeakTypesVisual() {
+/** 6유형 도넛 + 양옆 이름 */
+function TypesVisual() {
+  const left = WEAK_TYPE_NAMES.slice(0, 3);
+  const right = WEAK_TYPE_NAMES.slice(3);
   return (
-    <div className="relative w-full">
-      <span className="absolute -top-5 right-0 text-[11px] text-muted">예시</span>
-      <div className="flex flex-wrap gap-1.5">
-        {WEAK_TYPES.map((type) => {
-          const highlighted = EXAMPLE_WEAK_TYPES.includes(type);
-          return (
-            <span
-              key={type}
-              className={`rounded-chip px-2.5 py-1 text-[12px] font-medium ${
-                highlighted ? "bg-primary text-ink" : "border border-border bg-surface text-muted"
-              }`}
-            >
-              {WEAK_TYPE_LABELS[type]}
-            </span>
-          );
-        })}
-      </div>
+    <div className="flex w-full items-center justify-between gap-2 text-caption text-muted">
+      <ul className="flex flex-col gap-5 text-right">
+        {left.map((name) => (
+          <li key={name}>{name}</li>
+        ))}
+      </ul>
+      <Donut className="size-28 shrink-0" />
+      <ul className="flex flex-col gap-5">
+        {right.map((name) => (
+          <li key={name}>{name}</li>
+        ))}
+      </ul>
     </div>
   );
 }
 
 /**
- * 0일(틀린 날)부터 35일까지, 복습 시점을 실제 비율대로 배치.
- * 3일 점이 시작점과 가까워 글자가 겹치지 않도록 "틀린 날"은 선 위, 복습일은 선 아래에 쓴다.
- * 양 끝 글자가 상자 밖으로 나가지 않게 좌우 여백(mx-6)을 두고 남은 폭(flex-1)을 쓴다.
+ * 선의 시작(틀린 날)부터 35일까지, 복습 시점을 실제 비율대로. 첫 복습에 새싹이 돋는다.
+ * 3일 지점이 시작과 가까워 시작점 표시는 두지 않는다 (글자 겹침 방지, 시안과 같음).
  */
-function ReviewIntervalVisual() {
+function ReviewVisual() {
   return (
-    <div className="relative mx-6 h-14 flex-1">
-      <span className="absolute top-0 left-0 -translate-x-1/2 text-[11px] whitespace-nowrap text-muted">틀린 날</span>
-      <span className="absolute top-[25px] left-0 h-0.5 w-full bg-border" />
-      <span className="absolute top-[19px] left-0 size-3.5 -translate-x-1/2 rounded-full border-2 border-muted bg-surface" />
-      {REVIEW_DAYS.map((day) => {
+    <div className="relative mx-6 h-24 flex-1">
+      <span className="absolute top-[50px] left-0 h-0.5 w-full bg-leaf/40" />
+      {REVIEW_DAYS.map((day, i) => {
         const left = `${(day / LAST_DAY) * 100}%`;
+        const done = i === 0;
         return (
           <span key={day}>
-            <span style={{ left }} className="absolute top-[19px] size-3.5 -translate-x-1/2 rounded-full bg-leaf" />
+            {done && (
+              <span style={{ left }} className="absolute top-0 -translate-x-1/2">
+                <Sprout className="size-7" />
+              </span>
+            )}
             <span
               style={{ left }}
-              className="absolute top-[37px] -translate-x-1/2 text-[11px] font-semibold whitespace-nowrap text-leaf-text"
+              className={`absolute top-[40px] flex size-6 -translate-x-1/2 items-center justify-center rounded-full border-2 text-[11px] font-bold ${
+                done ? "border-leaf bg-leaf text-surface" : "border-leaf bg-surface"
+              }`}
             >
-              {day}일
+              {done ? "✓" : ""}
+            </span>
+            <span
+              style={{ left }}
+              className="absolute top-[72px] -translate-x-1/2 text-caption font-semibold whitespace-nowrap text-ink"
+            >
+              {day}일 뒤
             </span>
           </span>
         );

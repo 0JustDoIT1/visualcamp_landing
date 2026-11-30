@@ -72,6 +72,12 @@ describe("POST /api/events/{eventId}/applications", () => {
       expect(res.status).toBe(201);
     });
 
+    it.each(["PRE_HIGH1", "PRE_HIGH2", "PRE_HIGH3", "N_SU"])("학년 %s로 신청된다", async (grade) => {
+      const res = await call({ ...validBody, grade });
+
+      expect(res.status).toBe(201);
+    });
+
     it("정의되지 않은 필드(예전 형식의 weakTypes 등)는 무시하고 신청된다", async () => {
       const res = await call({ ...validBody, weakTypes: ["INFERENCE"], unknownField: 1 });
 

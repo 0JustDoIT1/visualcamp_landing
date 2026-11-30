@@ -5,12 +5,17 @@ import { z } from "zod";
  * 형태·값 범위만 검증한다. 동의 여부·신청 기간·중복은 service가 판단한다.
  */
 
-export const GRADES = ["PRE_HIGH3", "PRE_HIGH2", "N_SU"] as const;
+/**
+ * 신청 기간(수능 다음 날 ~ 1월 초)이 겨울방학이라 "예비" 학년으로 받는다. 선택지는 낮은 학년부터.
+ * 중학생 이하는 받지 않는다: 만 14세 미만은 법정대리인 동의가 필요하고, 수능 비문학 이벤트와도 맞지 않는다.
+ */
+export const GRADES = ["PRE_HIGH1", "PRE_HIGH2", "PRE_HIGH3", "N_SU"] as const;
 export type Grade = (typeof GRADES)[number];
 
 export const GRADE_LABELS: Record<Grade, string> = {
-  PRE_HIGH3: "예비 고3",
+  PRE_HIGH1: "예비 고1",
   PRE_HIGH2: "예비 고2",
+  PRE_HIGH3: "예비 고3",
   N_SU: "N수생",
 };
 

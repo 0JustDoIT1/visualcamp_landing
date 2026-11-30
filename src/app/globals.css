@@ -1,30 +1,34 @@
 @import "tailwindcss";
 
 /*
- * 디자인 토큰 (GUIDE 1장 디자인 원칙)
- * 컴포넌트는 임의 hex 대신 이 토큰으로 만든 클래스만 쓴다. 예: text-ink, bg-accent, rounded-card
- * 대비(WCAG): ink/bg 15.1, muted/bg 6.2, 흰 글자/accent 5.2, sprout/sprout-bg 5.7 — 모두 AA 이상
+ * 디자인 토큰 (GUIDE 1장 디자인 원칙: 새싹 초록)
+ * 컴포넌트는 임의 hex 대신 이 토큰으로 만든 클래스만 쓴다. 예: text-ink, bg-primary, text-leaf-text
+ * 대비(WCAG): ink/bg 14.5, muted/bg 6.2, ink/primary 10.9, primary/navy 10.9, leaf-text/bg 5.1 — 글자 조합 모두 AA 이상
+ * leaf(3.1)는 글자에 쓰지 않고 시선 경로·점·아이콘 같은 그림에만 쓴다 (그림 기준 3:1).
  */
 @theme {
-  /* 색: 따뜻한 종이 + 주황 시선 */
-  --color-bg: #faf7f2; /* 페이지 배경 (오프화이트) */
+  /* 색 */
+  --color-bg: #f8f6f0; /* 페이지 배경 (오프화이트) */
   --color-surface: #ffffff; /* 카드·폼 면 */
-  --color-ink: #15203b; /* 본문 (잉크 네이비) */
-  --color-muted: #545d70; /* 보조 텍스트 */
-  --color-border: #e6e1d8; /* 경계선 */
-  --color-accent: #c2410c; /* 포인트: 시선 경로·CTA 전용 */
-  --color-accent-strong: #9a3412; /* 포인트 hover (흰 글자 대비 7.3) */
-  --color-accent-ink: #ffffff; /* 포인트 위 글자 */
-  --color-sprout: #276c45; /* 이벤트 섹션 보조색 */
-  --color-sprout-bg: #eaf5ee; /* 이벤트 섹션 보조 배경 */
+  --color-ink: #13233f; /* 본문·제목 (네이비) */
+  --color-muted: #525c6e; /* 보조 텍스트 */
+  --color-border: #e3e2d8; /* 경계선 */
+  --color-primary: #c6e36b; /* 라임: 주요 CTA (글자는 ink) */
+  --color-primary-strong: #b5d550; /* 라임 hover */
+  --color-navy: #13233f; /* 네이비 버튼·CTA 띠 (글자는 primary 또는 흰색) */
+  --color-navy-strong: #0b1830; /* 네이비 hover */
+  --color-leaf: #6b9a3a; /* 잎 초록: 시선 경로·점·새싹 (그림 전용) */
+  --color-leaf-text: #4d7426; /* 초록 글자: 머리말·라벨 */
+  --color-leaf-soft: #e9f1d3; /* 칩 배경·아이콘 원 */
+  --color-highlight: #eef5d5; /* 지문 강조 줄 */
 
   /* 타입 스케일: 375px~1280px 사이에서 자연스럽게 커진다 */
   --text-display: clamp(2rem, 1.48rem + 2.21vw, 3.25rem); /* 32 → 52px, Hero */
   --text-display--line-height: 1.3;
-  --text-display--font-weight: 700;
+  --text-display--font-weight: 800;
   --text-h2: clamp(1.625rem, 1.37rem + 1.1vw, 2.25rem); /* 26 → 36px, 섹션 제목 */
   --text-h2--line-height: 1.3;
-  --text-h2--font-weight: 700;
+  --text-h2--font-weight: 800;
   --text-h3: clamp(1.25rem, 1.15rem + 0.44vw, 1.5rem); /* 20 → 24px, 카드 제목 */
   --text-h3--line-height: 1.4;
   --text-h3--font-weight: 600;

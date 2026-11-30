@@ -32,7 +32,7 @@ export function Header() {
       <Container className="flex h-16 items-center justify-between">
         <a
           href="#hero"
-          className="rounded-control text-h3 font-bold text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          className="rounded-control text-h3 font-bold text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-leaf"
         >
           천지문
         </a>

@@ -33,7 +33,7 @@
 | 주 타깃 | 예비 고3 (2028 수능 응시 예정). 모든 메시지의 기준 |
 | 폼에서만 받음 | 예비 고2, N수생 |
 | 보조 | 학부모 (FAQ에서 대응) |
-| 톤 | 차분하고 신뢰감 있게. "1등급 보장" 같은 과장 금지 |
+| 톤 | 해요체로 차분하고 친근하게. "1등급 보장" 같은 과장 금지 |
 
 ### 이벤트
 | 항목 | 내용 |
@@ -60,7 +60,7 @@
 ### 디자인 원칙
 | 요소 | 규칙 |
 | --- | --- |
-| 컬러 | 오프화이트 배경, 잉크 네이비 본문, 포인트 1색(시선 경로·CTA 전용). 이벤트 섹션만 새싹 그린 보조색 |
+| 컬러 | 새싹 초록: 오프화이트 배경, 네이비 본문, 라임 CTA(네이비 글자), 네이비 버튼(라임 글자)은 마지막 행동에만, 잎 초록은 시선 경로·새싹 그림 전용. 새싹 모티프(로고·구분선·장식 잎) |
 | 타이포 | Pretendard 단일, 지문 영역만 명조 계열 |
 | 간격 | 4/8 기반 스케일, 섹션 간격 일관 |
 | 모션 | Hero 1회 재생, `prefers-reduced-motion`이면 정지. 나머지는 hover·focus 전환만 |
@@ -74,6 +74,7 @@
 | 프레임워크 | Next.js 16 (App Router, `src/` 디렉터리, `@/*` → `./src/*`) |
 | 언어·스타일 | TypeScript strict, Tailwind CSS 4 |
 | 검증 | zod 4 (클라이언트 폼과 서버가 같은 스키마 공유) |
+| 폼 | react-hook-form + @hookform/resolvers (zod 스키마 그대로 연결, 서버 `fields` 오류는 `setError`로 칸에 표시) |
 | 테스트 | Vitest 5 |
 | 저장소 | DB 없음. 인메모리 저장소 (인터페이스로 분리) |
 | 아이콘 | 아이콘 라이브러리 쓰지 않음. 순서는 번호, 그림은 SVG 직접 작성 |
@@ -371,6 +372,10 @@ src/
 각 단계 완료 기준: 375px·768px·1280px 폭에서 확인, `npm run lint`, `npm run typecheck`
 섹션 2~3개마다 `npm run verify` 후 커밋·푸시한다.
 
+### Phase F0-1. 새 디자인 기반 (E 이전)
+
+- [x] **F0-1. 토큰·공통 부품 [Claude]** — 새싹 초록 색 토큰(primary·navy·leaf·leaf-text·leaf-soft·highlight), Button(primary·dark·link), Chip, SectionHeading 머리말(text·line·chip), Sprout·SproutDivider·Leaves 장식. 기존 섹션은 색 클래스만 교체
+
 ### Phase E. 이벤트 섹션과 신청 폼 (12/5–6)
 
 - [ ] **E1. Event 섹션 [Claude]** — 이벤트 이름·신청 기간, STEP 1 → 2 타임라인(이벤트 보조색 허용). 1024px 이상은 왼쪽 정보·타임라인 / 오른쪽 폼 자리, 모바일은 정보 → 폼 순서
@@ -378,7 +383,7 @@ src/
   - 수정 대상: `src/components/form/*`, Event 섹션
   - 내용:
     - 폼에 `id="apply"`를 주고, 헤더·Hero의 신청 CTA 주소를 `#event`에서 `#apply`로 바꿔 버튼을 누르면 폼으로 바로 이동하게 한다
-    - 폼 로직(입력값·검증·제출·응답 처리·상태 전환)은 `useApplicationForm` 훅으로 분리하고, 컴포넌트는 그리기만 한다
+    - 폼 로직(입력값·검증·제출·응답 처리·상태 전환)은 `useApplicationForm` 훅으로 분리하고, 컴포넌트는 그리기만 한다. 훅 안에서 react-hook-form `useForm<입력, 컨텍스트, 결과>` + `zodResolver(applicationSchema)` 사용 (설치 승인 후, 버전 고정 `-E`)
     - B3 스키마를 그대로 써서 클라이언트 검증 (제출 시 전체, 이후 필드 변경 시 해당 필드)
     - 서버 응답의 `fields`를 필드별로 표시, 상단 요약은 `aria-live`
     - `CONSENT_REQUIRED`, `ALREADY_APPLIED`, `EVENT_CLOSED`, `RATE_LIMITED`, 네트워크 오류마다 안내 문구
@@ -390,6 +395,7 @@ src/
 
 ### Phase F. 마감 (12/7–8)
 
+- [ ] **F0-2. 섹션 디자인 정리 [Claude]** — 참고 시안(`docs/design-refs/`, 로컬 전용) 기준으로 헤더(메뉴·모바일 하단 CTA), Hero(지문 카드 + 학습·리포트 카드), Problem, How, Features, FAQ, 네이비 CTA 띠, Footer를 정리하고 문구를 해요체로 통일. 지문 목업은 실제 기출 지문 일부 인용 + 출처 표시
 - [ ] **F1. 반응형·접근성 점검 [Claude + 직접]** — 375·768·1280px, 실제 휴대폰(프로덕션 URL), 키보드 탐색 순서, focus 표시, 대비, reduced-motion. 발견한 문제는 목록으로 받고 하나씩 수정
 - [ ] **F2. 메타데이터 [Claude]** — title, description, Open Graph, favicon
 - [ ] **F3. README [Claude]** — 아래 목차로 초안 → 직접 다듬기
@@ -428,3 +434,6 @@ src/
 - 2026-11-29 | 아이콘 라이브러리 미사용 (How 단계는 01·02·03 번호) | 새 패키지 불필요, 그림 역할은 시험지 SVG가 맡아 How는 담백한 숫자 흐름으로
 - 2026-11-29 | How의 카메라 안내를 FAQ로 옮기고 FAQ를 3개(카메라·대상·비용)로 축소, 이벤트 참여 무료로 확정 | 앱·이벤트가 직관적으로 전달되도록 필요 없는 내용 제거, iOS·정확도는 확인 안 된 사실
 - 2026-11-29 | 신청 CTA는 Event 섹션 맨 위가 아니라 신청 폼(`#apply`)으로 바로 이동, Event는 데스크톱에서 정보·폼 2열 | 신청하려는 사람이 타임라인을 지나 스크롤하지 않게. FAQ는 맨 아래라 볼 사람만 봄
+- 2026-11-29 | F0 디자인 다듬기 단계 추가 (샘플 이미지 기준) | 기능을 먼저 끝내고 시각 완성도는 마지막에 한 번에 맞춘다
+- 2026-11-29 | 신청 폼에 react-hook-form + @hookform/resolvers 사용 | zod 스키마 재사용, 첫 오류 포커스·서버 오류 매핑을 직접 구현하지 않음. TanStack Form은 이 크기의 폼에 코드가 길고, Conform은 Server Action용 장점을 못 살림
+- 2026-11-30 | 디자인 방향을 참고 시안 기준 새싹 초록으로 변경(주황 폐기), 말투 해요체, 순서는 F0-1 토큰·부품 → E1·E2 → F0-2 섹션 정리, 지문 목업은 실제 기출 지문 일부 인용 | Event 시안이 완성형이라 지금 스타일로 만들면 다시 만들어야 함. 새싹 = 다시 물 주기 모티프

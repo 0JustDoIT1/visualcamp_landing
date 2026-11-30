@@ -42,7 +42,7 @@ export function How() {
               key={step.title}
               className="flex flex-col rounded-card border border-border bg-surface p-6 md:p-8"
             >
-              <span aria-hidden className="text-h2 text-accent">
+              <span aria-hidden className="text-h2 text-leaf-text">
                 {String(index + 1).padStart(2, "0")}
               </span>
               <h3 className="mt-4 text-h3 text-ink">{step.title}</h3>

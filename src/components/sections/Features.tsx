@@ -93,7 +93,7 @@ function WeakTypesVisual() {
             <span
               key={type}
               className={`rounded-chip px-2.5 py-1 text-[12px] font-medium ${
-                highlighted ? "bg-accent text-accent-ink" : "border border-border bg-surface text-muted"
+                highlighted ? "bg-primary text-ink" : "border border-border bg-surface text-muted"
               }`}
             >
               {WEAK_TYPE_LABELS[type]}
@@ -120,10 +120,10 @@ function ReviewIntervalVisual() {
         const left = `${(day / LAST_DAY) * 100}%`;
         return (
           <span key={day}>
-            <span style={{ left }} className="absolute top-[19px] size-3.5 -translate-x-1/2 rounded-full bg-accent" />
+            <span style={{ left }} className="absolute top-[19px] size-3.5 -translate-x-1/2 rounded-full bg-leaf" />
             <span
               style={{ left }}
-              className="absolute top-[37px] -translate-x-1/2 text-[11px] font-semibold whitespace-nowrap text-accent"
+              className="absolute top-[37px] -translate-x-1/2 text-[11px] font-semibold whitespace-nowrap text-leaf-text"
             >
               {day}일
             </span>

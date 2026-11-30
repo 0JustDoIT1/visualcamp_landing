@@ -66,7 +66,7 @@ export function GazePath() {
             markerHeight="6"
             orient="auto-start-reverse"
           >
-            <path d="M 0 0 L 10 5 L 0 10 z" className="fill-accent" />
+            <path d="M 0 0 L 10 5 L 0 10 z" className="fill-leaf" />
           </marker>
         </defs>
 
@@ -99,7 +99,7 @@ export function GazePath() {
             cy={midY(f.line)}
             r={f.r}
             style={{ animationDelay: `${f.delay}s` }}
-            className="origin-center fill-accent/25 stroke-accent stroke-[1.5] [transform-box:fill-box] motion-safe:animate-gaze-dot"
+            className="origin-center fill-leaf/25 stroke-leaf stroke-[1.5] [transform-box:fill-box] motion-safe:animate-gaze-dot"
           />
         ))}
 
@@ -110,7 +110,7 @@ export function GazePath() {
           strokeDasharray={1}
           markerEnd="url(#gaze-arrow)"
           style={{ animationDelay: `${REGRESSION_DELAY}s` }}
-          className="fill-none stroke-accent stroke-2 motion-safe:animate-gaze-path"
+          className="fill-none stroke-leaf stroke-2 motion-safe:animate-gaze-path"
         />
 
         {/* 다시 읽은 지점 */}
@@ -119,17 +119,17 @@ export function GazePath() {
           cy={midY(to.line)}
           r={to.r + 7}
           style={{ animationDelay: `${REREAD_DELAY}s` }}
-          className="origin-center fill-none stroke-accent stroke-[1.5] [transform-box:fill-box] motion-safe:animate-gaze-dot"
+          className="origin-center fill-none stroke-leaf stroke-[1.5] [transform-box:fill-box] motion-safe:animate-gaze-dot"
         />
       </svg>
 
       <figcaption className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-caption text-muted">
         <span className="inline-flex items-center gap-2">
-          <span aria-hidden className="size-3 rounded-full border-[1.5px] border-accent bg-accent/25" />
+          <span aria-hidden className="size-3 rounded-full border-[1.5px] border-leaf bg-leaf/25" />
           시선이 멈춘 곳 (클수록 오래)
         </span>
         <span className="inline-flex items-center gap-2">
-          <span aria-hidden className="h-0.5 w-5 bg-accent" />
+          <span aria-hidden className="h-0.5 w-5 bg-leaf" />
           앞 문장으로 되돌아간 경로
         </span>
       </figcaption>

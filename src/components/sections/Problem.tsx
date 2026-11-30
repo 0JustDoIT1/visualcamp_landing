@@ -59,7 +59,7 @@ function RereadPassage() {
           markerHeight="6"
           orient="auto-start-reverse"
         >
-          <path d="M 0 0 L 10 5 L 0 10 z" className="fill-accent" />
+          <path d="M 0 0 L 10 5 L 0 10 z" className="fill-leaf" />
         </marker>
       </defs>
 
@@ -99,14 +99,14 @@ function RereadPassage() {
         y1={BASELINES[1] + 7}
         x2={PHRASE_END_X}
         y2={BASELINES[1] + 7}
-        className="stroke-accent stroke-2"
+        className="stroke-leaf stroke-2"
       />
       <line
         x1={TEXT_X}
         y1={BASELINES[2] + 7}
         x2={LINE3_END_X}
         y2={BASELINES[2] + 7}
-        className="stroke-accent stroke-2"
+        className="stroke-leaf stroke-2"
       />
 
       {/* 구절 끝에서 처음으로 세 번 되돌아간 고리 */}
@@ -115,13 +115,13 @@ function RereadPassage() {
           key={h}
           d={`M ${PHRASE_END_X - 8} ${LOOP_BASE_Y} Q ${(PHRASE_START_X + PHRASE_END_X) / 2} ${LOOP_BASE_Y - h * 2} ${PHRASE_START_X + 8} ${LOOP_BASE_Y}`}
           markerEnd="url(#reread-arrow)"
-          className="fill-none stroke-accent stroke-[1.5]"
+          className="fill-none stroke-leaf stroke-[1.5]"
         />
       ))}
 
       {/* 꼬리표 */}
-      <rect x="356" y="232" width="132" height="28" rx="14" className="fill-accent" />
-      <text x="422" y="251" textAnchor="middle" className="fill-accent-ink text-[13px] font-semibold">
+      <rect x="356" y="232" width="132" height="28" rx="14" className="fill-primary" />
+      <text x="422" y="251" textAnchor="middle" className="fill-ink text-[13px] font-semibold">
         3번 다시 읽음
       </text>
     </svg>

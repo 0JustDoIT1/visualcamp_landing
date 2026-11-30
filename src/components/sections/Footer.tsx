@@ -2,8 +2,8 @@ import { Container } from "@/components/ui/Container";
 import { CONTACT_EMAIL, PLAY_STORE_URL } from "@/lib/links";
 
 const LINK_CLASS =
-  "rounded-control text-caption text-muted transition-colors duration-150 hover:text-accent " +
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "rounded-control text-caption text-muted transition-colors duration-150 hover:text-leaf-text " +
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf";
 
 /** 마지막 행동 경로만 둔다: 서비스 정체성, 앱 링크, 문의처. */
 export function Footer() {

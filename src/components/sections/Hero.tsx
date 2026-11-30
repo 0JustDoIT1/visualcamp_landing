@@ -28,7 +28,7 @@ export function Hero() {
     <section id="hero" aria-labelledby="hero-title" className="scroll-mt-16 py-section">
       <Container className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
         <div>
-          <p className="text-caption font-semibold text-accent">2027 수능 비문학, 35일 다시 읽기</p>
+          <p className="text-caption font-semibold text-leaf-text">2027 수능 비문학, 35일 다시 읽기</p>
           <h1 id="hero-title" className="mt-4 text-display text-ink">
             올해 수능 비문학,
             <br />
@@ -39,7 +39,7 @@ export function Hero() {
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button href="#event">35일 다시 읽기 신청</Button>
-            <Button href={PLAY_STORE_URL} variant="secondary" target="_blank" rel="noopener noreferrer">
+            <Button href={PLAY_STORE_URL} variant="link" target="_blank" rel="noopener noreferrer">
               앱 살펴보기
             </Button>
           </div>

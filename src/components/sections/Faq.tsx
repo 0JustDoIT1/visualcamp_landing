@@ -34,7 +34,7 @@ export function Faq() {
           {FAQS.map((faq, index) => (
             // 가장 큰 걱정(카메라)의 답은 처음부터 보이게 연다.
             <details key={faq.question} open={index === 0} className="group border-b border-border">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 rounded-control py-5 text-body-lg font-semibold text-ink transition-colors duration-150 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 rounded-control py-5 text-body-lg font-semibold text-ink transition-colors duration-150 hover:text-leaf-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf [&::-webkit-details-marker]:hidden">
                 {faq.question}
                 <span
                   aria-hidden

@@ -1,11 +1,15 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
 
-type Variant = "primary" | "secondary";
+/**
+ * primary: 라임 알약 (주요 CTA) / dark: 네이비 알약 (마지막 행동: 폼 제출·CTA 띠)
+ * link: 밑줄 글자 + ↗ (보조 이동, 예: 앱 살펴보기)
+ */
+type Variant = "primary" | "dark" | "link";
 type Size = "md" | "sm";
 
 type CommonProps = {
   variant?: Variant;
-  /** md: 본문 CTA·제출(48px), sm: 헤더 등 좁은 자리(40px) */
+  /** md: 본문 CTA·제출(48px), sm: 헤더 등 좁은 자리(40px). link에는 적용하지 않는다. */
   size?: Size;
   children: ReactNode;
   className?: string;
@@ -25,21 +29,24 @@ type ActionButtonProps = CommonProps & { href?: undefined } & Omit<
 
 export type ButtonProps = LinkButtonProps | ActionButtonProps;
 
+const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf";
+
 const BASE =
-  "inline-flex items-center justify-center gap-2 rounded-control text-body font-semibold " +
-  "transition-colors duration-150 " +
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent " +
-  "disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 font-bold transition-colors duration-150 " +
+  `${FOCUS} disabled:cursor-not-allowed disabled:opacity-50`;
 
 // 같은 속성의 클래스는 적힌 순서가 아니라 CSS 생성 순서로 이기므로, className으로 덮어쓰지 말고 size로 고른다.
 const SIZES: Record<Size, string> = {
-  md: "min-h-12 px-6",
-  sm: "min-h-10 px-4",
+  md: "min-h-12 px-7 text-body",
+  sm: "min-h-10 px-5 text-caption",
 };
 
 const VARIANTS: Record<Variant, string> = {
-  primary: "bg-accent text-accent-ink hover:bg-accent-strong disabled:hover:bg-accent",
-  secondary: "border border-border bg-surface text-ink hover:border-ink disabled:hover:border-border",
+  primary: "rounded-chip bg-primary text-ink hover:bg-primary-strong disabled:hover:bg-primary",
+  dark: "rounded-chip bg-navy text-primary hover:bg-navy-strong disabled:hover:bg-navy",
+  link:
+    "rounded-control text-body text-ink underline decoration-border decoration-2 underline-offset-8 " +
+    "hover:decoration-leaf",
 };
 
 /**
@@ -53,7 +60,8 @@ export function Button({
   children,
   ...rest
 }: ButtonProps) {
-  const classes = `${BASE} ${SIZES[size]} ${VARIANTS[variant]} ${className}`;
+  const sizeClass = variant === "link" ? "min-h-12" : SIZES[size];
+  const classes = `${BASE} ${sizeClass} ${VARIANTS[variant]} ${className}`;
 
   if (rest.href !== undefined) {
     return (

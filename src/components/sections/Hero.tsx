@@ -28,7 +28,7 @@ export function Hero() {
 
           <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6 md:justify-center xl:justify-start">
             <Button href="#apply">
-              35일 다시 읽기 신청 <span aria-hidden>→</span>
+              수능 비문학 다시 읽기 신청 <span aria-hidden>→</span>
             </Button>
             <Button href={PLAY_STORE_URL} variant="link" target="_blank" rel="noopener noreferrer">
               앱 살펴보기 <span aria-hidden>↗</span>

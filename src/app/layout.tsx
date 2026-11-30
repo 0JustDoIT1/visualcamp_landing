@@ -19,9 +19,9 @@ const notoSerifKr = Noto_Serif_KR({
 const PRETENDARD_CSS =
   "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css";
 
-const TITLE = "2027 수능 비문학, 35일 다시 읽기 | 천지문";
+const TITLE = "2027학년도 수능 비문학, 내 눈으로 다시 읽기 | 천지문";
 const DESCRIPTION =
-  "올해 수능 비문학, 당신의 눈은 어디서 멈췄을까. 시선추적 리포트로 내 읽기를 확인하고 35일 동안 다시 읽어 보세요.";
+  "올해 수능 비문학, 당신의 눈은 어디서 멈췄을까. 2027학년도 수능 비문학 지문을 다시 읽고, 응시자 평균과 비교한 내 시선 리포트를 받아 보세요.";
 
 /**
  * 공유 미리보기·대표 주소에 쓰는 사이트 주소. 주소를 코드에 적지 않고 Vercel이 넣어 주는 프로덕션 도메인을 쓴다.

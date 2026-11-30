@@ -7,7 +7,7 @@ import { Sprout } from "@/components/ui/Sprout";
 
 const NAV_LINKS = [
   { href: "#how", label: "학습 방식" },
-  { href: "#event", label: "35일 이벤트" },
+  { href: "#event", label: "수능 이벤트" },
   { href: "#faq", label: "FAQ" },
 ] as const;
 
@@ -71,7 +71,7 @@ export function Header() {
 
         <div className="hidden md:block">
           <Button href="#apply" size="sm">
-            35일 다시 읽기 신청
+            수능 비문학 다시 읽기 신청
           </Button>
         </div>
 

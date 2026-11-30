@@ -9,7 +9,7 @@ import { formatApplyPeriod, formatDotDate } from "@/lib/events/format";
 
 const EVENT_ID = "csat-2027-gaze-report";
 
-/** STEP 2(35일 다시 물 주기) 진행 기간. 신청 마감 다음 날부터 35일. */
+/** STEP 2(이어서 35일 다시 물 주기) 진행 기간. 신청 마감 다음 날부터 35일. */
 const CHALLENGE_START = new Date("2027-01-05T00:00:00+09:00");
 const CHALLENGE_END = new Date("2027-02-08T00:00:00+09:00");
 
@@ -30,10 +30,10 @@ const STEPS: Step[] = [
       </span>
     ),
     icon: <BookIcon />,
-    items: ["올해 수능 비문학 지문 우선 공개", "응시자 평균 시선 패턴과 비교하는 내 시선 리포트"],
+    items: ["2027학년도 수능 비문학 지문 우선 공개", "응시자 평균 시선 패턴과 비교하는 내 시선 리포트"],
   },
   {
-    label: "STEP 2 · 35일 동안",
+    label: "STEP 2 · 이어서 35일",
     aside: (
       <Chip tone="outline">
         {formatDotDate(CHALLENGE_START)} — {formatDotDate(CHALLENGE_END)}
@@ -46,7 +46,8 @@ const STEPS: Step[] = [
 
 /**
  * 이벤트. 앞 섹션이 설득한 내용을 "그래서 지금 무엇을 하면 되는지"로 바꿔 신청으로 넘긴다.
- * 신청하면 바로 받는 것(STEP 1)을 먼저, 35일 과정(STEP 2)을 다음에 시간 순서로 보여 준다.
+ * 중심은 막 치른 2027학년도 수능 비문학을 내 눈으로 다시 읽는 것(STEP 1: 지문 공개 + 시선 리포트),
+ * 35일 다시 읽기(STEP 2)는 받은 리포트로 이어 가는 다음 단계로 둔다.
  * 1024px 이상은 왼쪽 정보·타임라인 / 오른쪽 신청 폼, 모바일은 정보 → 폼.
  */
 export function Event() {
@@ -62,13 +63,13 @@ export function Event() {
         <div>
           <p className="flex items-center gap-4 text-caption font-semibold text-leaf-text">
             <span aria-hidden className="h-px w-10 bg-leaf/50" />
-            <span className="rounded-chip bg-leaf-soft px-4 py-1.5">2027 수능 비문학 · 무료 이벤트</span>
+            <span className="rounded-chip bg-leaf-soft px-4 py-1.5">2027학년도 수능 · 무료 이벤트</span>
             <span aria-hidden className="h-px w-10 bg-leaf/50" />
           </p>
           <h2 id="event-title" className="mt-6 text-display text-ink">
-            2027 수능 비문학,
+            수능 비문학,
             <br />
-            35일 다시 읽기
+            내 눈으로 다시 읽기
           </h2>
           <Swoosh className="mt-1 w-56 md:w-72" />
 
@@ -120,7 +121,7 @@ export function Event() {
           id="apply"
           className="self-start rounded-card border border-border bg-surface p-6 shadow-[0_12px_32px_-20px_rgb(19_35_63/0.35)] md:p-8"
         >
-          <h3 className="border-l-4 border-leaf pl-3 text-h2 text-ink">35일 다시 읽기 신청</h3>
+          <h3 className="border-l-4 border-leaf pl-3 text-h2 text-ink">수능 비문학 다시 읽기 신청</h3>
           <ApplicationForm eventId={EVENT_ID} period={period} />
         </div>
       </Container>

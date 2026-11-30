@@ -8,7 +8,7 @@ export function MobileCta() {
   return (
     <div data-fixed-bar className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-bg/90 px-4 py-3 backdrop-blur md:hidden">
       <Button href="#apply" variant="dark" className="w-full">
-        35일 다시 읽기 신청 <span aria-hidden>↗</span>
+        수능 비문학 다시 읽기 신청 <span aria-hidden>↗</span>
       </Button>
     </div>
   );

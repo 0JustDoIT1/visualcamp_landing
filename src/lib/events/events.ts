@@ -9,7 +9,7 @@ export type EventDefinition = {
 
 const CSAT_2027_GAZE_REPORT: EventDefinition = {
   id: "csat-2027-gaze-report",
-  title: "2027 수능 비문학, 35일 다시 읽기",
+  title: "2027학년도 수능 비문학, 내 눈으로 다시 읽기",
   // 서버(Vercel)는 UTC이므로 KST 오프셋을 명시한다.
   // 2027학년도 수능(2026-11-19) 다음 날부터 신청을 받는다.
   opensAt: new Date("2026-11-20T00:00:00+09:00"),

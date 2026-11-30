@@ -10,7 +10,8 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "clean": "node -e \"for (const p of ['.next','next-env.d.ts','tsconfig.tsbuildinfo']) require('fs').rmSync(p,{recursive:true,force:true})\"",
-    "verify": "npm run clean && npm run lint && npm run typecheck && npm run test && npm run build"
+    "verify": "npm run clean && npm run lint && npm run typecheck && npm run test && npm run build && npm run test:a11y",
+    "test:a11y": "playwright test"
   },
   "dependencies": {
     "@hookform/resolvers": "7.0.10",
@@ -21,6 +22,8 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.1",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "22.20.7",
     "@types/react": "^19",

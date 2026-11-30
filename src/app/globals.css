@@ -96,6 +96,17 @@
   --font-serif: var(--font-noto-serif-kr), "Nanum Myeongjo", serif;
 }
 
+/* 메뉴·신청 버튼으로 섹션 이동 시 부드럽게 (움직임 줄이기면 바로 이동) */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
   background-color: var(--color-bg);
   color: var(--color-ink);

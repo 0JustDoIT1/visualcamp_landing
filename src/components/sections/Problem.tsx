@@ -23,7 +23,7 @@ export function Problem() {
           }
           align="center"
         />
-        <figure className="mx-auto mt-10 max-w-2xl">
+        <figure className="mx-auto mt-10 max-w-xl">
           <RereadLines />
           <figcaption className="mt-4 text-center text-body text-muted">
             어디서 되돌아갔는지 알면, 무엇을 연습해야 할지도 보여요.

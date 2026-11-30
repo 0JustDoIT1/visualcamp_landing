@@ -1,5 +1,7 @@
 import { Container } from "@/components/ui/Container";
+import { Leaves } from "@/components/ui/Leaves";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Swoosh } from "@/components/ui/Sprout";
 
 /**
  * 신청 직전 망설임만 다룬다 (개인정보 → 대상 → 비용 순).
@@ -8,15 +10,15 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 const FAQS = [
   {
     question: "카메라로 얼굴을 찍나요?",
-    answer: "아니요. 카메라는 눈이 화면의 어디를 보는지 계산하는 데만 쓰입니다. 영상은 저장하지 않고 시선 좌표만 분석합니다.",
+    answer: "아니요. 전면 카메라는 시선 추적에만 쓰여요. 얼굴 사진이나 영상은 저장하지 않고, 시선 좌표만 분석해요.",
   },
   {
     question: "누가 신청할 수 있나요?",
-    answer: "2028학년도 수능을 준비하는 예비 고3을 기준으로 만들었고, 예비 고2와 N수생도 신청할 수 있습니다.",
+    answer: "예비 고3을 중심으로, 예비 고2와 N수생도 신청할 수 있어요.",
   },
   {
-    question: "비용이 드나요?",
-    answer: "이벤트 신청과 35일 다시 읽기 참여는 무료입니다. 35일을 완주하면 프리미엄 1개월을 드립니다.",
+    question: "참여 비용이 있나요?",
+    answer: "신청과 35일 다시 읽기 모두 무료예요. 35일을 완주하면 프리미엄 1개월도 드려요.",
   },
 ] as const;
 
@@ -26,24 +28,37 @@ const FAQS = [
  */
 export function Faq() {
   return (
-    <section id="faq" aria-labelledby="faq-title" className="scroll-mt-16 border-t border-border py-section">
-      <Container className="grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
-        <SectionHeading id="faq-title" eyebrow="자주 묻는 질문" title="신청 전에 확인해 보세요" />
+    <section id="faq" aria-labelledby="faq-title" className="relative scroll-mt-16 overflow-hidden py-section">
+      <Leaves corner="top-left" />
+      <Leaves corner="top-right" />
 
-        <div className="border-t border-border">
+      <Container className="relative">
+        <SectionHeading
+          id="faq-title"
+          eyebrow="FAQ"
+          eyebrowStyle="chip"
+          title="시작하기 전에, 궁금한 점을 확인해 보세요."
+          align="center"
+        />
+        <Swoosh className="mx-auto mt-2 w-56 md:w-72" />
+
+        <div className="mx-auto mt-10 max-w-4xl border-t border-border">
           {FAQS.map((faq, index) => (
             // 가장 큰 걱정(카메라)의 답은 처음부터 보이게 연다.
             <details key={faq.question} open={index === 0} className="group border-b border-border">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 rounded-control py-5 text-body-lg font-semibold text-ink transition-colors duration-150 hover:text-leaf-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf [&::-webkit-details-marker]:hidden">
-                {faq.question}
+              <summary className="flex cursor-pointer list-none items-center gap-4 rounded-control py-5 text-body-lg font-bold text-ink transition-colors duration-150 hover:text-leaf-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf md:gap-5 [&::-webkit-details-marker]:hidden">
                 <span
                   aria-hidden
-                  className="text-h3 font-normal text-muted transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none"
+                  className="flex size-9 shrink-0 items-center justify-center rounded-full bg-leaf-soft text-h3 font-medium text-leaf-text"
                 >
-                  +
+                  <span className="group-open:hidden">+</span>
+                  <span className="hidden group-open:inline">−</span>
                 </span>
+                <span aria-hidden className="h-5 w-px bg-leaf/40" />
+                {faq.question}
               </summary>
-              <p className="pb-6 text-body text-muted">{faq.answer}</p>
+              {/* 질문 글자 시작에 맞춘 들여쓰기: 아이콘 36 + 간격 16 + 선 1 + 간격 16 = 69px (768px+는 간격 20 → 77px) */}
+              <p className="pr-2 pb-6 pl-[69px] text-body text-muted md:pl-[77px]">{faq.answer}</p>
             </details>
           ))}
         </div>

@@ -1,3 +1,4 @@
+import { CtaBand } from "@/components/sections/CtaBand";
 import { Faq } from "@/components/sections/Faq";
 import { Features } from "@/components/sections/Features";
 import { Footer } from "@/components/sections/Footer";
@@ -39,6 +40,7 @@ export default function Home() {
         ))}
 
         <Faq />
+        <CtaBand />
       </main>
 
       <Footer />

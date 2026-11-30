@@ -25,3 +25,19 @@ export function SproutDivider({ className = "" }: { className?: string }) {
     </div>
   );
 }
+
+/** 제목 아래 손그림 밑줄 + 끝의 새싹 (FAQ·Event 제목 강조). 장식이므로 숨긴다. */
+export function Swoosh({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 260 36" aria-hidden focusable="false" className={className}>
+      <path
+        d="M4 26C60 18 120 30 150 22c18-5 6-10-6-4 30 2 70-6 96-14"
+        className="fill-none stroke-leaf"
+        strokeWidth={2.5}
+        strokeLinecap="round"
+      />
+      <path d="M244 8c0-5 3-8 9-8 0 5-3 8-9 8Z" className="fill-leaf" />
+      <path d="M244 8c-1-4-4-6-8-5 1 4 4 6 8 5Z" className="fill-leaf opacity-80" />
+    </svg>
+  );
+}

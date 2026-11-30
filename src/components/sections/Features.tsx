@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Donut } from "@/components/sections/How";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { RevealOnView } from "@/components/ui/RevealOnView";
+import { HIDE_UNTIL_SHOWN, RevealOnView } from "@/components/ui/RevealOnView";
 import { Sprout, SproutDivider } from "@/components/ui/Sprout";
 import { PLAY_STORE_URL } from "@/lib/links";
 import { PASSAGE_DOMAINS } from "@/lib/passage-domains";
@@ -11,10 +11,18 @@ import { PASSAGE_DOMAINS } from "@/lib/passage-domains";
 const REVIEW_DAYS = [3, 14, 35] as const;
 const LAST_DAY = REVIEW_DAYS[REVIEW_DAYS.length - 1];
 
-/** 재생: 선이 자라는 시간(globals.css --animate-grow-x와 같게), 새싹이 돋는 시점 (초) */
+/**
+ * 카드 그림 재생 (초). 세 카드 모두 화면에 들어오면 한 번, 1.5초 안쪽.
+ * GROW_SECONDS는 globals.css --animate-grow-x 길이와 같게 둔다.
+ */
+const CHECK_STAGGER = 0.25;
+const DOMAIN_STAGGER = 0.18;
 const GROW_SECONDS = 1.2;
-const SPROUT_DELAY = 0.5;
-const HIDE_UNTIL_SHOWN = "group-data-[reveal=pending]/reveal:opacity-0";
+/** 점이 채워진 뒤 새싹이 돋기까지 */
+const SPROUT_LAG = 0.2;
+/** 물 줄 때마다 커지는 새싹 (3일 → 14일 → 35일) */
+const SPROUT_SIZES = ["size-5", "size-6", "size-8"] as const;
+const CHECKED_DAYS = 3;
 
 const FEATURES: { title: string; description: string; visual: ReactNode }[] = [
   { title: "매일 3개 지문", description: "꾸준한 비문학 읽기 루틴", visual: <WeekVisual /> },
@@ -68,52 +76,55 @@ export function Features() {
   );
 }
 
-/** 요일 체크: 월·화·수 완료 (장식 예시) */
+/** 요일 체크: 월·화·수 완료 (장식 예시). 화면에 들어오면 월 → 화 → 수 차례로 채워진다. */
 function WeekVisual() {
   const days = ["월", "화", "수", "목", "금", "토", "일"];
   return (
-    <div className="grid w-full grid-cols-7 gap-1 rounded-control border border-border bg-bg/60 px-3 py-4 text-center">
+    <RevealOnView className="grid w-full grid-cols-7 gap-1 rounded-control border border-border bg-bg/60 px-3 py-4 text-center">
       {days.map((day, i) => (
         <div key={day} className="flex flex-col items-center gap-2">
           <span className="text-caption text-muted">{day}</span>
-          {i < 3 ? (
-            <span className="flex size-7 items-center justify-center rounded-full bg-leaf text-[13px] font-bold text-surface">
-              ✓
-            </span>
-          ) : (
-            <span className="size-7 rounded-full border-2 border-border bg-surface" />
-          )}
+          {/* 빈 칸을 깔고 그 위에 체크가 돋는다 (재생 전에도 자리는 그대로) */}
+          <span className="relative size-7 rounded-full border-2 border-border bg-surface">
+            {i < CHECKED_DAYS && (
+              <span
+                style={{ animationDelay: `${i * CHECK_STAGGER}s` }}
+                className={`absolute -inset-0.5 flex items-center justify-center rounded-full bg-leaf text-[13px] font-bold text-surface group-data-[reveal=shown]/reveal:motion-safe:animate-gaze-dot ${HIDE_UNTIL_SHOWN}`}
+              >
+                ✓
+              </span>
+            )}
+          </span>
         </div>
       ))}
-    </div>
+    </RevealOnView>
   );
 }
 
-/** 5분야 도넛 + 양옆 이름 (왼쪽 3, 오른쪽 2) */
+/** 5분야 도넛 + 양옆 이름 (왼쪽 3, 오른쪽 2). 화면에 들어오면 조각과 이름이 분야 순서대로 하나씩 나타난다. */
 function DomainsVisual() {
-  const left = PASSAGE_DOMAINS.slice(0, 3);
-  const right = PASSAGE_DOMAINS.slice(3);
+  const label = (name: string, index: number) => (
+    <li
+      key={name}
+      style={{ animationDelay: `${index * DOMAIN_STAGGER}s` }}
+      className={`group-data-[reveal=shown]/reveal:motion-safe:animate-gaze-fade ${HIDE_UNTIL_SHOWN}`}
+    >
+      {name}
+    </li>
+  );
   return (
-    <div className="flex w-full items-center justify-between gap-2 text-caption text-muted">
-      <ul className="flex flex-col gap-5 text-right">
-        {left.map((name) => (
-          <li key={name}>{name}</li>
-        ))}
-      </ul>
-      <Donut segments={PASSAGE_DOMAINS.length} className="size-28 shrink-0" />
-      <ul className="flex flex-col gap-5">
-        {right.map((name) => (
-          <li key={name}>{name}</li>
-        ))}
-      </ul>
-    </div>
+    <RevealOnView className="flex w-full items-center justify-between gap-2 text-caption text-muted">
+      <ul className="flex flex-col gap-5 text-right">{PASSAGE_DOMAINS.slice(0, 3).map((name, i) => label(name, i))}</ul>
+      <Donut segments={PASSAGE_DOMAINS.length} stagger={DOMAIN_STAGGER} className="size-28 shrink-0" />
+      <ul className="flex flex-col gap-5">{PASSAGE_DOMAINS.slice(3).map((name, i) => label(name, i + 3))}</ul>
+    </RevealOnView>
   );
 }
 
 /**
- * 선의 시작(틀린 날)부터 35일까지, 복습 시점을 실제 비율대로. 첫 복습에 새싹이 돋는다.
+ * 선의 시작(틀린 날)부터 35일까지, 복습 시점을 실제 비율대로. 세 번 모두 채워진 완주 모습.
  * 3일 지점이 시작과 가까워 시작점 표시는 두지 않는다 (글자 겹침 방지, 시안과 같음).
- * 화면에 들어오면 한 번: 선이 35일 쪽으로 자라며 지나는 복습 시점마다 점이 돋고, 첫 복습에 새싹이 올라온다.
+ * 화면에 들어오면 한 번: 선이 35일 쪽으로 자라며 지나는 복습 시점마다 ✓가 채워지고, 물 줄 때마다 새싹이 더 크게 돋는다.
  */
 function ReviewVisual() {
   return (
@@ -123,28 +134,25 @@ function ReviewVisual() {
       />
       {REVIEW_DAYS.map((day, i) => {
         const left = `${(day / LAST_DAY) * 100}%`;
-        const done = i === 0;
-        // 자라는 선이 그 지점에 닿을 때 점이 돋는다
-        const delay = { animationDelay: `${(day / LAST_DAY) * GROW_SECONDS}s` };
+        // 자라는 선이 그 지점에 닿을 때 점이 채워진다
+        const dotDelay = (day / LAST_DAY) * GROW_SECONDS;
+        const delay = { animationDelay: `${dotDelay}s` };
         return (
           <span key={day}>
-            {done && (
-              <span style={{ left }} className="absolute top-0 -translate-x-1/2">
-                <span
-                  style={{ animationDelay: `${SPROUT_DELAY}s` }}
-                  className={`block origin-bottom group-data-[reveal=shown]/reveal:motion-safe:animate-gaze-dot ${HIDE_UNTIL_SHOWN}`}
-                >
-                  <Sprout className="size-7" />
-                </span>
+            {/* 새싹 밑동이 점 바로 위(40px)에 오게 아래 기준으로 세운다 */}
+            <span style={{ left }} className="absolute top-[40px] -translate-x-1/2 -translate-y-full">
+              <span
+                style={{ animationDelay: `${dotDelay + SPROUT_LAG}s` }}
+                className={`block origin-bottom group-data-[reveal=shown]/reveal:motion-safe:animate-gaze-dot ${HIDE_UNTIL_SHOWN}`}
+              >
+                <Sprout className={SPROUT_SIZES[i]} />
               </span>
-            )}
+            </span>
             <span
               style={{ left, ...delay }}
-              className={`absolute top-[40px] flex size-6 -translate-x-1/2 items-center justify-center rounded-full border-2 text-[11px] font-bold group-data-[reveal=shown]/reveal:motion-safe:animate-gaze-dot ${HIDE_UNTIL_SHOWN} ${
-                done ? "border-leaf bg-leaf text-surface" : "border-leaf bg-surface"
-              }`}
+              className={`absolute top-[40px] flex size-6 -translate-x-1/2 items-center justify-center rounded-full border-2 border-leaf bg-leaf text-[11px] font-bold text-surface group-data-[reveal=shown]/reveal:motion-safe:animate-gaze-dot ${HIDE_UNTIL_SHOWN}`}
             >
-              {done ? "✓" : ""}
+              ✓
             </span>
             <span
               style={{ left, ...delay }}

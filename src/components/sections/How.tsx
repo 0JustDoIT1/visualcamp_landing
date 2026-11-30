@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Container } from "@/components/ui/Container";
+import { HIDE_UNTIL_SHOWN } from "@/components/ui/RevealOnView";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { PASSAGE_DOMAINS } from "@/lib/passage-domains";
 
@@ -129,15 +130,27 @@ function ReportVisual() {
   );
 }
 
-/** 조각마다 잎 초록 농도만 다른 도넛 (최대 6조각). Features에서도 쓴다. */
-const DONUT_OPACITIES = ["opacity-90", "opacity-60", "opacity-75", "opacity-45", "opacity-80", "opacity-55"];
+/**
+ * 조각마다 잎 초록 농도만 다른 도넛 (최대 6조각). Features에서도 쓴다.
+ * stagger(초)를 주면 RevealOnView 안에서 조각이 그 간격으로 하나씩 나타난다.
+ */
+// 농도는 선 색 투명도로 준다 (opacity는 등장 애니메이션이 쓰므로 겹치지 않게)
+const DONUT_SHADES = ["stroke-leaf/90", "stroke-leaf/60", "stroke-leaf/75", "stroke-leaf/45", "stroke-leaf/80", "stroke-leaf/55"];
 
-export function Donut({ segments, className = "" }: { segments: number; className?: string }) {
+export function Donut({
+  segments,
+  stagger,
+  className = "",
+}: {
+  segments: number;
+  stagger?: number;
+  className?: string;
+}) {
   // 한 조각 = 둘레 10 중 9 칠하고 1 비움
   const total = segments * 10;
   return (
     <svg viewBox="0 0 100 100" className={`-rotate-90 ${className}`}>
-      {DONUT_OPACITIES.slice(0, segments).map((opacity, i) => (
+      {DONUT_SHADES.slice(0, segments).map((shade, i) => (
         <circle
           key={i}
           cx="50"
@@ -146,7 +159,10 @@ export function Donut({ segments, className = "" }: { segments: number; classNam
           pathLength={total}
           strokeDasharray={`9 ${total - 9}`}
           strokeDashoffset={-i * 10}
-          className={`fill-none stroke-leaf stroke-[18] ${opacity}`}
+          style={stagger === undefined ? undefined : { animationDelay: `${i * stagger}s` }}
+          className={`fill-none stroke-[18] ${shade} ${
+            stagger === undefined ? "" : `group-data-[reveal=shown]/reveal:motion-safe:animate-gaze-fade ${HIDE_UNTIL_SHOWN}`
+          }`}
         />
       ))}
     </svg>

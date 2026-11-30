@@ -5,6 +5,9 @@ import { usePrefersReducedMotion } from "@/components/gaze/useGazePlayer";
 
 type RevealState = "static" | "pending" | "shown";
 
+/** 재생 전(화면 밖)에는 숨겨 두는 클래스. 재생 클래스(`group-data-[reveal=shown]/reveal:motion-safe:animate-*`)와 함께 쓴다. */
+export const HIDE_UNTIL_SHOWN = "group-data-[reveal=pending]/reveal:opacity-0";
+
 /**
  * 안의 그림을 화면에 처음 들어올 때 한 번만 재생하게 하는 감싸개 (data-reveal 속성만 바꾼다).
  * - static: 서버 렌더링·JS 없음·움직임 줄이기 → 완성 상태 그대로

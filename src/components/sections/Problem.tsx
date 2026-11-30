@@ -1,7 +1,7 @@
 import { PASSAGE_SOURCE } from "@/components/gaze/gaze-data";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { RevealOnView } from "@/components/ui/RevealOnView";
+import { HIDE_UNTIL_SHOWN, RevealOnView } from "@/components/ui/RevealOnView";
 import { SproutDivider } from "@/components/ui/Sprout";
 
 /**
@@ -66,7 +66,6 @@ const ARROW_HEAD = `M ${RETURN_END_X - 6} ${dotY(0)} L ${RETURN_END_X + 8} ${dot
 
 /** 재생 순서 (초): 둘째 줄 점 → 되돌아가는 선 → 첫째 줄 점·화살촉 */
 const TIMING = { dot: [1.25, 0], path: 0.35, arrow: 1.2 } as const;
-const HIDE_UNTIL_SHOWN = "group-data-[reveal=pending]/reveal:opacity-0";
 
 function RereadLines() {
   return (

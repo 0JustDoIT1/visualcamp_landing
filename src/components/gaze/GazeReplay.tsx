@@ -38,7 +38,7 @@ const READ_FULL_WIDTH = LAYOUT.textWidth + READ_PAD * 2;
 /**
  * Hero 지문 카드: 시선이 낱말을 따라 읽어 나가다 3줄에서 멈칫하고 2줄로 되돌아가 다시 읽는다.
  * 지나간 자리가 칠해지고, 다시 읽은 구절은 가장 진하게 + "눈이 멈춘 곳" 표시 (Hero 제목 "어디서 멈췄을까"에 대한 답).
- * 되돌아감 화살표는 Problem 섹션이 맡으므로 여기서는 그리지 않는다.
+ * 아래 안내 칸이 문제 제기("시간이 아니라 다시 읽기")를 맡아, 재생이 보여 준 장면을 한 줄로 짚는다 (Problem 섹션을 합침).
  * 화면에 들어오면 한 번(약 4초) 재생하고 완성 상태로 멈춘다. 움직임 줄이기면 완성 상태만.
  */
 export function GazeReplay() {
@@ -156,7 +156,10 @@ export function GazeReplay() {
       <div className="mt-4 flex items-center gap-4 rounded-card bg-leaf-soft/70 px-5 py-4">
         <BookIcon />
         <span aria-hidden className="h-6 w-px bg-leaf/40" />
-        <p className="text-body font-bold text-ink">내가 다시 읽은 곳에서, 독해의 단서를 발견해요.</p>
+        <p className="text-body font-bold text-ink">
+          시간이 부족했던 게 아니라,
+          <br className="sm:hidden" /> 이 문장을 다시 읽고 있었어요.
+        </p>
       </div>
 
     </div>

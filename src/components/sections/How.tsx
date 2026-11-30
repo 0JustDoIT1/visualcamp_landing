@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { HIDE_UNTIL_SHOWN, RevealOnView } from "@/components/ui/RevealOnView";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Sprout } from "@/components/ui/Sprout";
+import { Sprout, SproutDivider } from "@/components/ui/Sprout";
 import { PLAY_STORE_URL } from "@/lib/links";
 import { PASSAGE_DOMAINS } from "@/lib/passage-domains";
 
@@ -42,7 +42,7 @@ const SPROUT_LAG = 0.2;
 const SPROUT_SIZES = ["size-4", "size-5", "size-6"] as const;
 
 /**
- * 작동 방식 + 기능. Problem의 "같은 문장을 다시 읽고 있던 것"에 대한 해결: 읽고 → 되돌아간 문장을 찾고 → 그 문장을 연습한다.
+ * 작동 방식 + 기능. Hero 카드가 짚은 문제("이 문장을 다시 읽고 있었어요")에 대한 해결: 읽고 → 되돌아간 문장을 찾고 → 그 문장을 연습한다.
  * 단계마다 받쳐 주는 앱 기능(매일 3지문·5개 분야, 시선 표시, 다시 물 주기)을 카드 아래에 붙여 한 섹션으로 보여 준다.
  * 3단계 다시 물 주기는 Event의 35일 다시 읽기로 이어진다.
  * 카드마다 같은 세 문장을 두고 강조만 바꿔(읽기 → 되돌아간 문장 칠 → 그 문장만 다시) 흐름을 보여 준다.
@@ -53,6 +53,7 @@ export function How() {
   return (
     <section id="how" aria-labelledby="how-title" className="pb-section">
       <Container>
+        <SproutDivider className="mb-10" />
         <SectionHeading
           id="how-title"
           eyebrow="HOW IT WORKS"

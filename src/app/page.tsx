@@ -6,7 +6,6 @@ import { Header } from "@/components/sections/Header";
 import { Hero } from "@/components/sections/Hero";
 import { How } from "@/components/sections/How";
 import { MobileCta } from "@/components/sections/MobileCta";
-import { Problem } from "@/components/sections/Problem";
 
 export default function Home() {
   return (
@@ -15,7 +14,6 @@ export default function Home() {
 
       <main id="main" className="flex-1">
         <Hero />
-        <Problem />
         <How />
         <Event />
         <Faq />

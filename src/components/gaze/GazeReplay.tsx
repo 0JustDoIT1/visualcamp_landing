@@ -48,8 +48,10 @@ export function GazeReplay() {
   const phraseStates = phraseStatesUpTo(FIXATIONS, index);
   const readEnds = lineReadEndsUpTo(FIXATIONS, index);
   const current = index >= 0 && !done ? fixationPoint(FIXATIONS[index]) : null;
-  const [, labelAnchorX] = wordSpan(PHRASES.reread.line, PHRASES.reread.text);
-  const labelY = baseline(PHRASES.reread.line) - 36;
+  // "눈이 멈춘 곳" 칩 위치: 다시 읽은 구절 끝 위 (SVG 좌표를 % 로 바꿔, 글자 크기는 화면 폭과 무관하게 유지)
+  const [, rereadEnd] = wordSpan(PHRASES.reread.line, PHRASES.reread.text);
+  const chipLeft = `${(rereadEnd / LAYOUT.viewWidth) * 100}%`;
+  const chipTop = `${((baseline(PHRASES.reread.line) - 30) / LAYOUT.viewHeight) * 100}%`;
 
   return (
     <div
@@ -57,19 +59,20 @@ export function GazeReplay() {
       className="rounded-[1.5rem] border border-border bg-surface p-5 shadow-[0_20px_48px_-28px_rgb(19_35_63/0.35)] md:p-7"
     >
       {/* 카드 머리 */}
-      <div className="flex items-center justify-between gap-4 border-b border-border pb-4">
-        <p className="flex items-center gap-2.5 text-body-lg font-extrabold text-ink">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-border pb-4">
+        <p className="flex items-center gap-2.5 text-body-lg font-extrabold whitespace-nowrap text-ink">
           <EyeIcon />
           시선으로 읽는 지문
         </p>
-        <p className="text-caption text-muted">2013 6월 모의평가 · 과학</p>
+        <p className="text-caption whitespace-nowrap text-muted">2013 6월 모의평가 · 과학</p>
       </div>
 
+      <div className="relative mt-4">
       <svg
         viewBox={`0 0 ${LAYOUT.viewWidth} ${LAYOUT.viewHeight}`}
         role="img"
         aria-labelledby="gaze-title gaze-desc"
-        className="mt-4 h-auto w-full"
+        className="h-auto w-full"
       >
         <title id="gaze-title">지문을 읽는 시선 흐름 (예시)</title>
         <desc id="gaze-desc">
@@ -83,9 +86,9 @@ export function GazeReplay() {
           <rect
             key={line}
             x={READ_LEFT}
-            y={baseline(line) - 26}
+            y={baseline(line) - 28}
             width={READ_FULL_WIDTH}
-            height="36"
+            height="38"
             rx="9"
             style={{ transform: `scaleX(${end === null ? 0 : (end + READ_PAD - READ_LEFT) / READ_FULL_WIDTH})` }}
             className="origin-left fill-highlight transition-transform duration-200 ease-out [transform-box:fill-box] motion-reduce:transition-none"
@@ -100,9 +103,9 @@ export function GazeReplay() {
             <rect
               key={id}
               x={start - 8}
-              y={baseline(line) - 26}
+              y={baseline(line) - 28}
               width={end - start + 16}
-              height="36"
+              height="38"
               rx="9"
               className={`transition-[opacity,fill] duration-300 ease-out motion-reduce:transition-none ${PHRASE_FILL[phraseStates[id]]}`}
             />
@@ -116,25 +119,11 @@ export function GazeReplay() {
             x={LAYOUT.textX}
             y={baseline(i)}
             {...(i === LAST_LINE ? {} : { textLength: LAYOUT.textWidth, lengthAdjust: "spacing" })}
-            className="fill-ink font-serif text-[20px]"
+            className="fill-ink font-serif text-[23px]"
           >
             {line}
           </text>
         ))}
-
-        {/* "눈이 멈춘 곳" 표시: 다시 읽기가 끝나고 잠시 뒤 천천히 떠오른다 */}
-        {done && (
-          <g style={LABEL_FADE} className="motion-safe:animate-gaze-fade">
-            <path
-              d={`M ${labelAnchorX + 34} ${labelY + 4} C ${labelAnchorX + 20} ${labelY + 6}, ${labelAnchorX + 6} ${labelY + 12}, ${labelAnchorX} ${labelY + 22}`}
-              markerEnd="url(#label-arrow)"
-              className="fill-none stroke-leaf stroke-[1.5]"
-            />
-            <text x={labelAnchorX + 40} y={labelY + 8} className="fill-leaf-text text-[13px] font-bold">
-              눈이 멈춘 곳
-            </text>
-          </g>
-        )}
 
         {/* 지금 시선 */}
         {current && !reducedMotion && (
@@ -147,20 +136,21 @@ export function GazeReplay() {
           </g>
         )}
 
-        <defs>
-          <marker
-            id="label-arrow"
-            viewBox="0 0 10 10"
-            refX="6"
-            refY="5"
-            markerWidth="6"
-            markerHeight="6"
-            orient="auto-start-reverse"
-          >
-            <path d="M 0 0 L 10 5 L 0 10 z" className="fill-leaf" />
-          </marker>
-        </defs>
       </svg>
+
+        {/* "눈이 멈춘 곳": 다시 읽기가 끝나고 잠시 뒤 천천히 떠오른다 (그림 설명에 같은 내용이 있어 숨김) */}
+        {done && (
+          <span
+            aria-hidden
+            style={{ left: chipLeft, top: chipTop, ...LABEL_FADE }}
+            className="absolute -translate-x-1/2 -translate-y-full rounded-chip bg-leaf-text px-2 py-0.5 text-[11px] font-bold md:px-2.5 md:py-1 whitespace-nowrap text-surface shadow-[0_4px_12px_-4px_rgb(19_35_63/0.35)] motion-safe:animate-gaze-fade md:text-[13px]"
+          >
+            눈이 멈춘 곳
+            {/* 말풍선 꼬리 */}
+            <span className="absolute top-full left-1/2 size-2 -translate-x-1/2 -translate-y-1 rotate-45 bg-leaf-text" />
+          </span>
+        )}
+      </div>
 
       {/* 안내 칸 */}
       <div className="mt-4 flex items-center gap-4 rounded-card bg-leaf-soft/70 px-5 py-4">

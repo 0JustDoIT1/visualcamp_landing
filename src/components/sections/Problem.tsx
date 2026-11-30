@@ -40,14 +40,22 @@ const LINES = [
 ] as const;
 
 const TEXT_X = 28;
-const TEXT_WIDTH = 440;
+/** 가장 긴 줄의 폭. 짧은 줄은 글자 수 비율만큼만 써서 자간이 벌어지지 않게 한다. */
+const MAX_TEXT_WIDTH = 440;
 const BASELINES = [52, 124] as const;
-/** 두 줄 끝(같은 폭으로 맞춤) 옆 점 */
-const DOT_X = TEXT_X + TEXT_WIDTH + 22;
+
+/** 글자 폭 추정 (한글 1em, 공백·문장부호 0.3em) */
+const estimate = (text: string) => [...text].reduce((sum, char) => sum + (" .,".includes(char) ? 0.3 : 1), 0);
+const LONGEST = Math.max(...LINES.map(estimate));
+const lineWidth = (line: number) => (estimate(LINES[line]) / LONGEST) * MAX_TEXT_WIDTH;
+
+/** 각 줄 끝 옆 점 */
+const dotX = (line: number) => TEXT_X + lineWidth(line) + 22;
 const dotY = (line: number) => BASELINES[line] - 7;
 
 /** 둘째 줄을 읽다가 첫째 줄로 되돌아간 경로 (오른쪽으로 크게 돌아 위로) */
-const RETURN_PATH = `M ${DOT_X + 8} ${dotY(1)} C ${DOT_X + 60} ${dotY(1)}, ${DOT_X + 60} ${dotY(0)}, ${DOT_X + 14} ${dotY(0)}`;
+const RIGHT_EDGE = Math.max(dotX(0), dotX(1));
+const RETURN_PATH = `M ${dotX(1) + 8} ${dotY(1)} C ${RIGHT_EDGE + 60} ${dotY(1)}, ${RIGHT_EDGE + 60} ${dotY(0)}, ${dotX(0) + 14} ${dotY(0)}`;
 
 function RereadLines() {
   return (
@@ -76,7 +84,7 @@ function RereadLines() {
           <rect
             x={TEXT_X - 14}
             y={BASELINES[i] - 30}
-            width={TEXT_WIDTH + 28}
+            width={lineWidth(i) + 28}
             height="44"
             rx="22"
             className="fill-highlight"
@@ -84,13 +92,13 @@ function RereadLines() {
           <text
             x={TEXT_X}
             y={BASELINES[i]}
-            textLength={TEXT_WIDTH}
+            textLength={lineWidth(i)}
             lengthAdjust="spacing"
-            className="fill-ink font-serif text-[20px]"
+            className="fill-ink font-serif text-[22px]"
           >
             {line}
           </text>
-          <circle cx={DOT_X} cy={dotY(i)} r="6" className="fill-leaf stroke-bg stroke-2" />
+          <circle cx={dotX(i)} cy={dotY(i)} r="6" className="fill-leaf stroke-bg stroke-2" />
         </g>
       ))}
 

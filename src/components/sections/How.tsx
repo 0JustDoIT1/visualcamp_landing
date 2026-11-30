@@ -15,7 +15,7 @@ const STEPS: { title: string; visual: ReactNode }[] = [
  */
 export function How() {
   return (
-    <section id="how" aria-labelledby="how-title" className="scroll-mt-16 py-section">
+    <section id="how" aria-labelledby="how-title" className="scroll-mt-16 pb-section">
       <Container>
         <SectionHeading
           id="how-title"

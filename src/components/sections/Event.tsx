@@ -54,7 +54,7 @@ export function Event() {
   const period = event ? formatApplyPeriod(event) : null;
 
   return (
-    <section id="event" aria-labelledby="event-title" className="relative scroll-mt-16 overflow-hidden py-section">
+    <section id="event" aria-labelledby="event-title" className="relative scroll-mt-16 overflow-hidden pb-section">
       <Leaves corner="top-left" />
       <Leaves corner="top-right" />
 

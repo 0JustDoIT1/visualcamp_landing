@@ -29,7 +29,7 @@ const FAQS = [
  */
 export function Faq() {
   return (
-    <section id="faq" aria-labelledby="faq-title" className="relative scroll-mt-16 overflow-hidden py-section">
+    <section id="faq" aria-labelledby="faq-title" className="relative scroll-mt-16 overflow-hidden pb-section">
       <Leaves corner="top-left" />
       <Leaves corner="top-right" />
 

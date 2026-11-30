@@ -13,11 +13,16 @@ type ApplicationFormProps = {
   period: string | null;
 };
 
+// 포커스 링을 테두리 위에 겹쳐(안쪽 1px) 그려, 테두리와 링이 두 줄로 보이지 않게 한다.
 const FIELD_CONTROL =
   "h-12 w-full rounded-control border bg-surface px-4 text-body text-ink transition-colors duration-150 " +
-  "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-leaf";
+  "focus-visible:outline-2 focus-visible:-outline-offset-1";
 
-const controlBorder = (hasError: boolean) => (hasError ? "border-danger" : "border-border hover:border-muted");
+/** 오류 칸은 테두리와 포커스 링 모두 빨강, 평소에는 회색 테두리 + 초록 포커스 링 */
+const controlBorder = (hasError: boolean) =>
+  hasError
+    ? "border-danger focus-visible:outline-danger"
+    : "border-border hover:border-muted focus-visible:outline-leaf";
 
 /** 이벤트 신청 폼. 로직은 useApplicationForm, 이 컴포넌트는 화면만 그린다. */
 export function ApplicationForm({ eventId, period }: ApplicationFormProps) {

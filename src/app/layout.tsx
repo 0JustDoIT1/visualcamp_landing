@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Noto_Serif_KR } from "next/font/google";
+import { Toaster } from "sonner";
+import { Sprout } from "@/components/ui/Sprout";
 import "./globals.css";
 
 /** 지문 영역 전용 명조 (수능 시험지 느낌). 지문에만 쓰므로 미리 받지 않는다. */
@@ -40,6 +42,26 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           본문으로 건너뛰기
         </a>
         {children}
+        {/*
+          알림(토스트). 아래엔 모바일 하단 CTA가 있어 위 가운데, 고정 헤더(64px) 바로 아래에 띄운다.
+          기본 스타일을 끄고 디자인 토큰으로 그린다. 알림 영역은 aria-live="polite", 움직임 줄이기면 애니메이션 없음(sonner 기본).
+        */}
+        <Toaster
+          position="top-center"
+          offset={{ top: 80 }}
+          mobileOffset={{ top: 76 }}
+          containerAriaLabel="알림"
+          icons={{ success: <Sprout className="size-5" /> }}
+          toastOptions={{
+            unstyled: true,
+            classNames: {
+              toast:
+                "flex w-full items-center gap-3 rounded-chip bg-navy px-5 py-3.5 text-surface shadow-[0_12px_32px_-12px_rgb(19_35_63/0.6)]",
+              title: "text-body font-bold",
+              icon: "flex shrink-0 items-center",
+            },
+          }}
+        />
       </body>
     </html>
   );

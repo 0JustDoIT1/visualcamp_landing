@@ -3,6 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 import type { z } from "zod";
 import { applicationSchema } from "@/lib/applications/schema";
 import { interpretResponse, MESSAGES, type FormField } from "@/lib/applications/server-errors";
@@ -71,6 +72,8 @@ export function useApplicationForm(eventId: string) {
     switch (outcome.kind) {
       case "success":
         setStatus("success");
+        // 폼 카드가 완료 화면으로 바뀌는 것과 함께, 화면 위쪽에 잠깐 완료를 알린다 (다음 행동 안내는 완료 화면이 맡는다).
+        toast.success("35일 다시 읽기에 신청됐어요");
         break;
       case "closed":
         setStatus("closed");

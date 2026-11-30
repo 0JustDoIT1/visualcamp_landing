@@ -4,8 +4,8 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { RevealOnView } from "@/components/ui/RevealOnView";
 import { Sprout, SproutDivider } from "@/components/ui/Sprout";
-import { WEAK_TYPE_LABELS, WEAK_TYPES } from "@/lib/weak-types";
 import { PLAY_STORE_URL } from "@/lib/links";
+import { PASSAGE_DOMAINS } from "@/lib/passage-domains";
 
 /** 다시 물 주기 복습 간격 (일). 간격이 벌어지는 모습을 실제 비율로 그린다. */
 const REVIEW_DAYS = [3, 14, 35] as const;
@@ -16,12 +16,9 @@ const GROW_SECONDS = 1.2;
 const SPROUT_DELAY = 0.5;
 const HIDE_UNTIL_SHOWN = "group-data-[reveal=pending]/reveal:opacity-0";
 
-/** 6유형 이름 (앱이 시선으로 분석하는 유형) */
-const WEAK_TYPE_NAMES = WEAK_TYPES.map((type) => WEAK_TYPE_LABELS[type]);
-
 const FEATURES: { title: string; description: string; visual: ReactNode }[] = [
   { title: "매일 3개 지문", description: "꾸준한 비문학 읽기 루틴", visual: <WeekVisual /> },
-  { title: "6개 유형 약점 분석", description: WEAK_TYPE_NAMES.join(" · "), visual: <TypesVisual /> },
+  { title: "5개 분야 기출 지문", description: PASSAGE_DOMAINS.join(" · "), visual: <DomainsVisual /> },
   {
     title: "다시 물 주기",
     description: "틀린 문항의 근거를 3·14·35일 뒤 다시 확인",
@@ -30,8 +27,8 @@ const FEATURES: { title: string; description: string; visual: ReactNode }[] = [
 ];
 
 /**
- * 기능. 찾은 약점을 무엇으로 나아지게 하는지 보여 준다.
- * 카드 세 개가 "매일 읽기 → 약점 확인 → 잊기 전에 다시"라는 하나의 루틴으로 이어지고,
+ * 기능. 무엇을 어떻게 읽게 되는지 보여 준다.
+ * 카드 세 개가 "매일 읽기 → 여러 분야의 실제 기출 → 잊기 전에 다시"라는 하나의 루틴으로 이어지고,
  * 다시 물 주기는 다음 Event 섹션의 STEP 2와 같은 기능이다.
  */
 export function Features() {
@@ -92,10 +89,10 @@ function WeekVisual() {
   );
 }
 
-/** 6유형 도넛 + 양옆 이름 */
-function TypesVisual() {
-  const left = WEAK_TYPE_NAMES.slice(0, 3);
-  const right = WEAK_TYPE_NAMES.slice(3);
+/** 5분야 도넛 + 양옆 이름 (왼쪽 3, 오른쪽 2) */
+function DomainsVisual() {
+  const left = PASSAGE_DOMAINS.slice(0, 3);
+  const right = PASSAGE_DOMAINS.slice(3);
   return (
     <div className="flex w-full items-center justify-between gap-2 text-caption text-muted">
       <ul className="flex flex-col gap-5 text-right">
@@ -103,7 +100,7 @@ function TypesVisual() {
           <li key={name}>{name}</li>
         ))}
       </ul>
-      <Donut className="size-28 shrink-0" />
+      <Donut segments={PASSAGE_DOMAINS.length} className="size-28 shrink-0" />
       <ul className="flex flex-col gap-5">
         {right.map((name) => (
           <li key={name}>{name}</li>

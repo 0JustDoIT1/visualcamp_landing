@@ -1,11 +1,12 @@
 import type { ReactNode } from "react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { PASSAGE_DOMAINS } from "@/lib/passage-domains";
 
 const STEPS: { title: string; visual: ReactNode }[] = [
   { title: "지문을 읽어요", visual: <ReadVisual /> },
   { title: "시선 흐름을 기록해요", visual: <GazeVisual /> },
-  { title: "6개 유형 리포트를 확인해요", visual: <ReportVisual /> },
+  { title: "내 읽기 흐름을 확인해요", visual: <ReportVisual /> },
 ];
 
 /**
@@ -111,12 +112,12 @@ function GazeVisual() {
   );
 }
 
-/** 리포트 화면: 작은 도넛 + 유형별 막대 */
+/** 리포트 화면: 작은 도넛 + 막대 (장식) */
 function ReportVisual() {
   const bars = ["w-3/5", "w-2/5", "w-1/2", "w-1/3", "w-2/5"];
   return (
     <div className="flex h-full items-center gap-4">
-      <Donut className="size-24 shrink-0" />
+      <Donut segments={PASSAGE_DOMAINS.length} className="size-24 shrink-0" />
       <div className="flex flex-1 flex-col gap-2.5">
         {bars.map((w, i) => (
           <span key={i} className="h-2 rounded-full bg-border">
@@ -128,19 +129,22 @@ function ReportVisual() {
   );
 }
 
-/** 6조각 도넛 (조각마다 잎 초록 농도만 다르게). Features에서도 쓴다. */
-export function Donut({ className = "" }: { className?: string }) {
-  const opacities = ["opacity-90", "opacity-60", "opacity-75", "opacity-45", "opacity-80", "opacity-55"];
+/** 조각마다 잎 초록 농도만 다른 도넛 (최대 6조각). Features에서도 쓴다. */
+const DONUT_OPACITIES = ["opacity-90", "opacity-60", "opacity-75", "opacity-45", "opacity-80", "opacity-55"];
+
+export function Donut({ segments, className = "" }: { segments: number; className?: string }) {
+  // 한 조각 = 둘레 10 중 9 칠하고 1 비움
+  const total = segments * 10;
   return (
     <svg viewBox="0 0 100 100" className={`-rotate-90 ${className}`}>
-      {opacities.map((opacity, i) => (
+      {DONUT_OPACITIES.slice(0, segments).map((opacity, i) => (
         <circle
           key={i}
           cx="50"
           cy="50"
           r="36"
-          pathLength={60}
-          strokeDasharray="9 51"
+          pathLength={total}
+          strokeDasharray={`9 ${total - 9}`}
           strokeDashoffset={-i * 10}
           className={`fill-none stroke-leaf stroke-[18] ${opacity}`}
         />

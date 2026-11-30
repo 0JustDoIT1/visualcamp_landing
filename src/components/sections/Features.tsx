@@ -3,14 +3,14 @@ import { Donut } from "@/components/sections/How";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Sprout, SproutDivider } from "@/components/ui/Sprout";
-import { WEAK_TYPE_LABELS, WEAK_TYPES } from "@/lib/applications/schema";
+import { WEAK_TYPE_LABELS, WEAK_TYPES } from "@/lib/weak-types";
 import { PLAY_STORE_URL } from "@/lib/links";
 
 /** 다시 물 주기 복습 간격 (일). 간격이 벌어지는 모습을 실제 비율로 그린다. */
 const REVIEW_DAYS = [3, 14, 35] as const;
 const LAST_DAY = REVIEW_DAYS[REVIEW_DAYS.length - 1];
 
-/** 6유형 이름은 신청 스키마의 라벨과 같은 표현을 쓴다. */
+/** 6유형 이름 (앱이 시선으로 분석하는 유형) */
 const WEAK_TYPE_NAMES = WEAK_TYPES.map((type) => WEAK_TYPE_LABELS[type]);
 
 const FEATURES: { title: string; description: string; visual: ReactNode }[] = [

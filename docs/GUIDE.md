@@ -99,7 +99,6 @@ DB 연동, 로그인·신청 조회, 관리자 페이지, 확인 이메일 발�
   "name": "김천지",
   "email": "student@example.com",
   "grade": "PRE_HIGH3",
-  "weakTypes": ["INFERENCE", "APPLICATION"],
   "agreePrivacy": true,
   "agreeMarketing": false,
   "website": ""
@@ -111,7 +110,6 @@ DB 연동, 로그인·신청 조회, 관리자 페이지, 확인 이메일 발�
 | name | O | 앞뒤 공백 제거 후 2–20자 |
 | email | O | 공백 제거·소문자 정규화 후 최대 254자, 이메일 형식 |
 | grade | O | `PRE_HIGH3` / `PRE_HIGH2` / `N_SU` |
-| weakTypes | - | 기본 `[]`. `DETAIL`(세부 내용 일치) `INFERENCE`(추론) `APPLICATION`(사례 적용) `VOCABULARY`(어휘) `STRUCTURE`(전개 방식) `MAIN_IDEA`(핵심 논지) 중 0–3개, 중복 금지 |
 | agreePrivacy | O | boolean. `false`면 `CONSENT_REQUIRED` |
 | agreeMarketing | - | boolean, 기본 `false` |
 | website | - | 허니팟(화면에 숨김). 값이 있으면 저장하지 않고 201 응답 |
@@ -260,7 +258,7 @@ src/
 
 - [x] **B3. 입력 스키마 [Claude]**
   - 수정 대상: `src/lib/applications/schema.ts`
-  - 내용: 2장 요청 표대로. 학년·유형은 상수 배열로 export(폼 재사용). 이메일은 정규화 후 형식 검사(`" A@b.com "` 통과). 필드 오류를 `{ 필드: 첫 메시지 }`로 바꾸는 함수 포함
+  - 내용: 2장 요청 표대로. 학년은 상수 배열로 export(폼 재사용). 이메일은 정규화 후 형식 검사(`" A@b.com "` 통과). 필드 오류를 `{ 필드: 첫 메시지 }`로 바꾸는 함수 포함
   - 완료 기준: `npm run typecheck`
 
 - [x] **B4. 저장소 [Claude]**
@@ -298,6 +296,7 @@ src/
     | --- | --- | --- |
     | 성공 | 유효한 신청 | 201, 주입한 id·createdAt, 저장 1건 |
     | 성공 | 선택 필드 없이 신청 | 201 |
+    | 성공 | 정의되지 않은 필드(예전 형식의 weakTypes 등) 포함 | 201, 무시하고 저장 |
     | 형식 | 깨진 JSON | 400 `INVALID_BODY` |
     | 형식 | JSON 배열 본문 | 400 `INVALID_BODY` |
     | 형식 | Content-Type `text/plain` | 415 |
@@ -305,7 +304,6 @@ src/
     | 검증 | name 1자 / 21자 | 422 `fields.name` |
     | 검증 | 이메일 형식 오류 | 422 `fields.email` |
     | 검증 | 없는 grade | 422 `fields.grade` |
-    | 검증 | weakTypes 중복 / 4개 / 없는 값 | 422 `fields.weakTypes` |
     | 검증 | agreePrivacy가 boolean 아님 | 422 `fields.agreePrivacy` |
     | 검증 | 위 실패 케이스 모두 | 저장 0건 |
     | 검증 | name·email·grade 동시 오류 | `fields` 키가 정확히 3개 |
@@ -379,7 +377,7 @@ src/
 ### Phase E. 이벤트 섹션과 신청 폼 (12/5–6)
 
 - [x] **E1. Event 섹션 [Claude]** — 참고 시안 기준: 칩 "2027 수능 비문학 · 무료 이벤트", 제목 + 손그림 밑줄, 신청 기간·"신청부터 참여까지 무료" 칩, 세로 타임라인(아이콘 원 + 새싹, STEP 1 신청 즉시 + "새로운 리포트 제안" / STEP 2 35일 동안 + 기간). 1024px 이상은 왼쪽 정보 / 오른쪽 폼 카드(`#apply`), 모바일은 정보 → 폼. 날짜 표시는 `src/lib/events/format.ts`
-- [ ] **E2. 신청 폼 [Claude]**
+- [x] **E2. 신청 폼 [Claude]**
   - 수정 대상: `src/components/form/*`, Event 섹션
   - 내용:
     - 폼에 `id="apply"`를 주고, 헤더·Hero의 신청 CTA 주소를 `#event`에서 `#apply`로 바꿔 버튼을 누르면 폼으로 바로 이동하게 한다
@@ -388,7 +386,7 @@ src/
     - 서버 응답의 `fields`를 필드별로 표시, 상단 요약은 `aria-live`
     - `CONSENT_REQUIRED`, `ALREADY_APPLIED`, `EVENT_CLOSED`, `RATE_LIMITED`, 네트워크 오류마다 안내 문구
     - 제출 중 버튼 비활성·중복 제출 방지, 성공 시 폼 자리에 완료 상태
-    - weakTypes는 칩 선택(최대 3개, 초과 시 안내), 허니팟 필드는 화면과 보조기기 모두에서 숨김
+    - 허니팟 필드는 화면과 보조기기 모두에서 숨김. 오류 문구 자리는 한 줄 높이를 미리 확보해 오류가 나도 폼 높이가 변하지 않게
     - 신청 기간 밖이면 폼 대신 안내 (기간 판정은 서버 응답 기준, 화면에는 기간 표시)
   - 완료 기준: 각 오류 케이스를 실제로 발생시켜 표시 확인, 키보드만으로 작성·제출 가능, `npm run lint`·`typecheck`·`test`
   - 참고: 신청 기간 밖 안내 화면은 실제 시각으로는 볼 수 없으므로, 서버가 `EVENT_CLOSED`를 돌려주는 경우를 개발 중에 임시로 만들어 확인한다 (확인 후 원복).
@@ -441,3 +439,5 @@ src/
 - 2026-11-30 | 디자인 방향을 참고 시안 기준 새싹 초록으로 변경(주황 폐기), 말투 해요체, 순서는 F0-1 토큰·부품 → E1·E2 → F0-2 섹션 정리, 지문 목업은 실제 기출 지문 일부 인용 | Event 시안이 완성형이라 지금 스타일로 만들면 다시 만들어야 함. 새싹 = 다시 물 주기 모티프
 - 2026-11-30 | F0-2를 E1·E2보다 먼저 진행, 모바일 헤더는 시안대로 햄버거 + 하단 고정 CTA, Event는 시안 기준(옅은 초록 배경 대신 오프화이트 + 잎 장식) | 색만 바뀐 중간 상태에서 Event를 만들면 혼자 튀므로
 - 2026-11-30 | FAQ는 하나 열면 나머지가 닫히는 구조, 디자인은 현재 상태로 진행 후 F0-3(시선 비주얼 인터랙티브)·F0-4(디자인 다듬기)에서 개선 | 사용자 결정
+- 2026-11-30 | 신청 폼: 시안 구성(이름·이메일·학년·취약 유형 칩·동의) + 동의 "자세히"(수집 항목·목적·보유 기간), 마케팅 동의 칸은 두지 않음(기본 false), 서버 응답 해석은 순수 함수 `server-errors.ts` + 단위 테스트, 서버·스키마 문구 해요체, 오류 색 토큰 danger 추가 | 동의를 받으려면 무엇에 동의하는지 보여야 함, 폼이 서버 계약을 제대로 해석하는지 자동으로 지키기 위해
+- 2026-11-30 | 신청에서 취약 유형(weakTypes)을 받지 않음 — 폼·스키마·저장 타입·API 명세·테스트에서 제거(6유형 표시용 상수는 `src/lib/weak-types.ts`), 정의되지 않은 필드는 무시 | 약점은 앱이 시선으로 찾아 준다는 메시지와 어긋나고, 받은 값을 쓸 곳이 없어 최소 수집 원칙에 맞게

@@ -70,7 +70,7 @@ export function Header() {
         </nav>
 
         <div className="hidden md:block">
-          <Button href="#event" size="sm">
+          <Button href="#apply" size="sm">
             35일 다시 읽기 신청
           </Button>
         </div>

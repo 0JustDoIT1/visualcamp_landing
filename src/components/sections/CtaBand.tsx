@@ -28,7 +28,7 @@ export function CtaBand() {
           <p className="mt-3 text-body-lg text-surface/80">읽기의 흐름을 돌아보는 35일을 시작해요.</p>
         </div>
         <div className="flex items-end gap-4">
-          <Button href="#event">
+          <Button href="#apply">
             35일 다시 읽기 신청 <span aria-hidden>↗</span>
           </Button>
           <Sprout className="hidden size-14 md:block" />

@@ -14,26 +14,6 @@ export const GRADE_LABELS: Record<Grade, string> = {
   N_SU: "N수생",
 };
 
-export const WEAK_TYPES = [
-  "DETAIL",
-  "INFERENCE",
-  "APPLICATION",
-  "VOCABULARY",
-  "STRUCTURE",
-  "MAIN_IDEA",
-] as const;
-export type WeakType = (typeof WEAK_TYPES)[number];
-
-export const WEAK_TYPE_LABELS: Record<WeakType, string> = {
-  DETAIL: "세부 내용 일치",
-  INFERENCE: "추론",
-  APPLICATION: "사례 적용",
-  VOCABULARY: "어휘",
-  STRUCTURE: "전개 방식",
-  MAIN_IDEA: "핵심 논지",
-};
-
-export const MAX_WEAK_TYPES = 3;
 
 export const applicationSchema = z.object({
   name: z
@@ -46,22 +26,13 @@ export const applicationSchema = z.object({
     .string({ error: "이메일을 입력해 주세요." })
     .trim()
     .toLowerCase()
-    .max(254, { error: "이메일이 너무 깁니다." })
-    .pipe(z.email({ error: "올바른 이메일 형식이 아닙니다." })),
+    .max(254, { error: "이메일이 너무 길어요." })
+    .pipe(z.email({ error: "올바른 이메일 형식이 아니에요." })),
   grade: z.enum(GRADES, { error: "학년을 선택해 주세요." }),
-  weakTypes: z
-    .array(z.enum(WEAK_TYPES, { error: "알 수 없는 유형입니다." }), {
-      error: "약한 유형 값이 올바르지 않습니다.",
-    })
-    .max(MAX_WEAK_TYPES, { error: `약한 유형은 최대 ${MAX_WEAK_TYPES}개까지 선택할 수 있습니다.` })
-    .refine((types) => new Set(types).size === types.length, {
-      error: "같은 유형을 중복해서 선택할 수 없습니다.",
-    })
-    .default([]),
   agreePrivacy: z.boolean({ error: "개인정보 수집·이용 동의 여부를 선택해 주세요." }),
-  agreeMarketing: z.boolean({ error: "마케팅 수신 동의 값이 올바르지 않습니다." }).default(false),
+  agreeMarketing: z.boolean({ error: "마케팅 수신 동의 값이 올바르지 않아요." }).default(false),
   /** 허니팟: 화면에서 숨긴 필드. 값이 있으면 봇으로 본다. */
-  website: z.string({ error: "올바르지 않은 값입니다." }).default(""),
+  website: z.string({ error: "올바르지 않은 값이에요." }).default(""),
 });
 
 export type ApplicationInput = z.infer<typeof applicationSchema>;

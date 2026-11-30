@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { ApplicationForm } from "@/components/form/ApplicationForm";
 import { Chip } from "@/components/ui/Chip";
 import { Container } from "@/components/ui/Container";
 import { Leaves } from "@/components/ui/Leaves";
@@ -114,15 +115,13 @@ export function Event() {
           </ol>
         </div>
 
-        {/* 신청 폼 자리. E2에서 폼을 넣고, 신청 CTA를 이 위치(#apply)로 연결한다. */}
+        {/* 신청 폼. 헤더·Hero·CTA 띠·모바일 하단 버튼의 신청 CTA가 이 위치(#apply)로 바로 온다. */}
         <div
           id="apply"
           className="scroll-mt-20 self-start rounded-card border border-border bg-surface p-6 shadow-[0_12px_32px_-20px_rgb(19_35_63/0.35)] md:p-8"
         >
           <h3 className="border-l-4 border-leaf pl-3 text-h2 text-ink">35일 다시 읽기 신청</h3>
-          <p className="mt-6 rounded-control border border-dashed border-border p-8 text-center text-caption text-muted">
-            신청 폼 자리 (E2)
-          </p>
+          <ApplicationForm eventId={EVENT_ID} period={period} />
         </div>
       </Container>
 

@@ -40,7 +40,6 @@ export function createApplicationService({ repository, now, generateId }: Applic
         name: input.name,
         email: input.email,
         grade: input.grade,
-        weakTypes: input.weakTypes,
         agreePrivacy: input.agreePrivacy,
         agreeMarketing: input.agreeMarketing,
         createdAt: current,

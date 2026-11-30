@@ -12,7 +12,6 @@ const validBody = {
   name: "김천지",
   email: "student@example.com",
   grade: "PRE_HIGH3",
-  weakTypes: ["INFERENCE", "APPLICATION"],
   agreePrivacy: true,
   agreeMarketing: false,
   website: "",
@@ -66,11 +65,18 @@ describe("POST /api/events/{eventId}/applications", () => {
       expect(await repository.count(EVENT_ID)).toBe(1);
     });
 
-    it("선택 필드(weakTypes, agreeMarketing, website) 없이도 신청된다", async () => {
+    it("선택 필드(agreeMarketing, website) 없이도 신청된다", async () => {
       const { name, email, grade, agreePrivacy } = validBody;
       const res = await call({ name, email, grade, agreePrivacy });
 
       expect(res.status).toBe(201);
+    });
+
+    it("정의되지 않은 필드(예전 형식의 weakTypes 등)는 무시하고 신청된다", async () => {
+      const res = await call({ ...validBody, weakTypes: ["INFERENCE"], unknownField: 1 });
+
+      expect(res.status).toBe(201);
+      expect(await repository.count(EVENT_ID)).toBe(1);
     });
   });
 
@@ -110,9 +116,6 @@ describe("POST /api/events/{eventId}/applications", () => {
       ["name 21자", "name", { name: "가".repeat(21) }],
       ["이메일 형식 오류", "email", { email: "not-an-email" }],
       ["없는 grade", "grade", { grade: "HIGH_1" }],
-      ["weakTypes 중복", "weakTypes", { weakTypes: ["INFERENCE", "INFERENCE"] }],
-      ["weakTypes 4개", "weakTypes", { weakTypes: ["DETAIL", "INFERENCE", "APPLICATION", "VOCABULARY"] }],
-      ["weakTypes에 없는 값", "weakTypes", { weakTypes: ["UNKNOWN"] }],
       ["agreePrivacy가 boolean 아님", "agreePrivacy", { agreePrivacy: "yes" }],
     ])("%s이면 422 VALIDATION_ERROR, fields.%s, 저장 0건", async (_label, field, patch) => {
       const res = await call({ ...validBody, ...patch });

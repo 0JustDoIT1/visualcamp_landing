@@ -31,7 +31,7 @@ export function Hero() {
           <p className="mt-5 text-body-lg text-muted">읽은 정답만이 아니라, 지문을 읽는 흐름까지.</p>
 
           <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
-            <Button href="#event">35일 다시 읽기 신청</Button>
+            <Button href="#apply">35일 다시 읽기 신청</Button>
             <Button href={PLAY_STORE_URL} variant="link" target="_blank" rel="noopener noreferrer">
               앱 살펴보기 <span aria-hidden>↗</span>
             </Button>

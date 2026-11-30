@@ -13,9 +13,11 @@
     "verify": "npm run clean && npm run lint && npm run typecheck && npm run test && npm run build"
   },
   "dependencies": {
+    "@hookform/resolvers": "7.0.10",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",
+    "react-hook-form": "7.92.0",
     "zod": "4.6.7"
   },
   "devDependencies": {

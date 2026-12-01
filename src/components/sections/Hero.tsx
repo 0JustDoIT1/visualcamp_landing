@@ -19,11 +19,13 @@ export function Hero() {
   const lastDay = event ? formatMonthDay(lastOpenDay(event)) : null;
 
   return (
-    <section id="hero" aria-labelledby="hero-title" className="relative overflow-hidden py-section">
-      {/* 연두 띠: 섹션 아래 일부를 남겨 지문 카드가 띠 경계에 걸쳐 흰 바탕으로 이어지게 한다 */}
-      <div aria-hidden className="absolute inset-x-0 top-0 bottom-32 bg-leaf-soft/70 xl:bottom-40">
-        <Leaves corner="top-right" />
-      </div>
+    <section
+      id="hero"
+      aria-labelledby="hero-title"
+      className="relative overflow-hidden bg-leaf-soft/70 py-16 md:py-24 xl:py-28"
+    >
+      {/* 연두 띠가 Hero 전체를 덮고, 카드까지 띠 안에 둔다. 위아래 여백을 넉넉히 둬 첫 화면을 Hero가 채운다. */}
+      <Leaves corner="top-right" />
 
       <Container className="relative grid items-center gap-12 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] xl:gap-12">
         <div className="md:text-center xl:text-left">

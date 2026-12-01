@@ -9,26 +9,34 @@ import { PASSAGE_DOMAINS } from "@/lib/passage-domains";
 
 type Step = {
   title: string;
-  visual: ReactNode;
-  /** 이 단계를 받쳐 주는 앱 기능 (카드 아래 한 줄) */
-  feature: { name: string; detail: ReactNode };
+  description: string;
+  icon: ReactNode;
+  /** 이 단계를 받쳐 주는 앱 기능 (카드 아래) */
+  feature: ReactNode;
 };
 
 const STEPS: Step[] = [
   {
     title: "지문을 읽어요",
-    visual: <SentenceVisual mode="read" meta={["비문학 읽기 | 과학", "1 / 3"]} />,
-    feature: { name: "매일 3개 · 5개 분야 기출", detail: <DomainChips /> },
+    description: "매일 3개, 실제 수능·모의평가 기출로 읽어요.",
+    icon: <BookIcon />,
+    feature: <DomainChips />,
   },
   {
-    title: "시선이 되돌아간 문장을 찾아요",
-    visual: <SentenceVisual mode="found" meta={["시선 기록", "되돌아감 1회"]} />,
-    feature: { name: "시선으로 자동 표시", detail: "멈칫하고 되돌아간 문장을 앱이 칠해 줘요." },
+    title: "멈춘 곳을 찾아요",
+    description: "시선이 되돌아간 문장을 앱이 칠해 줘요.",
+    icon: <EyeReturnIcon />,
+    feature: (
+      <span className="inline-flex rounded-chip bg-leaf-soft px-3 py-1 text-[12px] font-semibold text-leaf-text">
+        전면 카메라로 시선만 기록
+      </span>
+    ),
   },
   {
-    title: "그 문장을 다시 연습해요",
-    visual: <SentenceVisual mode="practice" meta={["다시 읽기", "3일 뒤"]} />,
-    feature: { name: "다시 물 주기 · 3·14·35일 뒤", detail: <ReviewTimeline /> },
+    title: "다시 연습해요",
+    description: "그 문장을 3·14·35일 뒤에 다시 읽어요.",
+    icon: <SproutCheckIcon />,
+    feature: <ReviewTimeline />,
   },
 ];
 
@@ -43,15 +51,13 @@ const SPROUT_SIZES = ["size-4", "size-5", "size-6"] as const;
 
 /**
  * 작동 방식 + 기능. Hero 카드가 짚은 문제("비문학 시간이 모자란 이유, 다시 읽는 데 있어요")에 대한 해결: 읽고 → 되돌아간 문장을 찾고 → 그 문장을 연습한다.
- * 단계마다 받쳐 주는 앱 기능(매일 3지문·5개 분야, 시선 표시, 다시 물 주기)을 카드 아래에 붙여 한 섹션으로 보여 준다.
+ * 카드는 아이콘 + 짧은 제목 + 한 줄 설명으로 간결하게, 받쳐 주는 기능(5개 분야, 시선만 기록, 다시 물 주기)은 카드 아래에.
  * 3단계 다시 물 주기는 Event의 35일 다시 읽기로 이어진다.
- * 카드마다 같은 세 문장을 두고 강조만 바꿔(읽기 → 되돌아간 문장 칠 → 그 문장만 다시) 흐름을 보여 준다.
- * 그림은 장식이라 숨기고, 단계 이름이 같은 정보를 글로 전달한다.
  * 카메라 안내는 흐름을 짧게 두려고 FAQ에만 둔다.
  */
 export function How() {
   return (
-    <section id="how" aria-labelledby="how-title" className="pb-section">
+    <section id="how" aria-labelledby="how-title" className="py-section">
       <Container>
         {/* 섹션 전체를 둥근 색 패널로 묶어 Hero(연두 띠)와 면으로 구분한다 */}
         <div className="rounded-panel bg-bg px-4 py-10 md:px-10 md:py-16 lg:px-8">
@@ -69,26 +75,27 @@ export function How() {
             align="center"
           />
 
-          {/* 1024px+는 세 카드의 머리·문장 상자·기능 줄을 subgrid로 같은 높이에 맞춘다 (구분선이 한 줄로) */}
-          <ol className="mt-12 grid gap-4 md:gap-6 lg:grid-cols-3 lg:grid-rows-[auto_1fr_auto] lg:gap-x-8 lg:gap-y-0">
+          {/* 1024px+는 세 카드의 본문·기능 줄을 subgrid로 같은 높이에 맞춘다 (구분선이 한 줄로) */}
+          <ol className="mt-12 grid gap-4 md:gap-6 lg:grid-cols-3 lg:grid-rows-[1fr_auto] lg:gap-x-8 lg:gap-y-0">
             {STEPS.map((step, index) => (
               <li
                 key={step.title}
-                className="relative flex flex-col rounded-card border border-border bg-surface p-5 shadow-[0_8px_24px_-18px_rgb(19_35_63/0.3)] md:p-6 lg:row-span-3 lg:grid lg:grid-rows-subgrid"
+                className="relative flex flex-col rounded-card bg-surface p-6 shadow-[0_8px_24px_-18px_rgb(19_35_63/0.3)] md:p-7 lg:row-span-2 lg:grid lg:grid-rows-subgrid"
               >
-                <div className="flex items-center gap-3">
-                  <span aria-hidden className="rounded-chip bg-leaf-soft px-3 py-1 text-caption font-bold text-leaf-text">
-                    {String(index + 1).padStart(2, "0")}
+                <div>
+                  <span
+                    aria-hidden
+                    className="flex size-14 items-center justify-center rounded-full bg-leaf-soft text-leaf-text"
+                  >
+                    {step.icon}
                   </span>
-                  <h3 className="text-body-lg font-bold text-ink">{step.title}</h3>
+                  <p className="mt-5 text-caption font-bold tracking-[0.08em] text-leaf-text">
+                    STEP {String(index + 1).padStart(2, "0")}
+                  </p>
+                  <h3 className="mt-1 text-h3 font-extrabold text-ink">{step.title}</h3>
+                  <p className="mt-2 text-body text-muted">{step.description}</p>
                 </div>
-                <div aria-hidden className="mt-5 flex-1 rounded-control border border-border bg-bg/60 p-4">
-                  {step.visual}
-                </div>
-                <div className="mt-4 border-t border-border pt-4">
-                  <p className="text-body font-bold text-leaf-text">{step.feature.name}</p>
-                  <div className="mt-2 text-caption text-muted">{step.feature.detail}</div>
-                </div>
+                <div className="mt-6 border-t border-border pt-5">{step.feature}</div>
                 {index < STEPS.length - 1 && (
                   <span
                     aria-hidden
@@ -112,61 +119,36 @@ export function How() {
   );
 }
 
-/** 카드 속 예시 문장 (과학 지문을 단순화한 세 문장). 둘째 단계에서 첫 문장으로 되돌아간다. */
-const SENTENCES = [
-  "프리즘을 통과한 빛은 파장에 따라 굴절하는 정도가 다르다.",
-  "이때 파장이 짧은 빛일수록 진행 방향이 더 크게 달라진다.",
-  "따라서 흰빛은 여러 색의 빛으로 나뉘어 관찰된다.",
-] as const;
-const REREAD = 0;
-
-type SentenceMode = "read" | "found" | "practice";
-
-/**
- * 단계별 문장 카드. 같은 세 문장을 두고 강조만 바꿔 흐름을 보여 준다.
- * read: 그대로 읽음 / found: 되돌아간 문장에 칠 + 점 / practice: 그 문장만 남기고 다시 읽기 완료
- */
-function SentenceVisual({ mode, meta }: { mode: SentenceMode; meta: [string, string] }) {
+/** 책 (지문 읽기) */
+function BookIcon() {
   return (
-    <div className="flex h-full flex-col">
-      <div className="flex justify-between text-[11px] text-muted">
-        <span>{meta[0]}</span>
-        <span>{meta[1]}</span>
-      </div>
-      <ul className="mt-2 flex flex-col gap-1.5 border-t border-border pt-3 text-[13px] leading-6 font-medium">
-        {SENTENCES.map((sentence, i) => {
-          const isReread = i === REREAD;
-          if (mode === "found" && isReread) {
-            return (
-              <li key={sentence} className="text-ink">
-                {/* 줄이 바뀌어도 칠이 줄마다 이어지게 */}
-                <span className="rounded-md bg-primary/50 px-1.5 py-0.5 [box-decoration-break:clone]">{sentence}</span>
-                <span className="ml-1.5 inline-block size-2.5 rounded-full bg-leaf align-middle" />
-              </li>
-            );
-          }
-          if (mode === "practice") {
-            return isReread ? (
-              <li key={sentence} className="flex items-start gap-2 text-ink">
-                <span className="rounded-md bg-primary/50 px-1.5 py-0.5 [box-decoration-break:clone]">{sentence}</span>
-                <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-leaf text-[11px] font-bold text-surface">
-                  ✓
-                </span>
-              </li>
-            ) : (
-              <li key={sentence} className="px-1.5 text-muted">
-                {sentence}
-              </li>
-            );
-          }
-          return (
-            <li key={sentence} className="px-1.5 text-ink">
-              {sentence}
-            </li>
-          );
-        })}
-      </ul>
-    </div>
+    <svg viewBox="0 0 24 24" aria-hidden focusable="false" className="size-7 fill-none stroke-current" strokeWidth={1.8} strokeLinejoin="round">
+      <path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5Z" />
+      <path d="M12 6.5v13" />
+    </svg>
+  );
+}
+
+/** 눈 + 되돌아가는 화살표 (멈춘 곳 찾기) */
+function EyeReturnIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden focusable="false" className="size-7 fill-none stroke-current" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M2.5 14c2.2-3.6 5.4-5.5 9.5-5.5s7.3 1.9 9.5 5.5c-2.2 3.6-5.4 5.5-9.5 5.5S4.7 17.6 2.5 14Z" />
+      <circle cx="12" cy="14" r="2.5" />
+      <path d="M17 6.5c-1.6-2.4-4.6-3.3-7.2-2.1M9.8 4.4 11 2.3M9.8 4.4l2.4.6" />
+    </svg>
+  );
+}
+
+/** 새싹 + 체크 (다시 연습) */
+function SproutCheckIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden focusable="false" className="size-7 fill-none stroke-current" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 21v-7" />
+      <path d="M12 14c0-3.6-2.8-5.6-6.5-5.2.3 3.6 2.9 5.6 6.5 5.2Z" />
+      <path d="M12 12.5c0-3.8 2.6-6 6.5-5.7 0 3.8-2.7 6-6.5 5.7Z" />
+      <path d="m15.5 19 1.8 1.8 3.4-3.6" />
+    </svg>
   );
 }
 

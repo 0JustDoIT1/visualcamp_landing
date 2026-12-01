@@ -47,9 +47,6 @@
   /* 모션: 시선 재생·섹션 1회 재생 (motion-safe에서만 쓴다) */
   --animate-gaze-dot: gaze-dot 0.45s ease-out both;
   --animate-gaze-fade: gaze-fade 0.3s ease-out both;
-
-  /* 살짝 넘쳤다가 제자리로 돌아오는 스프링 곡선 (최대 약 8% 넘침). FAQ 펼침에 쓴다. */
-  --ease-spring: linear(0, 0.06 4%, 0.24 9%, 0.53 15%, 0.86 22%, 1.04 29%, 1.08 34%, 1.07 40%, 1.02 50%, 0.995 62%, 1);
   --animate-grow-x: grow-x 1.2s ease-out both;
 
   /* 왼쪽에서 오른쪽으로 자라는 선 (origin-left와 함께) */
@@ -125,7 +122,8 @@ html {
 }
 
 /*
- * FAQ 펼침: 높이가 스프링처럼 살짝 넘쳤다 돌아오며 열리고, 닫힐 때는 짧게 접힌다.
+ * FAQ 펼침: 열림·닫힘을 같은 시간·같은 곡선으로 맞춘다. 하나를 열면 다른 하나가 동시에 닫히므로(배타 아코디언)
+ * 줄어드는 만큼 늘어나 패널 전체 높이가 출렁이지 않는다 (속도가 다르거나 넘침이 있으면 패널이 움찔거린다).
  * ::details-content(Baseline 2025)가 없는 브라우저는 지금처럼 바로 열리고,
  * interpolate-size(일부 브라우저)가 없으면 높이 대신 나타나기만 한다. 움직임 줄이기면 전환 없음.
  */
@@ -138,18 +136,14 @@ html {
   opacity: 0;
   overflow: hidden;
   transition:
-    block-size 0.25s ease-in,
-    opacity 0.2s ease-in,
-    content-visibility 0.25s allow-discrete;
+    block-size 0.35s ease-out,
+    opacity 0.35s ease-out,
+    content-visibility 0.35s allow-discrete;
 }
 
 .faq-item[open]::details-content {
   block-size: auto;
   opacity: 1;
-  transition:
-    block-size 0.6s var(--ease-spring),
-    opacity 0.3s ease-out,
-    content-visibility 0.6s allow-discrete;
 }
 
 @media (prefers-reduced-motion: reduce) {

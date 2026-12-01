@@ -25,7 +25,7 @@ type Step = {
 const STEPS: Step[] = [
   {
     title: "지문을 읽어요",
-    description: "오늘의 지문이 매일 새로 열려요. 실제 수능·모의평가 기출로 읽어요.",
+    description: "매일 새로 열리는 실제 수능·모의평가 기출 지문을 읽어요.",
     screen: { src: appHome, alt: "천지문 홈 화면: 오늘의 지문, 이번 주의 발자국" },
     chips: PASSAGE_DOMAINS,
     float: (
@@ -37,7 +37,7 @@ const STEPS: Step[] = [
   },
   {
     title: "멈춘 곳을 찾아요",
-    description: "읽는 동안 시선을 따라가며, 멈칫하고 되돌아간 문장을 찾아요.",
+    description: "읽는 동안 시선을 따라가 되돌아간 문장을 찾아요.",
     screen: { src: appReading, alt: "천지문 읽기 코칭 화면: 시선 추적 중 표시와 지문" },
     chips: ["전면 카메라로 시선을 기록"],
     float: (

@@ -40,11 +40,11 @@ const READ_FULL_WIDTH = LAYOUT.textWidth + READ_PAD * 2;
  * 앱의 "시선 추적 중" 표시를 붙인다. 시선이 낱말을 따라 읽어 나가다 3줄에서 멈칫하고 2줄로 되돌아가 다시 읽는다.
  * 지나간 자리가 칠해지고, 다시 읽은 구절은 가장 진하게 + "눈이 멈춘 곳" 표시 (Hero 제목 "어디서 멈췄을까"에 대한 답).
  * 카드 아래 한 줄이 문제 제기("시간이 모자란 이유는 다시 읽기")를 맡아, 재생이 보여 준 장면을 짚는다 (Problem 섹션을 합침).
- * 화면에 보이는 동안 반복 재생한다(완성 상태로 머문 뒤 칠이 페이드아웃되고 처음부터). 움직임 줄이기면 완성 상태만.
+ * 화면에 들어올 때마다 한 번(약 4초) 재생하고 완성 상태로 멈춘다(반복 없음). 움직임 줄이기면 완성 상태만.
  */
 export function GazeReplay() {
   const cardRef = useRef<HTMLDivElement>(null);
-  const { index, done, fading, reducedMotion } = useGazePlayer(DURATIONS, cardRef);
+  const { index, done, reducedMotion } = useGazePlayer(DURATIONS, cardRef);
 
   const phraseStates = phraseStatesUpTo(FIXATIONS, index);
   const readEnds = lineReadEndsUpTo(FIXATIONS, index);
@@ -93,8 +93,8 @@ export function GazeReplay() {
             지문 출처는 {PASSAGE_SOURCE}.
           </desc>
 
-          {/* 칠(읽은 자리 + 구절): 반복 사이에 함께 페이드아웃 */}
-          <g className={`transition-opacity duration-500 motion-reduce:transition-none ${fading ? "opacity-0" : "opacity-100"}`}>
+          {/* 칠(읽은 자리 + 구절) */}
+          <g>
             {/* 읽은 자리: 시선이 지나간 낱말까지 줄 배경이 차오른다 (폭 대신 scaleX로 늘려 모든 브라우저에서 부드럽게) */}
             {readEnds.map((end, line) => (
               <rect
@@ -157,7 +157,7 @@ export function GazeReplay() {
           {done && (
             <span
               aria-hidden
-              className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${fading ? "opacity-0" : "opacity-100"}`}
+              className="pointer-events-none absolute inset-0"
             >
             <span
               aria-hidden

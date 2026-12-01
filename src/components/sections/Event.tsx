@@ -8,9 +8,12 @@ import { formatApplyPeriod, formatDotDate, formatMonthDay, lastOpenDay } from "@
 
 const EVENT_ID = "csat-2027-gaze-report";
 
-/** STEP 2(이어서 35일 다시 물 주기) 진행 기간. 신청 마감 다음 날부터 35일. */
+/**
+ * STEP 2(이어서 14일 다시 풀기) 진행 기간: 신청 마감 다음 날부터 14일(마지막 날 포함).
+ * 틀린 문항을 3·7·14일 뒤에 다시 풀므로, 마지막 다시 풀기가 끝나는 14일째까지가 과정이다.
+ */
 const CHALLENGE_START = new Date("2027-01-05T00:00:00+09:00");
-const CHALLENGE_END = new Date("2027-02-08T00:00:00+09:00");
+const CHALLENGE_END = new Date("2027-01-18T00:00:00+09:00");
 
 type Step = {
   label: string;
@@ -32,21 +35,21 @@ const STEPS: Step[] = [
     items: ["2027학년도 수능 비문학 지문 우선 공개", "응시자 평균 시선 패턴과 비교하는 내 시선 리포트"],
   },
   {
-    label: "STEP 2 · 이어서 35일",
+    label: "STEP 2 · 이어서 14일",
     aside: (
       <Chip tone="outline">
         {formatDotDate(CHALLENGE_START)} — {formatDotDate(CHALLENGE_END)}
       </Chip>
     ),
     icon: <CalendarIcon />,
-    items: ["틀린 문항을 3·14·35일 간격으로 다시 풀어요", "완주하면 프리미엄 1개월"],
+    items: ["틀린 문항을 3·7·14일 간격으로 다시 풀어요", "완주하면 프리미엄 1개월"],
   },
 ];
 
 /**
  * 이벤트. 앞 섹션이 설득한 내용을 "그래서 지금 무엇을 하면 되는지"로 바꿔 신청으로 넘긴다.
  * 중심은 막 치른 2027학년도 수능 비문학을 내 눈으로 다시 읽는 것(STEP 1: 지문 공개 + 시선 리포트),
- * 35일 다시 읽기(STEP 2)는 받은 리포트로 이어 가는 다음 단계로 둔다.
+ * 14일 다시 풀기(STEP 2)는 받은 리포트로 이어 가는 다음 단계로 둔다.
  * 1024px 이상은 왼쪽 정보·타임라인 / 오른쪽 신청 폼, 모바일은 정보 → 폼.
  */
 export function Event() {

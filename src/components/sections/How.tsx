@@ -1,14 +1,16 @@
 import Image, { type StaticImageData } from "next/image";
 import type { ReactNode } from "react";
-import appHome from "@/assets/app/app-home.webp";
-import appReading from "@/assets/app/app-reading.webp";
-import appWeekly from "@/assets/app/app-weekly.webp";
+import appHome from "@/assets/app-screens/app-home.webp";
+import appReading from "@/assets/app-screens/app-reading.webp";
+import appWeekly from "@/assets/app-screens/app-weekly.webp";
 import { GazeTrail } from "@/components/gaze/GazeTrail";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { PLAY_STORE_URL } from "@/lib/links";
-import { PASSAGE_DOMAINS } from "@/lib/passage-domains";
+
+/** 천지문 기출 지문이 다루는 비문학 5개 분야 (STEP 01 칩). 지문 구성을 보여 주는 값이며, 분야별 분석 기능을 뜻하지 않는다. */
+const PASSAGE_DOMAINS = ["인문", "사회", "과학", "기술", "예술"] as const;
 
 type Step = {
   title: string;

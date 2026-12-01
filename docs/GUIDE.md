@@ -158,12 +158,25 @@ src/
    │  ├─ memory-repository.ts      인메모리 구현 ((eventId, email) 유일)
    │  ├─ service.ts                기간 → 동의 → 저장
    │  ├─ handler.ts                처리 순서 1~9. 의존성을 주입받는 팩토리
-   │  └─ container.ts              실제 의존성 조립 (현재 시각, UUID, 저장소, rate limiter)
+   │  ├─ container.ts              실제 의존성 조립 (현재 시각, UUID, 저장소, rate limiter)
+   │  └─ response.ts               (클라이언트) 서버 응답 → 폼 상태 해석. 폼 훅이 사용
    └─ http/
       ├─ errors.ts                 오류 코드 → 상태·메시지, 오류 응답 생성
       └─ rate-limit.ts             고정 윈도우 rate limiter, IP 추출
 ```
 의존 방향: route → container → handler → service → repository. 역방향 import 금지.
+
+화면 쪽 구성 (참고):
+```text
+src/
+├─ app/                            page·layout·메타데이터(아이콘·OG)·API 라우트
+├─ assets/app-screens/             How에 쓰는 실제 앱 캡처
+└─ components/
+   ├─ sections/                    페이지 섹션 (Header, Hero, How, Event, Faq, CtaBand, Footer, MobileCta)
+   ├─ application/                 신청 폼 화면(ApplicationForm) + 폼 로직 훅(useApplicationForm)
+   ├─ gaze/                        시선 비주얼 (Hero 재생 카드, How 곡선, 재생 데이터·훅)
+   └─ ui/                          공통 부품 (Button, Chip, Container, SectionHeading, Sprout, Leaves)
+```
 
 ### 설계 원칙
 - **현재 시각·ID·저장소는 주입받는다.** 테스트가 실행 날짜와 무관해야 한다. `new Date()`·`crypto.randomUUID()` 직접 호출은 `container.ts`와 허니팟 응답에서만.
@@ -377,7 +390,7 @@ src/
 
 - [x] **E1. Event 섹션 [Claude]** — 참고 시안 기준: 칩 "2027 수능 비문학 · 무료 이벤트", 제목 + 손그림 밑줄, 신청 기간·"신청부터 참여까지 무료" 칩, 세로 타임라인(아이콘 원 + 새싹, STEP 1 신청 즉시 + "새로운 리포트 제안" / STEP 2 35일 동안 + 기간). 1024px 이상은 왼쪽 정보 / 오른쪽 폼 카드(`#apply`), 모바일은 정보 → 폼. 날짜 표시는 `src/lib/events/format.ts`
 - [x] **E2. 신청 폼 [Claude]**
-  - 수정 대상: `src/components/form/*`, Event 섹션
+  - 수정 대상: `src/components/form/*`(현재 `components/application/`), Event 섹션
   - 내용:
     - 폼에 `id="apply"`를 주고, 헤더·Hero의 신청 CTA 주소를 `#event`에서 `#apply`로 바꿔 버튼을 누르면 폼으로 바로 이동하게 한다
     - 폼 로직(입력값·검증·제출·응답 처리·상태 전환)은 `useApplicationForm` 훅으로 분리하고, 컴포넌트는 그리기만 한다. 훅 안에서 react-hook-form `useForm<입력, 컨텍스트, 결과>` + `zodResolver(applicationSchema)` 사용 (설치 승인 후, 버전 고정 `-E`)
@@ -472,3 +485,5 @@ src/
 - 2026-12-01 | 전체 점검: 안 쓰는 SproutDivider 삭제, How 떠 있는 카드·시선 곡선은 1024px+만(768px에서 글을 덮음), 디자인 원칙(바탕·비주얼)과 주석·테스트 설명을 현재 구성에 맞춤 | 점검에서 발견
 - 2026-12-01 | 글꼴을 Pretendard → 나눔스퀘어라운드(400·700, hangeul.pstatic.net 공식 파일을 굵기별 @font-face로), 제목 800 → 700 + 자간 -2%, 칩·머리말·작은 칩·떠 있는 카드 라벨은 보통 굵기 | 사용자: 글자가 딱딱해 보임 → 굵기·자간 다듬기(A) + 둥근 글꼴(C) 병행. 라이선스 페이지는 이 환경에서 열리지 않아 미확인
 - 2026-12-01 | 글꼴을 Pretendard 메인 + 설명 문장만 나눔스퀘어라운드(400 하나)로 조정(Hero 한 줄 설명, 섹션 설명, How 단계 설명, Event 항목, FAQ 답변, CTA 띠 설명) | 사용자: 전체를 둥근 글꼴로 하니 너무 가벼움. 힘이 필요한 곳은 단단하게, 설명만 부드럽게
+- 2026-12-01 | 신청 성공 시 폼을 완료 화면으로 바꾸지 않고 토스트(제목 + "앱에서 확인해 보세요" 보조 문구)로 알린 뒤 폼을 비움, 동의 "자세히"는 말풍선 | 사용자: 랜딩 페이지라 폼은 그대로가 낫다. 자세히를 펼치면 폼이 길어져 옆 열 타임라인이 밀림
+- 2026-12-01 | 폴더 정리: `components/form` → `components/application`(lib/applications와 짝), `assets/app` → `assets/app-screens`(app 라우트 폴더와 혼동 방지), `lib/applications/server-errors.ts` → `response.ts`(클라이언트 응답 해석임을 이름으로), `lib/passage-domains.ts`는 How 안으로 | 목적이 이름에 드러나게, 한 곳에서만 쓰는 상수는 쓰는 곳 옆에. 전면 기능별 개편은 범위 대비 이점이 작아 하지 않음

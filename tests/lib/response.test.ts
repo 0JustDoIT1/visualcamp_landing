@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { interpretResponse, MESSAGES } from "@/lib/applications/server-errors";
+import { interpretResponse, MESSAGES } from "@/lib/applications/response";
 
 const error = (code: string, extra: Record<string, unknown> = {}) => ({
   error: { code, message: `${code} 메시지`, ...extra },

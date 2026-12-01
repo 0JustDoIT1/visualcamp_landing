@@ -94,8 +94,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             unstyled: true,
             classNames: {
               toast:
-                "flex w-full items-center gap-3 rounded-chip bg-navy px-5 py-3.5 text-surface shadow-[0_12px_32px_-12px_rgb(19_35_63/0.6)]",
+                "flex w-full items-center gap-3 rounded-chip bg-navy px-5 py-3.5 font-sans text-surface shadow-[0_12px_32px_-12px_rgb(19_35_63/0.6)]",
               title: "text-body font-bold",
+              description: "mt-0.5 text-caption text-surface/80",
               icon: "flex shrink-0 items-center",
             },
           }}

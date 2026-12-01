@@ -6,13 +6,14 @@ import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import type { z } from "zod";
 import { applicationSchema } from "@/lib/applications/schema";
-import { interpretResponse, MESSAGES, type FormField } from "@/lib/applications/server-errors";
+import { interpretResponse, MESSAGES, type FormField } from "@/lib/applications/response";
 
 /** 스키마에 기본값·정규화가 있어 입력 타입과 검증 후 타입이 다르다. */
 export type ApplicationFormInput = z.input<typeof applicationSchema>;
 export type ApplicationFormOutput = z.output<typeof applicationSchema>;
 
-export type FormStatus = "idle" | "success" | "closed";
+/** idle: 입력 중(신청 성공 후에도 폼을 비워 그대로 둔다) / closed: 신청 기간이 아님 */
+export type FormStatus = "idle" | "closed";
 
 const DEFAULT_VALUES: ApplicationFormInput = {
   name: "",
@@ -71,9 +72,12 @@ export function useApplicationForm(eventId: string) {
 
     switch (outcome.kind) {
       case "success":
-        setStatus("success");
-        // 폼 카드가 완료 화면으로 바뀌는 것과 함께, 화면 위쪽에 잠깐 완료를 알린다 (다음 행동 안내는 완료 화면이 맡는다).
-        toast.success("수능 비문학 다시 읽기에 신청됐어요");
+        // 랜딩 페이지라 폼을 완료 화면으로 바꾸지 않고, 토스트로 알린 뒤 폼을 비운다.
+        // 같은 이메일로 다시 내면 서버가 "이미 신청했어요"로 막는다 (중복 저장 없음).
+        toast.success("수능 비문학 다시 읽기에 신청됐어요", {
+          description: "올해 수능 지문과 시선 리포트를 앱에서 확인해 보세요.",
+        });
+        form.reset(DEFAULT_VALUES);
         break;
       case "closed":
         setStatus("closed");

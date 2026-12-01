@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ApplicationForm } from "@/components/form/ApplicationForm";
+import { ApplicationForm } from "@/components/application/ApplicationForm";
 import { Chip } from "@/components/ui/Chip";
 import { Container } from "@/components/ui/Container";
 import { Sprout, Swoosh } from "@/components/ui/Sprout";

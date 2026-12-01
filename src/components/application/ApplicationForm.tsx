@@ -2,9 +2,7 @@
 
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
-import { Sprout } from "@/components/ui/Sprout";
 import { GRADE_LABELS, GRADES } from "@/lib/applications/schema";
-import { PLAY_STORE_URL } from "@/lib/links";
 import { useApplicationForm } from "./useApplicationForm";
 
 type ApplicationFormProps = {
@@ -32,7 +30,6 @@ export function ApplicationForm({ eventId, period }: ApplicationFormProps) {
     formState: { errors },
   } = form;
 
-  if (status === "success") return <SuccessState />;
   if (status === "closed") return <ClosedState period={period} />;
 
   return (
@@ -109,11 +106,12 @@ export function ApplicationForm({ eventId, period }: ApplicationFormProps) {
           />
           개인정보 수집·이용에 동의합니다 (필수)
         </label>
-        <details className="mt-1.5 ml-8 text-caption text-muted">
-          <summary className="cursor-pointer rounded-control underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-leaf">
+        {/* 자세히: 폼 높이를 늘리지 않게 말풍선으로 띄운다 (옆 열의 타임라인이 밀려 내려가지 않게) */}
+        <details className="relative mt-1.5 ml-8 text-caption text-muted">
+          <summary className="w-fit cursor-pointer rounded-control underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-leaf">
             자세히
           </summary>
-          <dl className="mt-2 grid grid-cols-[5rem_1fr] gap-x-2 gap-y-1">
+          <dl className="absolute top-full left-0 z-10 mt-2 grid w-72 grid-cols-[5rem_1fr] gap-x-2 gap-y-1 rounded-control border border-border bg-surface p-4 shadow-[0_12px_32px_-12px_rgb(19_35_63/0.35)]">
             <dt className="font-semibold text-ink">수집 항목</dt>
             <dd>이름, 이메일, 학년</dd>
             <dt className="font-semibold text-ink">이용 목적</dt>
@@ -181,20 +179,6 @@ function FieldError({ id, className = "", children }: { id: string; className?: 
   );
 }
 
-function SuccessState() {
-  return (
-    <div role="status" className="mt-6 flex flex-col items-center gap-4 py-8 text-center">
-      <span aria-hidden className="flex size-16 items-center justify-center rounded-full bg-leaf-soft">
-        <Sprout className="size-9" />
-      </span>
-      <p className="text-h3 font-bold text-ink">신청이 완료됐어요</p>
-      <p className="text-body text-muted">올해 수능 지문과 시선 리포트를 앱에서 바로 확인할 수 있어요.</p>
-      <Button href={PLAY_STORE_URL} variant="dark" target="_blank" rel="noopener noreferrer" className="mt-2">
-        앱 살펴보기 <span aria-hidden>↗</span>
-      </Button>
-    </div>
-  );
-}
 
 function ClosedState({ period }: { period: string | null }) {
   return (

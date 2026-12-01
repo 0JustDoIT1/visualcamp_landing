@@ -5,11 +5,8 @@ type SectionHeadingProps = {
   id: string;
   /** 제목 위 작은 머리말 (선택) */
   eyebrow?: string;
-  /**
-   * 머리말 모양. text: 초록 글자만 / line: 양옆 가는 선 (예: HOW IT WORKS) / chip: 연두 알약 + 양옆 선 (예: FAQ)
-   * line·chip은 가운데 정렬에서 쓴다.
-   */
-  eyebrowStyle?: "text" | "line" | "chip";
+  /** 머리말 모양. text: 초록 글자만 / chip: 알약 (예: HOW IT WORKS, FAQ). 영역 구분은 배경 면이 맡아 선 장식은 두지 않는다. */
+  eyebrowStyle?: "text" | "chip";
   title: ReactNode;
   /** 제목 아래 설명 (선택) */
   description?: ReactNode;
@@ -38,20 +35,14 @@ export function SectionHeading({
   );
 }
 
-function Eyebrow({ text, style }: { text: string; style: "text" | "line" | "chip" }) {
+function Eyebrow({ text, style }: { text: string; style: "text" | "chip" }) {
   if (style === "text") {
     return <p className="text-caption font-semibold tracking-wide text-leaf-text">{text}</p>;
   }
 
   return (
-    <p className="flex items-center justify-center gap-4 text-caption font-semibold tracking-[0.12em] text-leaf-text">
-      <span aria-hidden className="h-px w-12 bg-leaf/50 md:w-20" />
-      {style === "chip" ? (
-        <span className="rounded-chip bg-leaf-soft px-4 py-1.5 tracking-normal">{text}</span>
-      ) : (
-        text
-      )}
-      <span aria-hidden className="h-px w-12 bg-leaf/50 md:w-20" />
+    <p className="inline-flex rounded-chip bg-surface px-4 py-1.5 text-caption font-semibold tracking-[0.08em] text-leaf-text shadow-[0_2px_8px_-4px_rgb(19_35_63/0.25)]">
+      {text}
     </p>
   );
 }

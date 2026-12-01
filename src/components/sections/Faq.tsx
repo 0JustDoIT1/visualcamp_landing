@@ -1,7 +1,5 @@
 import { Container } from "@/components/ui/Container";
-import { Leaves } from "@/components/ui/Leaves";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Swoosh } from "@/components/ui/Sprout";
 
 /**
  * 신청 직전 망설임만 다룬다 (개인정보 → 대상 → 비용 순).
@@ -30,39 +28,38 @@ const FAQS = [
  */
 export function Faq() {
   return (
-    <section id="faq" aria-labelledby="faq-title" className="relative overflow-hidden pb-section">
-      <Leaves corner="top-left" />
-      <Leaves corner="top-right" />
+    <section id="faq" aria-labelledby="faq-title" className="pb-section">
+      <Container>
+        {/* How(오프화이트 패널)와 번갈아 연두 패널로 묶는다 */}
+        <div className="rounded-panel bg-leaf-soft/50 px-4 py-10 md:px-10 md:py-16">
+          <SectionHeading
+            id="faq-title"
+            eyebrow="FAQ"
+            eyebrowStyle="chip"
+            title="시작하기 전에, 궁금한 점을 확인해 보세요."
+            align="center"
+          />
 
-      <Container className="relative">
-        <SectionHeading
-          id="faq-title"
-          eyebrow="FAQ"
-          eyebrowStyle="chip"
-          title="시작하기 전에, 궁금한 점을 확인해 보세요."
-          align="center"
-        />
-        <Swoosh className="mx-auto mt-2 w-56 md:w-72" />
-
-        <div className="mx-auto mt-10 max-w-4xl border-t border-border">
-          {FAQS.map((faq, index) => (
-            // 가장 큰 걱정(카메라)의 답은 처음부터 보이게 연다.
-            <details key={faq.question} name="faq" open={index === 0} className="faq-item group border-b border-border">
-              <summary className="flex cursor-pointer list-none items-center gap-4 rounded-control py-5 text-body-lg font-bold text-ink transition-colors duration-150 hover:text-leaf-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf md:gap-5 [&::-webkit-details-marker]:hidden">
-                <span
-                  aria-hidden
-                  className="flex size-9 shrink-0 items-center justify-center rounded-full bg-leaf-soft text-h3 font-medium text-leaf-text"
-                >
-                  <span className="group-open:hidden">+</span>
-                  <span className="hidden group-open:inline">−</span>
-                </span>
-                <span aria-hidden className="h-5 w-px bg-leaf/40" />
-                {faq.question}
-              </summary>
-              {/* 질문 글자 시작에 맞춘 들여쓰기: 아이콘 36 + 간격 16 + 선 1 + 간격 16 = 69px (768px+는 간격 20 → 77px) */}
-              <p className="pr-2 pb-6 pl-[69px] text-body text-muted md:pl-[77px]">{faq.answer}</p>
-            </details>
-          ))}
+          <div className="mx-auto mt-10 max-w-4xl border-t border-border">
+            {FAQS.map((faq, index) => (
+              // 가장 큰 걱정(카메라)의 답은 처음부터 보이게 연다.
+              <details key={faq.question} name="faq" open={index === 0} className="faq-item group border-b border-border">
+                <summary className="flex cursor-pointer list-none items-center gap-4 rounded-control py-5 text-body-lg font-bold text-ink transition-colors duration-150 hover:text-leaf-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf md:gap-5 [&::-webkit-details-marker]:hidden">
+                  <span
+                    aria-hidden
+                    className="flex size-9 shrink-0 items-center justify-center rounded-full bg-surface text-h3 font-medium text-leaf-text"
+                  >
+                    <span className="group-open:hidden">+</span>
+                    <span className="hidden group-open:inline">−</span>
+                  </span>
+                  <span aria-hidden className="h-5 w-px bg-leaf/40" />
+                  {faq.question}
+                </summary>
+                {/* 질문 글자 시작에 맞춘 들여쓰기: 아이콘 36 + 간격 16 + 선 1 + 간격 16 = 69px (768px+는 간격 20 → 77px) */}
+                <p className="pr-2 pb-6 pl-[69px] text-body text-muted md:pl-[77px]">{faq.answer}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </Container>
     </section>

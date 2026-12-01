@@ -40,7 +40,7 @@ export function Header() {
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-bg/90 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-border bg-surface/90 backdrop-blur">
       <Container className="flex h-16 items-center justify-between gap-6">
         <a
           href="#hero"
@@ -102,7 +102,7 @@ export function Header() {
         id={MENU_ID}
         aria-label="주요 메뉴"
         hidden={!menuOpen}
-        className="border-t border-border bg-bg md:hidden"
+        className="border-t border-border bg-surface md:hidden"
       >
         <Container>
           <ul className="flex flex-col py-2">

@@ -20,12 +20,14 @@ export function Hero() {
 
   return (
     <section id="hero" aria-labelledby="hero-title" className="relative overflow-hidden py-section">
-      <Leaves corner="top-right" />
-      <Leaves corner="bottom-left" />
+      {/* 연두 띠: 섹션 아래 일부를 남겨 지문 카드가 띠 경계에 걸쳐 흰 바탕으로 이어지게 한다 */}
+      <div aria-hidden className="absolute inset-x-0 top-0 bottom-32 bg-leaf-soft/70 xl:bottom-40">
+        <Leaves corner="top-right" />
+      </div>
 
       <Container className="relative grid items-center gap-12 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] xl:gap-12">
         <div className="md:text-center xl:text-left">
-          <Chip>시선추적 기반 국어 비문학 학습 앱</Chip>
+          <Chip tone="outline">시선추적 기반 국어 비문학 학습 앱</Chip>
           <h1 id="hero-title" className="mt-6 text-display text-ink">
             올해 수능 비문학,
             <br />

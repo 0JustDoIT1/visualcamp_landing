@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import { ApplicationForm } from "@/components/form/ApplicationForm";
 import { Chip } from "@/components/ui/Chip";
 import { Container } from "@/components/ui/Container";
-import { Leaves } from "@/components/ui/Leaves";
 import { Sprout, Swoosh } from "@/components/ui/Sprout";
 import { findEvent } from "@/lib/events/events";
 import { formatApplyPeriod, formatDotDate } from "@/lib/events/format";
@@ -56,15 +55,11 @@ export function Event() {
 
   return (
     <section id="event" aria-labelledby="event-title" className="relative overflow-hidden pb-section">
-      <Leaves corner="top-left" />
-      <Leaves corner="top-right" />
 
       <Container className="relative grid gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-14">
         <div>
-          <p className="flex items-center gap-4 text-caption font-semibold text-leaf-text">
-            <span aria-hidden className="h-px w-10 bg-leaf/50" />
-            <span className="rounded-chip bg-leaf-soft px-4 py-1.5">2027학년도 수능 · 무료 이벤트</span>
-            <span aria-hidden className="h-px w-10 bg-leaf/50" />
+          <p className="inline-flex rounded-chip bg-leaf-soft px-4 py-1.5 text-caption font-semibold text-leaf-text">
+            2027학년도 수능 · 무료 이벤트
           </p>
           <h2 id="event-title" className="mt-6 text-display text-ink">
             수능 비문학,

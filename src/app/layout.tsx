@@ -55,9 +55,9 @@ export const metadata: Metadata = {
   },
 };
 
-/** 모바일 브라우저 주소창 색을 페이지 배경(bg 토큰)과 맞춘다. */
+/** 모바일 브라우저 주소창 색을 헤더·페이지 바탕(surface 토큰)과 맞춘다. */
 export const viewport: Viewport = {
-  themeColor: "#f8f6f0",
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

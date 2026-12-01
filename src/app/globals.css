@@ -84,6 +84,7 @@
 
 
   /* 모서리 */
+  --radius-panel: 2rem; /* 32px, 섹션을 묶는 큰 색 패널 */
   --radius-card: 1rem; /* 16px */
   --radius-control: 0.75rem; /* 12px, 버튼·입력칸 */
   --radius-chip: 9999px; /* 칩 */
@@ -159,7 +160,8 @@ html {
 }
 
 body {
-  background-color: var(--color-bg);
+  /* 바탕은 흰색, 영역 구분은 색 띠(Hero)·색 패널(How·FAQ)이 맡는다 */
+  background-color: var(--color-surface);
   color: var(--color-ink);
   font-family: var(--font-sans);
   /* 한글은 낱말 단위로 줄을 바꾼다 ("멈췄을 / 까" 방지). 긴 영문·주소는 넘치지 않게 끊는다. */

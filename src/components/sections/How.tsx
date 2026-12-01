@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { HIDE_UNTIL_SHOWN, RevealOnView } from "@/components/ui/RevealOnView";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Sprout, SproutDivider } from "@/components/ui/Sprout";
+import { Sprout } from "@/components/ui/Sprout";
 import { PLAY_STORE_URL } from "@/lib/links";
 import { PASSAGE_DOMAINS } from "@/lib/passage-domains";
 
@@ -53,57 +53,59 @@ export function How() {
   return (
     <section id="how" aria-labelledby="how-title" className="pb-section">
       <Container>
-        <SproutDivider className="mb-10" />
-        <SectionHeading
-          id="how-title"
-          eyebrow="HOW IT WORKS"
-          eyebrowStyle="line"
-          title={
-            <>
-              다시 읽은 곳을 찾으면,
-              <br className="md:hidden" /> 시간이 돌아와요.
-            </>
-          }
-          description="어디서 되돌아갔는지 알면, 무엇을 연습해야 할지도 보여요."
-          align="center"
-        />
+        {/* 섹션 전체를 둥근 색 패널로 묶어 Hero(연두 띠)와 면으로 구분한다 */}
+        <div className="rounded-panel bg-bg px-4 py-10 md:px-10 md:py-16 lg:px-8">
+          <SectionHeading
+            id="how-title"
+            eyebrow="HOW IT WORKS"
+            eyebrowStyle="chip"
+            title={
+              <>
+                다시 읽은 곳을 찾으면,
+                <br className="md:hidden" /> 시간이 돌아와요.
+              </>
+            }
+            description="어디서 되돌아갔는지 알면, 무엇을 연습해야 할지도 보여요."
+            align="center"
+          />
 
-        {/* 1024px+는 세 카드의 머리·문장 상자·기능 줄을 subgrid로 같은 높이에 맞춘다 (구분선이 한 줄로) */}
-        <ol className="mt-12 grid gap-4 md:gap-6 lg:grid-cols-3 lg:grid-rows-[auto_1fr_auto] lg:gap-x-10 lg:gap-y-0">
-          {STEPS.map((step, index) => (
-            <li
-              key={step.title}
-              className="relative flex flex-col rounded-card border border-border bg-surface p-5 shadow-[0_8px_24px_-18px_rgb(19_35_63/0.3)] md:p-6 lg:row-span-3 lg:grid lg:grid-rows-subgrid"
-            >
-              <div className="flex items-center gap-3">
-                <span aria-hidden className="rounded-chip bg-leaf-soft px-3 py-1 text-caption font-bold text-leaf-text">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3 className="text-body-lg font-bold text-ink">{step.title}</h3>
-              </div>
-              <div aria-hidden className="mt-5 flex-1 rounded-control border border-border bg-bg/60 p-4">
-                {step.visual}
-              </div>
-              <div className="mt-4 border-t border-border pt-4">
-                <p className="text-body font-bold text-leaf-text">{step.feature.name}</p>
-                <div className="mt-2 text-caption text-muted">{step.feature.detail}</div>
-              </div>
-              {index < STEPS.length - 1 && (
-                <span
-                  aria-hidden
-                  className="absolute top-1/2 -right-7 hidden -translate-y-1/2 text-h3 text-leaf lg:block"
-                >
-                  ›
-                </span>
-              )}
-            </li>
-          ))}
-        </ol>
+          {/* 1024px+는 세 카드의 머리·문장 상자·기능 줄을 subgrid로 같은 높이에 맞춘다 (구분선이 한 줄로) */}
+          <ol className="mt-12 grid gap-4 md:gap-6 lg:grid-cols-3 lg:grid-rows-[auto_1fr_auto] lg:gap-x-8 lg:gap-y-0">
+            {STEPS.map((step, index) => (
+              <li
+                key={step.title}
+                className="relative flex flex-col rounded-card border border-border bg-surface p-5 shadow-[0_8px_24px_-18px_rgb(19_35_63/0.3)] md:p-6 lg:row-span-3 lg:grid lg:grid-rows-subgrid"
+              >
+                <div className="flex items-center gap-3">
+                  <span aria-hidden className="rounded-chip bg-leaf-soft px-3 py-1 text-caption font-bold text-leaf-text">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="text-body-lg font-bold text-ink">{step.title}</h3>
+                </div>
+                <div aria-hidden className="mt-5 flex-1 rounded-control border border-border bg-bg/60 p-4">
+                  {step.visual}
+                </div>
+                <div className="mt-4 border-t border-border pt-4">
+                  <p className="text-body font-bold text-leaf-text">{step.feature.name}</p>
+                  <div className="mt-2 text-caption text-muted">{step.feature.detail}</div>
+                </div>
+                {index < STEPS.length - 1 && (
+                  <span
+                    aria-hidden
+                    className="absolute top-1/2 -right-6 hidden -translate-y-1/2 text-h3 text-leaf lg:block"
+                  >
+                    ›
+                  </span>
+                )}
+              </li>
+            ))}
+          </ol>
 
-        <div className="mt-8 flex justify-center">
-          <Button href={PLAY_STORE_URL} variant="link" target="_blank" rel="noopener noreferrer">
-            나의 읽기 흐름, 천지문에서 보기 <span aria-hidden>↗</span>
-          </Button>
+          <div className="mt-8 flex justify-center">
+            <Button href={PLAY_STORE_URL} variant="link" target="_blank" rel="noopener noreferrer">
+              나의 읽기 흐름, 천지문에서 보기 <span aria-hidden>↗</span>
+            </Button>
+          </div>
         </div>
       </Container>
     </section>

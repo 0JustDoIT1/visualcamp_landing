@@ -13,16 +13,16 @@ type ApplicationFormProps = {
   period: string | null;
 };
 
-// 포커스 링을 테두리 위에 겹쳐(안쪽 1px) 그려, 테두리와 링이 두 줄로 보이지 않게 한다.
+// 테두리 없는 연한 칸. 포커스 링을 칸 가장자리에 겹쳐(안쪽 1px) 그리고, 포커스 중에는 흰 바탕으로 바뀐다.
 const FIELD_CONTROL =
-  "h-12 w-full rounded-control border bg-surface px-4 text-body text-ink transition-colors duration-150 " +
-  "focus-visible:outline-2 focus-visible:-outline-offset-1";
+  "h-12 w-full rounded-control border px-4 text-body text-ink transition-colors duration-150 " +
+  "placeholder:text-muted/70 focus-visible:bg-surface focus-visible:outline-2 focus-visible:-outline-offset-1";
 
-/** 오류 칸은 테두리와 포커스 링 모두 빨강, 평소에는 회색 테두리 + 초록 포커스 링 */
+/** 오류 칸은 빨강 테두리·연한 빨강 바탕·빨강 포커스 링, 평소에는 테두리 없이 연한 바탕 + 초록 포커스 링 */
 const controlBorder = (hasError: boolean) =>
   hasError
-    ? "border-danger focus-visible:outline-danger"
-    : "border-border hover:border-muted focus-visible:outline-leaf";
+    ? "border-danger bg-danger-soft/40 focus-visible:outline-danger"
+    : "border-transparent bg-bg hover:border-border focus-visible:outline-leaf";
 
 /** 이벤트 신청 폼. 로직은 useApplicationForm, 이 컴포넌트는 화면만 그린다. */
 export function ApplicationForm({ eventId, period }: ApplicationFormProps) {
@@ -36,7 +36,7 @@ export function ApplicationForm({ eventId, period }: ApplicationFormProps) {
   if (status === "closed") return <ClosedState period={period} />;
 
   return (
-    <form onSubmit={onSubmit} noValidate className="mt-6 flex flex-col gap-2">
+    <form onSubmit={onSubmit} noValidate className="mt-7 flex flex-col gap-1">
       {/* 폼 전체 안내 (요청 제한·서버·네트워크 오류). 스크린리더가 바뀔 때 읽는다. */}
       <div aria-live="polite">
         {formError && (
@@ -49,6 +49,7 @@ export function ApplicationForm({ eventId, period }: ApplicationFormProps) {
           id="apply-name"
           type="text"
           autoComplete="name"
+          placeholder="김천지"
           aria-invalid={!!errors.name}
           aria-describedby={errors.name ? "apply-name-error" : undefined}
           className={`${FIELD_CONTROL} ${controlBorder(!!errors.name)}`}
@@ -62,6 +63,7 @@ export function ApplicationForm({ eventId, period }: ApplicationFormProps) {
           type="email"
           inputMode="email"
           autoComplete="email"
+          placeholder="리포트를 받을 이메일"
           aria-invalid={!!errors.email}
           aria-describedby={errors.email ? "apply-email-error" : undefined}
           className={`${FIELD_CONTROL} ${controlBorder(!!errors.email)}`}
@@ -69,21 +71,24 @@ export function ApplicationForm({ eventId, period }: ApplicationFormProps) {
         />
       </Row>
 
-      <Row label="학년" htmlFor="apply-grade" error={errors.grade?.message} errorId="apply-grade-error">
-        <select
-          id="apply-grade"
-          aria-invalid={!!errors.grade}
-          aria-describedby={errors.grade ? "apply-grade-error" : undefined}
-          className={`${FIELD_CONTROL} ${controlBorder(!!errors.grade)} appearance-none bg-[url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2313233f' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")] bg-[length:1.25rem] bg-[right_1rem_center] bg-no-repeat pr-11`}
-          {...register("grade")}
-        >
+      {/* 학년: 드롭다운 대신 한 번에 누르는 알약 (라디오 묶음이라 화살표 키로도 고른다) */}
+      <fieldset
+        aria-invalid={!!errors.grade}
+        aria-describedby={errors.grade ? "apply-grade-error" : undefined}
+      >
+        <legend className="text-caption font-bold text-ink">학년</legend>
+        <div className="mt-2 flex flex-wrap gap-2">
           {GRADES.map((grade) => (
-            <option key={grade} value={grade}>
-              {GRADE_LABELS[grade]}
-            </option>
+            <label key={grade} className="cursor-pointer">
+              <input type="radio" value={grade} className="peer sr-only" {...register("grade")} />
+              <span className="inline-flex h-10 items-center rounded-chip bg-bg px-4 text-body font-semibold text-ink transition-colors duration-150 hover:bg-leaf-soft peer-checked:bg-navy peer-checked:text-surface peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-leaf">
+                {GRADE_LABELS[grade]}
+              </span>
+            </label>
           ))}
-        </select>
-      </Row>
+        </div>
+        <FieldError id="apply-grade-error">{errors.grade?.message}</FieldError>
+      </fieldset>
 
       {/* 허니팟: 사람에게는 보이지 않는 칸 (화면·보조기기·탭 이동 모두에서 숨김) */}
       <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
@@ -93,7 +98,7 @@ export function ApplicationForm({ eventId, period }: ApplicationFormProps) {
         </label>
       </div>
 
-      <div className="border-t border-border pt-5">
+      <div className="rounded-control bg-bg px-4 py-3.5">
         <label className="flex cursor-pointer items-start gap-3 text-body text-ink">
           <input
             type="checkbox"
@@ -104,7 +109,7 @@ export function ApplicationForm({ eventId, period }: ApplicationFormProps) {
           />
           개인정보 수집·이용에 동의합니다 (필수)
         </label>
-        <details className="mt-2 ml-8 text-caption text-muted">
+        <details className="mt-1.5 ml-8 text-caption text-muted">
           <summary className="cursor-pointer rounded-control underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-leaf">
             자세히
           </summary>
@@ -117,18 +122,18 @@ export function ApplicationForm({ eventId, period }: ApplicationFormProps) {
             <dd>이벤트 종료 후 지체 없이 파기</dd>
           </dl>
         </details>
-        <FieldError id="apply-consent-error" className="ml-8">
-          {errors.agreePrivacy?.message}
-        </FieldError>
       </div>
+      <FieldError id="apply-consent-error" className="-mt-0.5 ml-1">
+        {errors.agreePrivacy?.message}
+      </FieldError>
 
-      <div className="flex flex-col items-center gap-3">
-        <Button type="submit" variant="dark" disabled={isSubmitting} className="w-full">
+      <div className="mt-3 flex flex-col items-center gap-3">
+        <Button type="submit" disabled={isSubmitting} className="w-full">
           {isSubmitting ? (
             "신청하는 중…"
           ) : (
             <>
-              무료로 신청하기 <span aria-hidden>↗</span>
+              무료로 신청하기 <span aria-hidden>→</span>
             </>
           )}
         </Button>
@@ -152,8 +157,8 @@ function Row({
   children: ReactNode;
 }) {
   return (
-    <div className="grid gap-2 sm:grid-cols-[6.5rem_1fr] sm:items-start sm:gap-4">
-      <label htmlFor={htmlFor} className="text-body font-bold text-ink sm:pt-3">
+    <div className="flex flex-col gap-2">
+      <label htmlFor={htmlFor} className="text-caption font-bold text-ink">
         {label}
       </label>
       <div>

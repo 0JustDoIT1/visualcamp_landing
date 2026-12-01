@@ -4,7 +4,7 @@ import { Chip } from "@/components/ui/Chip";
 import { Container } from "@/components/ui/Container";
 import { Sprout, Swoosh } from "@/components/ui/Sprout";
 import { findEvent } from "@/lib/events/events";
-import { formatApplyPeriod, formatDotDate } from "@/lib/events/format";
+import { formatApplyPeriod, formatDotDate, formatMonthDay, lastOpenDay } from "@/lib/events/format";
 
 const EVENT_ID = "csat-2027-gaze-report";
 
@@ -52,6 +52,7 @@ const STEPS: Step[] = [
 export function Event() {
   const event = findEvent(EVENT_ID);
   const period = event ? formatApplyPeriod(event) : null;
+  const lastDay = event ? formatMonthDay(lastOpenDay(event)) : null;
 
   return (
     <section id="event" aria-labelledby="event-title" className="relative overflow-hidden bg-bg py-section">
@@ -116,9 +117,10 @@ export function Event() {
         {/* 신청 폼. 헤더·Hero·CTA 띠·모바일 하단 버튼의 신청 CTA가 이 위치(#apply)로 바로 온다. */}
         <div
           id="apply"
-          className="rounded-card border border-border bg-surface p-6 shadow-[0_12px_32px_-20px_rgb(19_35_63/0.35)] md:p-8"
+          className="rounded-panel bg-surface p-6 shadow-[0_24px_60px_-32px_rgb(19_35_63/0.35)] md:p-10"
         >
-          <h3 className="border-l-4 border-leaf pl-3 text-h2 text-ink">무료 신청</h3>
+          {lastDay && <p className="text-caption font-bold text-leaf-text">무료 · {lastDay} 마감</p>}
+          <h3 className="mt-2 text-h2 text-ink">신청하고 내 시선 리포트 받기</h3>
           <ApplicationForm eventId={EVENT_ID} period={period} />
         </div>
       </Container>

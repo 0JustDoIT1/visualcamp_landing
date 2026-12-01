@@ -98,6 +98,51 @@ html {
 }
 
 /*
+ * 스크롤 등장: 요소가 화면에 들어오는 만큼 아래에서 떠오르며 나타난다 (스크롤 위치에 연동, 위로 올리면 되돌아감).
+ * animation-timeline: view()는 Baseline 2026(MDN). 지원하지 않는 브라우저·움직임 줄이기에서는 효과 없이 그대로 보인다.
+ * transform 대신 translate·scale 속성을 써서 Tailwind 변환 클래스와 겹치지 않게 한다.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal-up {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+
+    .reveal-pop {
+      animation: reveal-pop linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 45%;
+    }
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    translate: 0 2rem;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes reveal-pop {
+  from {
+    opacity: 0;
+    translate: 0 1.25rem;
+    scale: 0.92;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+/*
  * FAQ 펼침: 열림·닫힘을 같은 시간·같은 곡선으로 맞춘다. 하나를 열면 다른 하나가 동시에 닫히므로(배타 아코디언)
  * 줄어드는 만큼 늘어나 패널 전체 높이가 출렁이지 않는다 (속도가 다르거나 넘침이 있으면 패널이 움찔거린다).
  * ::details-content(Baseline 2025)가 없는 브라우저는 지금처럼 바로 열리고,

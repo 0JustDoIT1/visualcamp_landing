@@ -43,7 +43,7 @@ const STEPS: Step[] = [
     float: (
       <FloatCard label="다시 읽은 문장 (예시)">
         <p className="mt-1.5 leading-6 text-ink">
-          이것은 인간의 <mark className="rounded bg-primary/60 px-0.5 text-ink">발음 기관이 특유의 구조</mark>와 운용
+          이것은 인간의 <mark className="rounded bg-primary/25 px-0.5 text-ink">발음 기관이 특유의 구조</mark>와 운용
           방식을 가졌기 때문이다.
         </p>
       </FloatCard>
@@ -58,7 +58,7 @@ const STEPS: Step[] = [
       <FloatCard label="집중할 유형">
         <p className="mt-1 text-h3 font-bold text-ink">핵심 주장</p>
         <span className="mt-2 block h-1.5 rounded-full bg-border">
-          <span className="block h-full w-1/3 rounded-full bg-leaf" />
+          <span className="block h-full w-1/3 rounded-full bg-accent" />
         </span>
       </FloatCard>
     ),
@@ -108,12 +108,12 @@ export function How() {
 function StepRow({ step, index }: { step: Step; index: number }) {
   const screenFirst = index % 2 === 1;
   // 패널 색을 단계마다 번갈아 (오프화이트 / 연두)
-  const panel = index % 2 === 1 ? "bg-leaf-soft/50" : "bg-bg";
+  const panel = index % 2 === 1 ? "bg-accent-soft/50" : "bg-bg";
 
   return (
     <div className={`grid items-center gap-8 rounded-panel px-6 pt-10 max-md:overflow-hidden md:grid-cols-2 md:gap-12 md:px-12 md:py-0 ${panel}`}>
       <div className={`reveal-up md:py-14 ${screenFirst ? "md:order-2" : ""}`}>
-        <p className="text-caption font-bold tracking-[0.08em] text-leaf-text">
+        <p className="text-caption font-bold tracking-[0.08em] text-accent-text">
           STEP {String(index + 1).padStart(2, "0")}
         </p>
         <h3 className="mt-2 text-h2 text-ink">{step.title}</h3>
@@ -122,7 +122,7 @@ function StepRow({ step, index }: { step: Step; index: number }) {
           {step.chips.map((chip) => (
             <li
               key={chip}
-              className="rounded-chip bg-surface px-3 py-1 text-caption font-medium text-leaf-text shadow-[0_2px_8px_-4px_rgb(19_35_63/0.25)]"
+              className="rounded-chip bg-surface px-3 py-1 text-caption font-medium text-accent-text shadow-[0_2px_8px_-4px_rgb(19_35_63/0.25)]"
             >
               {chip}
             </li>
@@ -186,7 +186,7 @@ function PhoneScreen({
 function FloatCard({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="rounded-card bg-surface p-4 text-caption shadow-[0_18px_40px_-16px_rgb(19_35_63/0.4)]">
-      <p className="font-medium text-leaf-text">{label}</p>
+      <p className="font-medium text-accent-text">{label}</p>
       {children}
     </div>
   );

@@ -10,7 +10,7 @@ type ChipProps = {
 /** 짧은 라벨용 알약. 예: "시선추적 기반 국어 비문학 학습 앱", "STEP 1 · 신청 즉시" */
 export function Chip({ children, tone = "soft", className = "" }: ChipProps) {
   const toneClass =
-    tone === "soft" ? "bg-leaf-soft text-leaf-text" : "border border-border bg-surface text-ink";
+    tone === "soft" ? "bg-accent-soft text-accent-text" : "border border-border bg-surface text-ink";
 
   return (
     <span

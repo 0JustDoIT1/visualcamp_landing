@@ -1,16 +1,16 @@
 /**
  * 새싹 모티프 ("다시 물 주기"). 장식이므로 스크린리더에서 숨긴다.
- * 크기는 className(size-*)으로, 색은 leaf 토큰으로 고정한다.
+ * 크기는 className(size-*)으로, 색은 sprout 토큰(새싹 초록)으로 고정한다.
  */
 export function Sprout({ className = "size-6" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden focusable="false" className={className}>
       {/* 줄기 */}
-      <path d="M12 21v-8" className="fill-none stroke-leaf" strokeWidth={2} strokeLinecap="round" />
+      <path d="M12 21v-8" className="fill-none stroke-sprout" strokeWidth={2} strokeLinecap="round" />
       {/* 왼쪽 잎 */}
-      <path d="M12 13C12 8.5 8.5 6 4 6.5 4.3 11 7.5 13.5 12 13Z" className="fill-leaf" />
+      <path d="M12 13C12 8.5 8.5 6 4 6.5 4.3 11 7.5 13.5 12 13Z" className="fill-sprout" />
       {/* 오른쪽 잎 */}
-      <path d="M12 11c0-4.6 3.2-7.4 8-7 0 4.7-3.3 7.4-8 7Z" className="fill-leaf opacity-80" />
+      <path d="M12 11c0-4.6 3.2-7.4 8-7 0 4.7-3.3 7.4-8 7Z" className="fill-sprout opacity-80" />
     </svg>
   );
 }
@@ -22,12 +22,12 @@ export function Swoosh({ className = "" }: { className?: string }) {
     <svg viewBox="0 0 260 36" aria-hidden focusable="false" className={className}>
       <path
         d="M4 26C60 18 120 30 150 22c18-5 6-10-6-4 30 2 70-6 96-14"
-        className="fill-none stroke-leaf"
+        className="fill-none stroke-accent"
         strokeWidth={2.5}
         strokeLinecap="round"
       />
-      <path d="M244 8c0-5 3-8 9-8 0 5-3 8-9 8Z" className="fill-leaf" />
-      <path d="M244 8c-1-4-4-6-8-5 1 4 4 6 8 5Z" className="fill-leaf opacity-80" />
+      <path d="M244 8c0-5 3-8 9-8 0 5-3 8-9 8Z" className="fill-sprout" />
+      <path d="M244 8c-1-4-4-6-8-5 1 4 4 6 8 5Z" className="fill-sprout opacity-80" />
     </svg>
   );
 }

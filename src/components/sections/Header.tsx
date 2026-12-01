@@ -14,13 +14,13 @@ const NAV_LINKS = [
 const MENU_ID = "mobile-menu";
 
 const NAV_LINK_CLASS =
-  "rounded-control text-body font-medium text-ink transition-colors duration-150 hover:text-leaf-text " +
-  "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-leaf";
+  "rounded-control text-body font-medium text-ink transition-colors duration-150 hover:text-accent-text " +
+  "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
 
 /** 데스크톱 메뉴: 구분점 없이 알약 영역으로 눌리는 탭임을 보여 준다 */
 const DESKTOP_NAV_LINK_CLASS =
   "inline-flex rounded-chip px-4 py-2 text-body font-semibold text-ink transition-colors duration-150 " +
-  "hover:bg-leaf-soft hover:text-leaf-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf";
+  "hover:bg-accent-soft hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 /**
  * 고정 헤더. 데스크톱은 메뉴 + 신청 CTA, 모바일은 햄버거 메뉴(신청은 하단 고정 CTA가 맡는다).
@@ -50,7 +50,7 @@ export function Header() {
         <a
           href="#hero"
           onClick={closeMenu}
-          className="inline-flex items-center gap-2 rounded-control text-h3 font-bold text-ink transition-opacity duration-150 hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-leaf"
+          className="inline-flex items-center gap-2 rounded-control text-h3 font-bold text-ink transition-opacity duration-150 hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
           <Sprout className="size-7" />
           천지문
@@ -83,7 +83,7 @@ export function Header() {
           aria-controls={MENU_ID}
           aria-label={menuOpen ? "메뉴 닫기" : "메뉴 열기"}
           onClick={() => setMenuOpen((open) => !open)}
-          className="relative -mr-2 inline-flex size-11 cursor-pointer items-center justify-center rounded-control transition-colors duration-150 hover:bg-leaf-soft focus-visible:outline-2 focus-visible:outline-leaf md:hidden"
+          className="relative -mr-2 inline-flex size-11 cursor-pointer items-center justify-center rounded-control transition-colors duration-150 hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-accent md:hidden"
         >
           <span aria-hidden className="flex w-6 flex-col gap-1.5">
             <span

@@ -24,13 +24,13 @@ export function Leaves({ corner, className = "" }: LeavesProps) {
       className={`pointer-events-none absolute hidden w-40 opacity-35 md:block lg:w-52 ${CORNER[corner]} ${className}`}
     >
       {/* 가지 */}
-      <path d="M0 150C40 120 80 70 150 20" className="fill-none stroke-leaf" strokeWidth={2} strokeLinecap="round" />
+      <path d="M0 150C40 120 80 70 150 20" className="fill-none stroke-sprout" strokeWidth={2} strokeLinecap="round" />
       {/* 잎 */}
-      <path d="M40 122c-4-22 8-38 30-40-2 22-12 36-30 40Z" className="fill-leaf" />
-      <path d="M78 84c-6-22 4-40 26-44 0 22-10 38-26 44Z" className="fill-leaf opacity-80" />
-      <path d="M112 52c-4-20 8-34 28-36-2 20-12 32-28 36Z" className="fill-leaf opacity-70" />
-      <path d="M62 112c18-10 38-8 52 4-18 10-38 8-52-4Z" className="fill-leaf opacity-60" />
-      <path d="M98 74c18-8 36-4 48 8-18 8-36 4-48-8Z" className="fill-leaf opacity-50" />
+      <path d="M40 122c-4-22 8-38 30-40-2 22-12 36-30 40Z" className="fill-sprout" />
+      <path d="M78 84c-6-22 4-40 26-44 0 22-10 38-26 44Z" className="fill-sprout opacity-80" />
+      <path d="M112 52c-4-20 8-34 28-36-2 20-12 32-28 36Z" className="fill-sprout opacity-70" />
+      <path d="M62 112c18-10 38-8 52 4-18 10-38 8-52-4Z" className="fill-sprout opacity-60" />
+      <path d="M98 74c18-8 36-4 48 8-18 8-36 4-48-8Z" className="fill-sprout opacity-50" />
     </svg>
   );
 }

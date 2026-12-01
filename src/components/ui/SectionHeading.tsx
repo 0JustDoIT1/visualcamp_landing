@@ -37,11 +37,11 @@ export function SectionHeading({
 
 function Eyebrow({ text, style }: { text: string; style: "text" | "chip" }) {
   if (style === "text") {
-    return <p className="text-caption font-semibold tracking-wide text-leaf-text">{text}</p>;
+    return <p className="text-caption font-semibold tracking-wide text-accent-text">{text}</p>;
   }
 
   return (
-    <p className="inline-flex rounded-chip bg-surface px-4 py-1.5 text-caption font-medium tracking-[0.08em] text-leaf-text shadow-[0_2px_8px_-4px_rgb(19_35_63/0.25)]">
+    <p className="inline-flex rounded-chip bg-surface px-4 py-1.5 text-caption font-medium tracking-[0.08em] text-accent-text shadow-[0_2px_8px_-4px_rgb(19_35_63/0.25)]">
       {text}
     </p>
   );

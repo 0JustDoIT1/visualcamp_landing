@@ -1,10 +1,10 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
 
 /**
- * primary: 라임 알약 (주요 CTA) / dark: 네이비 알약 (마지막 행동: 폼 제출·CTA 띠)
+ * primary: 보라 알약 (주요 CTA) / dark: 짙은 보라 알약 (모바일 하단 고정) / light: 흰 알약 (짙은 띠 위 CTA)
  * link: 밑줄 글자 + ↗ (보조 이동, 예: 앱 살펴보기)
  */
-type Variant = "primary" | "dark" | "link";
+type Variant = "primary" | "dark" | "light" | "link";
 type Size = "md" | "sm";
 
 type CommonProps = {
@@ -29,7 +29,7 @@ type ActionButtonProps = CommonProps & { href?: undefined } & Omit<
 
 export type ButtonProps = LinkButtonProps | ActionButtonProps;
 
-const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf";
+const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 // Tailwind 4는 <button> 기본 커서가 화살표라 손가락 커서를 직접 준다
 const BASE =
@@ -49,11 +49,12 @@ const SIZES: Record<Size, string> = {
 };
 
 const VARIANTS: Record<Variant, string> = {
-  primary: `rounded-chip bg-primary text-ink hover:bg-primary-strong disabled:hover:bg-primary ${LIFT}`,
-  dark: `rounded-chip bg-navy text-primary hover:bg-navy-strong disabled:hover:bg-navy ${LIFT}`,
+  primary: `rounded-chip bg-primary text-surface hover:bg-primary-strong disabled:hover:bg-primary ${LIFT}`,
+  dark: `rounded-chip bg-navy text-surface hover:bg-navy-strong disabled:hover:bg-navy ${LIFT}`,
+  light: `rounded-chip bg-surface text-accent-text hover:bg-accent-soft ${LIFT}`,
   link:
     "rounded-control text-body text-ink underline decoration-border decoration-2 underline-offset-8 " +
-    "hover:text-leaf-text hover:decoration-leaf",
+    "hover:text-accent-text hover:decoration-accent",
 };
 
 /**

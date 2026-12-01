@@ -4,7 +4,7 @@ import { Sprout } from "@/components/ui/Sprout";
 
 /**
  * 페이지 끝의 마지막 신청 권유. FAQ까지 읽고 망설임이 풀린 사람에게 바로 행동 경로를 준다.
- * 네이비 띠 위에 라임 CTA (페이지에서 가장 강한 대비). 바로 아래 푸터도 같은 네이비라 하나의 마무리 블록으로 보인다.
+ * 짙은 보라 띠 위에 흰 CTA (페이지에서 가장 강한 대비). 바로 아래 푸터도 같은 네이비라 하나의 마무리 블록으로 보인다.
  */
 export function CtaBand() {
   return (
@@ -17,7 +17,7 @@ export function CtaBand() {
           <p className="mt-3 font-round text-body-lg text-surface/80">응시자 평균과 비교한 내 시선 리포트를 바로 받아 보세요.</p>
         </div>
         <div className="flex items-end gap-4">
-          <Button href="#apply">
+          <Button href="#apply" variant="light">
             수능 비문학 다시 읽기 신청 <span aria-hidden>↗</span>
           </Button>
           <Sprout className="hidden size-14 md:block" />

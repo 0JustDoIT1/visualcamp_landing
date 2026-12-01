@@ -75,7 +75,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* 본문 바로가기: 키보드 사용자가 헤더 메뉴를 건너뛰게. 평소엔 숨기고 포커스될 때만 왼쪽 위에 보인다. */}
         <a
           href="#main"
-          className="sr-only rounded-chip bg-navy text-body font-bold text-primary focus:not-sr-only focus:fixed focus:px-5 focus:py-3 focus:top-3 focus:left-3 focus:z-[60] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf"
+          className="sr-only rounded-chip bg-navy text-body font-bold text-surface focus:not-sr-only focus:fixed focus:px-5 focus:py-3 focus:top-3 focus:left-3 focus:z-[60] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           본문으로 건너뛰기
         </a>
@@ -93,7 +93,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           style={{ "--width": "420px" } as CSSProperties}
           icons={{
             success: (
-              <span className="flex size-8 items-center justify-center rounded-full bg-leaf text-surface">
+              <span className="flex size-8 items-center justify-center rounded-full bg-accent text-surface">
                 <svg viewBox="0 0 24 24" aria-hidden focusable="false" className="size-4 fill-none stroke-current" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round">
                   <path d="m5 12.5 4.5 4.5L19 7.5" />
                 </svg>
@@ -104,7 +104,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             unstyled: true,
             classNames: {
               toast:
-                "flex w-full items-center gap-3.5 rounded-card border border-leaf/30 bg-surface px-5 py-4 font-sans text-ink shadow-[0_18px_40px_-16px_rgb(19_35_63/0.4)]",
+                "flex w-full items-center gap-3.5 rounded-card border border-accent/30 bg-surface px-5 py-4 font-sans text-ink shadow-[0_18px_40px_-16px_rgb(19_35_63/0.4)]",
               title: "text-body font-bold",
               description: "mt-0.5 text-caption text-muted",
               icon: "flex shrink-0 items-center",

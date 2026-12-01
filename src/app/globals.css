@@ -1,26 +1,28 @@
 @import "tailwindcss";
 
 /*
- * 디자인 토큰 (GUIDE 1장 디자인 원칙: 새싹 초록)
- * 컴포넌트는 임의 hex 대신 이 토큰으로 만든 클래스만 쓴다. 예: text-ink, bg-primary, text-leaf-text
- * 대비(WCAG): ink/bg 14.5, muted/bg 6.2, ink/primary 10.9, primary/navy 10.9, leaf-text/bg 5.1 — 글자 조합 모두 AA 이상
- * leaf(3.1)는 글자에 쓰지 않고 시선 경로·점·아이콘 같은 그림에만 쓴다 (그림 기준 3:1).
+ * 디자인 토큰 (GUIDE 1장 디자인 원칙: 앱 보라 주색 + 새싹 초록 포인트)
+ * 컴포넌트는 임의 hex 대신 이 토큰으로 만든 클래스만 쓴다. 예: text-ink, bg-primary, text-accent-text
+ * 대비(WCAG): ink/bg 14.6, muted/bg 6.3, 흰 글자/primary 5.6, 흰 글자/navy 14.4, accent-text/흰 면 7.5·/accent-soft 6.4 — 글자 조합 모두 AA 이상
+ * accent·sprout는 시선 경로·점·새싹 같은 그림에 쓴다 (그림 기준 3:1 이상).
  */
 @theme {
   /* 색 */
-  --color-bg: #f8f6f0; /* 페이지 배경 (오프화이트) */
-  --color-surface: #ffffff; /* 카드·폼 면 */
-  --color-ink: #13233f; /* 본문·제목 (네이비) */
+  /* 앱 보라를 주색으로, 새싹 초록(마스코트 잎)은 성장 표현에만 쓴다 */
+  --color-bg: #f7f6fb; /* 오프화이트(살짝 보라 기운): 띠·패널·입력칸 */
+  --color-surface: #ffffff; /* 페이지 바탕·카드·폼 면 */
+  --color-ink: #13233f; /* 본문·제목 */
   --color-muted: #525c6e; /* 보조 텍스트 */
-  --color-border: #e3e2d8; /* 경계선 */
-  --color-primary: #c6e36b; /* 라임: 주요 CTA (글자는 ink) */
-  --color-primary-strong: #b5d550; /* 라임 hover */
-  --color-navy: #13233f; /* 네이비 버튼·CTA 띠 (글자는 primary 또는 흰색) */
-  --color-navy-strong: #0b1830; /* 네이비 hover */
-  --color-leaf: #6b9a3a; /* 잎 초록: 시선 경로·점·새싹 (그림 전용) */
-  --color-leaf-text: #4d7426; /* 초록 글자: 머리말·라벨 */
-  --color-leaf-soft: #e9f1d3; /* 칩 배경·아이콘 원 */
-  --color-highlight: #eef5d5; /* 지문 강조 줄 */
+  --color-border: #e6e3ef; /* 경계선 */
+  --color-primary: #6f53c8; /* 앱 보라: 주요 CTA (글자는 흰색) */
+  --color-primary-strong: #5c41b5; /* 보라 hover */
+  --color-navy: #2a1f5e; /* 짙은 보라: CTA 띠·푸터·선택된 칩 (글자는 흰색) */
+  --color-navy-strong: #1f1647; /* 짙은 보라 hover */
+  --color-accent: #6f53c8; /* 강조 그래픽: 시선 점·경로·포커스 링·아이콘 */
+  --color-accent-text: #5a3fb4; /* 보라 글자: 머리말·라벨 (흰 면 7.4) */
+  --color-accent-soft: #efeafa; /* 칩 배경·아이콘 원·Hero 띠 (앱의 연한 보라) */
+  --color-highlight: #f1edfc; /* 지문 읽은 자리 칠 */
+  --color-sprout: #3d9a2b; /* 새싹 초록: 로고·새싹·잎 장식 (그림 전용) */
   --color-danger: #b42318; /* 입력 오류 문구·테두리 (흰 면 6.6, 배경 6.0) */
   --color-danger-soft: #fdecea; /* 폼 오류 안내 상자 */
 

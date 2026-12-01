@@ -20,7 +20,7 @@ const FIELD_CONTROL =
 const controlBorder = (hasError: boolean) =>
   hasError
     ? "border-danger bg-danger-soft/40 focus-visible:outline-danger"
-    : "border-transparent bg-bg hover:border-border focus-visible:outline-leaf";
+    : "border-transparent bg-bg hover:border-border focus-visible:outline-accent";
 
 /** 이벤트 신청 폼. 로직은 useApplicationForm, 이 컴포넌트는 화면만 그린다. */
 export function ApplicationForm({ eventId, period }: ApplicationFormProps) {
@@ -78,7 +78,7 @@ export function ApplicationForm({ eventId, period }: ApplicationFormProps) {
           {GRADES.map((grade) => (
             <label key={grade} className="cursor-pointer">
               <input type="radio" value={grade} className="peer sr-only" {...register("grade")} />
-              <span className="inline-flex h-10 items-center rounded-chip bg-bg px-4 text-body font-semibold text-ink transition-colors duration-150 hover:bg-leaf-soft peer-checked:bg-navy peer-checked:text-surface peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-leaf">
+              <span className="inline-flex h-10 items-center rounded-chip bg-bg px-4 text-body font-semibold text-ink transition-colors duration-150 hover:bg-accent-soft peer-checked:bg-navy peer-checked:text-surface peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent">
                 {GRADE_LABELS[grade]}
               </span>
             </label>
@@ -101,14 +101,14 @@ export function ApplicationForm({ eventId, period }: ApplicationFormProps) {
             type="checkbox"
             aria-invalid={!!errors.agreePrivacy}
             aria-describedby={errors.agreePrivacy ? "apply-consent-error" : undefined}
-            className="mt-1 size-5 shrink-0 cursor-pointer rounded accent-leaf focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf"
+            className="mt-1 size-5 shrink-0 cursor-pointer rounded accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             {...register("agreePrivacy")}
           />
           개인정보 수집·이용에 동의합니다 (필수)
         </label>
         {/* 자세히: 폼 높이를 늘리지 않게 말풍선으로 띄운다 (옆 열의 타임라인이 밀려 내려가지 않게) */}
         <details className="relative mt-1.5 ml-8 text-caption text-muted">
-          <summary className="w-fit cursor-pointer rounded-control underline underline-offset-4 transition-colors duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-leaf">
+          <summary className="w-fit cursor-pointer rounded-control underline underline-offset-4 transition-colors duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-accent">
             자세히
           </summary>
           <dl className="absolute top-full left-0 z-10 mt-2 grid w-72 grid-cols-[5rem_1fr] gap-x-2 gap-y-1 rounded-control border border-border bg-surface p-4 shadow-[0_12px_32px_-12px_rgb(19_35_63/0.35)]">

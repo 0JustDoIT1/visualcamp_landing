@@ -107,7 +107,7 @@ export function GazeTrail() {
               key={d}
               d={d}
               mask={`url(#${MASK_ID}-${i})`}
-              className="fill-none stroke-leaf/60"
+              className="fill-none stroke-accent/60"
               strokeWidth={2.5}
               strokeDasharray="2 10"
               strokeLinecap="round"

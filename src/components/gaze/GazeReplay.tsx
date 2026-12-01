@@ -23,9 +23,9 @@ const PHRASE_IDS = Object.keys(PHRASES) as PhraseId[];
 
 /** 칠 세 단계: 읽은 자리(줄 배경 highlight) < 멈칫한 구절 < 다시 읽은 구절 */
 const PHRASE_FILL: Record<PhraseState, string> = {
-  hidden: "fill-primary/35 opacity-0",
-  read: "fill-primary/35 opacity-100",
-  reread: "fill-primary/70 opacity-100",
+  hidden: "fill-primary/20 opacity-0",
+  read: "fill-primary/20 opacity-100",
+  reread: "fill-primary/40 opacity-100",
 };
 
 /** 라벨 등장: 재생이 끝나고 0.4초 쉬었다가 0.7초 동안 (gaze-fade의 지연·길이만 바꾼다) */
@@ -72,8 +72,8 @@ export function GazeReplay() {
         {/* 지시문 + 앱의 "시선 추적 중" 표시 */}
         <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
           <p className="font-serif text-[14px] font-semibold text-ink md:text-[15px]">[1~3] 다음 글을 읽고 물음에 답하시오.</p>
-          <span className="inline-flex items-center gap-1.5 rounded-chip bg-leaf-soft px-2.5 py-0.5 text-[12px] font-semibold text-leaf-text">
-            <span aria-hidden className="size-1.5 rounded-full bg-leaf" />
+          <span className="inline-flex items-center gap-1.5 rounded-chip bg-accent-soft px-2.5 py-0.5 text-[12px] font-semibold text-accent-text">
+            <span aria-hidden className="size-1.5 rounded-full bg-accent" />
             시선 추적 중
           </span>
         </div>
@@ -146,8 +146,8 @@ export function GazeReplay() {
               style={{ transform: `translate(${current.x}px, ${current.y + 15}px)` }}
               className="transition-transform duration-200 ease-out"
             >
-              <circle r="13" className="fill-leaf/20" />
-              <circle r="6.5" className="fill-leaf stroke-surface stroke-2" />
+              <circle r="13" className="fill-accent/20" />
+              <circle r="6.5" className="fill-accent stroke-surface stroke-2" />
             </g>
           )}
 
@@ -162,11 +162,11 @@ export function GazeReplay() {
             <span
               aria-hidden
               style={{ left: chipLeft, top: chipTop, ...LABEL_FADE }}
-              className="absolute -translate-x-1/2 -translate-y-full rounded-chip bg-leaf-text px-2 py-0.5 text-[11px] font-bold md:px-2.5 md:py-1 whitespace-nowrap text-surface shadow-[0_4px_12px_-4px_rgb(19_35_63/0.35)] motion-safe:animate-gaze-fade md:text-[13px]"
+              className="absolute -translate-x-1/2 -translate-y-full rounded-chip bg-accent-text px-2 py-0.5 text-[11px] font-bold md:px-2.5 md:py-1 whitespace-nowrap text-surface shadow-[0_4px_12px_-4px_rgb(19_35_63/0.35)] motion-safe:animate-gaze-fade md:text-[13px]"
             >
               눈이 멈춘 곳
               {/* 말풍선 꼬리 */}
-              <span className="absolute top-full left-1/2 size-2 -translate-x-1/2 -translate-y-1 rotate-45 bg-leaf-text" />
+              <span className="absolute top-full left-1/2 size-2 -translate-x-1/2 -translate-y-1 rotate-45 bg-accent-text" />
             </span>
             </span>
           )}
@@ -189,9 +189,9 @@ export function GazeReplay() {
 function EyeIcon() {
   return (
     <svg viewBox="0 0 28 18" aria-hidden focusable="false" className="h-5 w-7">
-      <path d="M1 9C5 2.5 9.5 1 14 1s9 1.5 13 8c-4 6.5-8.5 8-13 8S5 15.5 1 9Z" className="fill-leaf" />
+      <path d="M1 9C5 2.5 9.5 1 14 1s9 1.5 13 8c-4 6.5-8.5 8-13 8S5 15.5 1 9Z" className="fill-accent" />
       <circle cx="14" cy="9" r="4.5" className="fill-surface" />
-      <circle cx="14" cy="9" r="2.4" className="fill-leaf" />
+      <circle cx="14" cy="9" r="2.4" className="fill-accent" />
     </svg>
   );
 }

@@ -31,7 +31,7 @@ export function Faq() {
     <section id="faq" aria-labelledby="faq-title" className="py-section">
       <Container>
         {/* How(오프화이트 패널)와 번갈아 연두 패널로 묶는다 */}
-        <div className="rounded-panel bg-leaf-soft/50 px-4 py-10 md:px-10 md:py-16">
+        <div className="rounded-panel bg-accent-soft/50 px-4 py-10 md:px-10 md:py-16">
           <SectionHeading
             id="faq-title"
             eyebrow="자주 묻는 질문"
@@ -44,15 +44,15 @@ export function Faq() {
             {FAQS.map((faq, index) => (
               // 가장 큰 걱정(카메라)의 답은 처음부터 보이게 연다.
               <details key={faq.question} name="faq" open={index === 0} className="faq-item group border-b border-border">
-                <summary className="flex cursor-pointer list-none items-center gap-4 rounded-control py-5 text-body-lg font-bold text-ink transition-colors duration-150 hover:text-leaf-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf md:gap-5 [&::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-center gap-4 rounded-control py-5 text-body-lg font-bold text-ink transition-colors duration-150 hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:gap-5 [&::-webkit-details-marker]:hidden">
                   <span
                     aria-hidden
-                    className="flex size-9 shrink-0 items-center justify-center rounded-full bg-surface text-h3 font-medium text-leaf-text transition-colors duration-150 group-hover:bg-leaf-soft"
+                    className="flex size-9 shrink-0 items-center justify-center rounded-full bg-surface text-h3 font-medium text-accent-text transition-colors duration-150 group-hover:bg-accent-soft"
                   >
                     <span className="group-open:hidden">+</span>
                     <span className="hidden group-open:inline">−</span>
                   </span>
-                  <span aria-hidden className="h-5 w-px bg-leaf/40" />
+                  <span aria-hidden className="h-5 w-px bg-accent/40" />
                   {faq.question}
                 </summary>
                 {/* 질문 글자 시작에 맞춘 들여쓰기: 아이콘 36 + 간격 16 + 선 1 + 간격 16 = 69px (768px+는 간격 20 → 77px) */}

@@ -24,7 +24,7 @@ const STEPS: Step[] = [
   {
     label: "STEP 1 · 신청 즉시",
     aside: (
-      <span className="rounded-chip border border-leaf px-3 py-1 text-caption font-semibold text-leaf-text">
+      <span className="rounded-chip border border-accent px-3 py-1 text-caption font-semibold text-accent-text">
         처음 공개
       </span>
     ),
@@ -61,7 +61,7 @@ export function Event() {
       <Container className="relative grid gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:items-stretch lg:gap-14">
         <div className="lg:flex lg:flex-col lg:justify-between">
           <div>
-            <p className="inline-flex rounded-chip bg-leaf-soft px-4 py-1.5 text-caption font-semibold text-leaf-text">
+            <p className="inline-flex rounded-chip bg-accent-soft px-4 py-1.5 text-caption font-semibold text-accent-text">
               2027학년도 수능 · 무료 이벤트
             </p>
             <h2 id="event-title" className="mt-6 text-display text-ink">
@@ -83,24 +83,24 @@ export function Event() {
 
           <ol className="relative mt-10">
             {/* 세로 타임라인 선 */}
-            <span aria-hidden className="absolute top-14 bottom-6 left-7 w-0.5 bg-leaf/40" />
+            <span aria-hidden className="absolute top-14 bottom-6 left-7 w-0.5 bg-accent/40" />
             {STEPS.map((step) => (
               <li key={step.label} className="relative flex gap-5 pb-10 last:pb-0">
                 <span
                   aria-hidden
-                  className="relative z-10 flex size-14 shrink-0 items-center justify-center rounded-full bg-leaf-soft text-leaf-text"
+                  className="relative z-10 flex size-14 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent-text"
                 >
                   {step.icon}
                 </span>
                 <div className="pt-2">
                   <div className="flex flex-wrap items-center gap-3">
-                    <h3 className="rounded-chip bg-leaf-soft px-4 py-1.5 text-body font-bold text-ink">{step.label}</h3>
+                    <h3 className="rounded-chip bg-accent-soft px-4 py-1.5 text-body font-bold text-ink">{step.label}</h3>
                     {step.aside}
                   </div>
                   <ul className="mt-4 flex flex-col gap-2">
                     {step.items.map((item) => (
                       <li key={item} className="flex items-start gap-3 font-round text-body text-ink">
-                        <span aria-hidden className="mt-2.5 size-2 shrink-0 rounded-full bg-leaf" />
+                        <span aria-hidden className="mt-2.5 size-2 shrink-0 rounded-full bg-accent" />
                         {item}
                       </li>
                     ))}
@@ -119,7 +119,7 @@ export function Event() {
           id="apply"
           className="rounded-panel bg-surface p-6 shadow-[0_24px_60px_-32px_rgb(19_35_63/0.35)] md:p-10"
         >
-          {lastDay && <p className="text-caption font-bold text-leaf-text">무료 · {lastDay} 마감</p>}
+          {lastDay && <p className="text-caption font-bold text-accent-text">무료 · {lastDay} 마감</p>}
           <h3 className="mt-2 text-h2 text-ink">신청하고 내 시선 리포트 받기</h3>
           <ApplicationForm eventId={EVENT_ID} period={period} />
         </div>

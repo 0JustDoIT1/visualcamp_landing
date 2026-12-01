@@ -25,7 +25,7 @@ const arcProgress = (shown: number, index: number, count: number) =>
 const MASK_ID = "gaze-trail-reveal";
 
 /**
- * How의 세 폰 화면을 잇는 시선 점선 (768px+). 점선이 스크롤한 만큼 위에서부터 그려지고, 위로 올리면 다시 지워진다.
+ * How의 세 폰 화면을 잇는 시선 점선 (1024px+. 그보다 좁으면 글 근처를 지난다). 점선이 스크롤한 만큼 위에서부터 그려지고, 위로 올리면 다시 지워진다.
  * 점선 무늬와 그려지는 길이를 함께 쓰려고, 점선은 그대로 두고 같은 경로의 실선 마스크를 dashoffset으로 늘린다.
  * 움직임 줄이기면 처음부터 다 그린 상태. 장식이라 숨긴다. 부모(ol)가 relative여야 하고, 패널 위·폰 아래에 깔린다(z-index).
  */
@@ -83,7 +83,7 @@ export function GazeTrail() {
       viewBox={`0 0 ${size.w || 1} ${size.h || 1}`}
       aria-hidden
       focusable="false"
-      className="pointer-events-none absolute inset-0 z-[1] hidden h-full w-full md:block"
+      className="pointer-events-none absolute inset-0 z-[1] hidden h-full w-full lg:block"
     >
       {arcs.length > 0 && (
         <>

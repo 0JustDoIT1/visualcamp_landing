@@ -13,11 +13,14 @@ const notoSerifKr = Noto_Serif_KR({
 });
 
 /**
- * 본문 글꼴 Pretendard (SIL OFL). Google Fonts에 없어서 CDN의 동적 서브셋을 버전 고정으로 불러온다.
+ * 메인 글꼴 Pretendard (SIL OFL). Google Fonts에 없어서 CDN의 동적 서브셋을 버전 고정으로 불러온다.
  * 페이지에 쓰인 글자 범위의 조각만 받는다. 실패하면 globals.css의 시스템 고딕으로 대체된다.
  */
 const PRETENDARD_CSS =
   "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css";
+
+/** 설명 문장 글꼴(나눔스퀘어라운드)을 받는 네이버 공식 CDN. 선언은 globals.css @font-face, 여기서는 연결만 미리 연다. */
+const ROUND_FONT_ORIGIN = "https://hangeul.pstatic.net";
 
 const TITLE = "2027학년도 수능 비문학, 내 눈으로 다시 읽기 | 천지문";
 const DESCRIPTION =
@@ -65,6 +68,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="ko" className={`${notoSerifKr.variable} h-full antialiased`}>
       <head>
         <link rel="stylesheet" href={PRETENDARD_CSS} crossOrigin="anonymous" />
+        <link rel="preconnect" href={ROUND_FONT_ORIGIN} crossOrigin="anonymous" />
       </head>
       {/* 모바일 하단 고정 CTA(MobileCta)에 본문이 가려지지 않게 하단 여백 */}
       <body className="flex min-h-full flex-col pb-20 md:pb-0">

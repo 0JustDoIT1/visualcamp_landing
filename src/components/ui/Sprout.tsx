@@ -15,16 +15,6 @@ export function Sprout({ className = "size-6" }: { className?: string }) {
   );
 }
 
-/** 섹션 사이 구분선: 가는 선 — 새싹 — 가는 선 */
-export function SproutDivider({ className = "" }: { className?: string }) {
-  return (
-    <div aria-hidden className={`flex items-center justify-center gap-4 ${className}`}>
-      <span className="h-px w-24 bg-leaf/40 md:w-40" />
-      <Sprout className="size-6" />
-      <span className="h-px w-24 bg-leaf/40 md:w-40" />
-    </div>
-  );
-}
 
 /** 제목 아래 손그림 밑줄 + 끝의 새싹 (FAQ·Event 제목 강조). 장식이므로 숨긴다. */
 export function Swoosh({ className = "" }: { className?: string }) {

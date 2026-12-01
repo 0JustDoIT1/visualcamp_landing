@@ -46,7 +46,7 @@ describe("Hero 시선 재생 데이터", () => {
     expect(atEnd).toEqual(atRegression);
   });
 
-  it("전체 재생 시간은 5초를 넘지 않는다 (자동 재생이라 멈춤 버튼 없이 두는 조건)", () => {
+  it("한 번 재생하는 시간은 5초를 넘지 않는다 (반복 재생이라도 한 번은 짧게)", () => {
     expect(TOTAL_MS).toBeLessThanOrEqual(5000);
   });
 

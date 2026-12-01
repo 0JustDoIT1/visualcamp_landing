@@ -54,7 +54,7 @@ const STEPS: Step[] = [
     chips: ["이번 주 학습 방향", "주간 퀘스트"],
     float: (
       <FloatCard label="집중할 유형">
-        <p className="mt-1 text-h3 font-extrabold text-ink">핵심 주장</p>
+        <p className="mt-1 text-h3 font-bold text-ink">핵심 주장</p>
         <span className="mt-2 block h-1.5 rounded-full bg-border">
           <span className="block h-full w-1/3 rounded-full bg-leaf" />
         </span>
@@ -115,12 +115,12 @@ function StepRow({ step, index }: { step: Step; index: number }) {
           STEP {String(index + 1).padStart(2, "0")}
         </p>
         <h3 className="mt-2 text-h2 text-ink">{step.title}</h3>
-        <p className="mt-3 text-body-lg text-muted">{step.description}</p>
+        <p className="mt-3 font-round text-body-lg text-muted">{step.description}</p>
         <ul className="mt-6 flex flex-wrap gap-2">
           {step.chips.map((chip) => (
             <li
               key={chip}
-              className="rounded-chip bg-surface px-3 py-1 text-caption font-semibold text-leaf-text shadow-[0_2px_8px_-4px_rgb(19_35_63/0.25)]"
+              className="rounded-chip bg-surface px-3 py-1 text-caption font-medium text-leaf-text shadow-[0_2px_8px_-4px_rgb(19_35_63/0.25)]"
             >
               {chip}
             </li>
@@ -138,7 +138,7 @@ function StepRow({ step, index }: { step: Step; index: number }) {
 /**
  * 실제 앱 캡처를 폰 외곽선 안에 넣는다 (검정 외곽선 + 다이내믹 아일랜드 + 양옆 버튼, 사용자 제공 무료 일러스트 모양을 CSS로).
  * 768px+에서는 패널 위아래로 살짝 걸쳐 보이게(음수 여백), 모바일은 화면 윗부분만 보이고 아래는 패널 경계에서 잘린다.
- * 떠 있는 카드는 폰의 글 쪽 옆면에 걸쳐 놓인다 (768px+만).
+ * 떠 있는 카드는 폰의 글 쪽 옆면에 걸쳐 놓인다 (1024px+만. 그보다 좁으면 글을 덮는다).
  */
 function PhoneScreen({
   screen,
@@ -172,7 +172,7 @@ function PhoneScreen({
       </div>
       <div
         aria-hidden
-        className={`reveal-pop absolute bottom-16 z-[3] hidden w-56 md:block ${floatSide === "left" ? "-left-36" : "-right-36"}`}
+        className={`reveal-pop absolute bottom-16 z-[3] hidden w-56 lg:block ${floatSide === "left" ? "-left-36" : "-right-36"}`}
       >
         {float}
       </div>
@@ -184,7 +184,7 @@ function PhoneScreen({
 function FloatCard({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="rounded-card bg-surface p-4 text-caption shadow-[0_18px_40px_-16px_rgb(19_35_63/0.4)]">
-      <p className="font-semibold text-leaf-text">{label}</p>
+      <p className="font-medium text-leaf-text">{label}</p>
       {children}
     </div>
   );

@@ -16,7 +16,7 @@ export function Footer() {
     <footer className="bg-navy">
       <Container className="flex flex-col gap-6 border-t border-surface/15 py-10 md:flex-row md:items-center md:justify-between">
         <div className="flex items-center gap-4">
-          <p className="text-h3 font-extrabold text-surface">천지문</p>
+          <p className="text-h3 font-bold text-surface">천지문</p>
           <span aria-hidden className="h-5 w-0.5 bg-primary/60" />
           <p className="text-caption text-surface/70">읽는 힘이 자라는 매일</p>
         </div>

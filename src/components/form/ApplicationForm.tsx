@@ -187,7 +187,7 @@ function SuccessState() {
       <span aria-hidden className="flex size-16 items-center justify-center rounded-full bg-leaf-soft">
         <Sprout className="size-9" />
       </span>
-      <p className="text-h3 font-extrabold text-ink">신청이 완료됐어요</p>
+      <p className="text-h3 font-bold text-ink">신청이 완료됐어요</p>
       <p className="text-body text-muted">올해 수능 지문과 시선 리포트를 앱에서 바로 확인할 수 있어요.</p>
       <Button href={PLAY_STORE_URL} variant="dark" target="_blank" rel="noopener noreferrer" className="mt-2">
         앱 살펴보기 <span aria-hidden>↗</span>
@@ -199,7 +199,7 @@ function SuccessState() {
 function ClosedState({ period }: { period: string | null }) {
   return (
     <div role="status" className="mt-6 flex flex-col items-center gap-3 py-8 text-center">
-      <p className="text-h3 font-extrabold text-ink">지금은 신청 기간이 아니에요</p>
+      <p className="text-h3 font-bold text-ink">지금은 신청 기간이 아니에요</p>
       {period && <p className="text-body text-muted">신청 기간 {period}</p>}
     </div>
   );

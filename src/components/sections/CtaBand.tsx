@@ -14,7 +14,7 @@ export function CtaBand() {
           <h2 id="cta-title" className="text-h2 text-surface">
             올해 수능 비문학, 다시 읽을 준비가 됐나요?
           </h2>
-          <p className="mt-3 text-body-lg text-surface/80">응시자 평균과 비교한 내 시선 리포트를 바로 받아 보세요.</p>
+          <p className="mt-3 font-round text-body-lg text-surface/80">응시자 평균과 비교한 내 시선 리포트를 바로 받아 보세요.</p>
         </div>
         <div className="flex items-end gap-4">
           <Button href="#apply">

@@ -50,7 +50,7 @@ export function Header() {
         <a
           href="#hero"
           onClick={closeMenu}
-          className="inline-flex items-center gap-2 rounded-control text-h3 font-extrabold text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-leaf"
+          className="inline-flex items-center gap-2 rounded-control text-h3 font-bold text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-leaf"
         >
           <Sprout className="size-7" />
           천지문

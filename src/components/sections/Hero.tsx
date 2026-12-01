@@ -35,7 +35,7 @@ export function Hero() {
             <br />
             당신의 눈은 어디서 멈췄을까.
           </h1>
-          <p className="mt-5 text-body-lg text-muted">맞힌 정답만이 아니라, 지문을 읽는 흐름까지.</p>
+          <p className="mt-5 font-round text-body-lg text-muted">맞힌 정답만이 아니라, 지문을 읽는 흐름까지.</p>
 
           {/* 무료·마감은 신청 버튼 바로 아래에 붙여 둔다. 버튼 높이가 같아(48px) 위쪽 맞춤으로 옆 링크와 줄이 맞는다. */}
           <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:gap-6 md:justify-center xl:justify-start">

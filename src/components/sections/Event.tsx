@@ -99,7 +99,7 @@ export function Event() {
                   </div>
                   <ul className="mt-4 flex flex-col gap-2">
                     {step.items.map((item) => (
-                      <li key={item} className="flex items-start gap-3 text-body text-ink">
+                      <li key={item} className="flex items-start gap-3 font-round text-body text-ink">
                         <span aria-hidden className="mt-2.5 size-2 shrink-0 rounded-full bg-leaf" />
                         {item}
                       </li>

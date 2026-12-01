@@ -62,7 +62,7 @@ export function GazeReplay() {
       >
         {/* 시험지 머리 (적당히만): 가운데 "국어 영역" + 굵은 줄·얇은 줄 */}
         <div className="border-b-[3px] border-ink pb-2 text-center">
-          <p className="text-h3 font-extrabold tracking-[0.3em] text-ink">국어 영역</p>
+          <p className="text-h3 font-bold tracking-[0.3em] text-ink">국어 영역</p>
           <p className="mt-1 text-[11px] text-muted md:text-caption">
             2013학년도 6월 모의평가
           </p>

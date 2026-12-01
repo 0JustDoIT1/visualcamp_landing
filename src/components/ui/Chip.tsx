@@ -14,7 +14,7 @@ export function Chip({ children, tone = "soft", className = "" }: ChipProps) {
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-chip px-3.5 py-1.5 text-caption font-semibold ${toneClass} ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-chip px-3.5 py-1.5 text-caption font-medium ${toneClass} ${className}`}
     >
       {children}
     </span>

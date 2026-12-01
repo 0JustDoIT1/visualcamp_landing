@@ -56,7 +56,7 @@ export function Faq() {
                   {faq.question}
                 </summary>
                 {/* 질문 글자 시작에 맞춘 들여쓰기: 아이콘 36 + 간격 16 + 선 1 + 간격 16 = 69px (768px+는 간격 20 → 77px) */}
-                <p className="pr-2 pb-6 pl-[69px] text-body text-muted md:pl-[77px]">{faq.answer}</p>
+                <p className="pr-2 pb-6 pl-[69px] font-round text-body text-muted md:pl-[77px]">{faq.answer}</p>
               </details>
             ))}
           </div>

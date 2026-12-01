@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
+import type { CSSProperties } from "react";
 import { Noto_Serif_KR } from "next/font/google";
 import { Toaster } from "sonner";
-import { Sprout } from "@/components/ui/Sprout";
 import "./globals.css";
 
 /** 지문 영역 전용 명조 (수능 시험지 느낌). 지문에만 쓰므로 미리 받지 않는다. */
@@ -82,21 +82,31 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         {/*
           알림(토스트). 아래엔 모바일 하단 CTA가 있어 위 가운데, 고정 헤더(64px) 바로 아래에 띄운다.
-          기본 스타일을 끄고 디자인 토큰으로 그린다. 알림 영역은 aria-live="polite", 움직임 줄이기면 애니메이션 없음(sonner 기본).
+          기본 스타일을 끄고 디자인 토큰으로 그린다: 흰 카드 + 초록 체크(성공이 한눈에), 폭 420px로 제목·설명이 한 줄씩.
+          알림 영역은 aria-live="polite", 움직임 줄이기면 애니메이션 없음(sonner 기본).
         */}
         <Toaster
           position="top-center"
           offset={{ top: 80 }}
           mobileOffset={{ top: 76 }}
           containerAriaLabel="알림"
-          icons={{ success: <Sprout className="size-5" /> }}
+          style={{ "--width": "420px" } as CSSProperties}
+          icons={{
+            success: (
+              <span className="flex size-8 items-center justify-center rounded-full bg-leaf text-surface">
+                <svg viewBox="0 0 24 24" aria-hidden focusable="false" className="size-4 fill-none stroke-current" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round">
+                  <path d="m5 12.5 4.5 4.5L19 7.5" />
+                </svg>
+              </span>
+            ),
+          }}
           toastOptions={{
             unstyled: true,
             classNames: {
               toast:
-                "flex w-full items-center gap-3 rounded-chip bg-navy px-5 py-3.5 font-sans text-surface shadow-[0_12px_32px_-12px_rgb(19_35_63/0.6)]",
+                "flex w-full items-center gap-3.5 rounded-card border border-leaf/30 bg-surface px-5 py-4 font-sans text-ink shadow-[0_18px_40px_-16px_rgb(19_35_63/0.4)]",
               title: "text-body font-bold",
-              description: "mt-0.5 text-caption text-surface/80",
+              description: "mt-0.5 text-caption text-muted",
               icon: "flex shrink-0 items-center",
             },
           }}

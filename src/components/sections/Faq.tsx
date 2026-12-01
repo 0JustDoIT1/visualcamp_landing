@@ -47,7 +47,7 @@ export function Faq() {
                 <summary className="flex cursor-pointer list-none items-center gap-4 rounded-control py-5 text-body-lg font-bold text-ink transition-colors duration-150 hover:text-leaf-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf md:gap-5 [&::-webkit-details-marker]:hidden">
                   <span
                     aria-hidden
-                    className="flex size-9 shrink-0 items-center justify-center rounded-full bg-surface text-h3 font-medium text-leaf-text"
+                    className="flex size-9 shrink-0 items-center justify-center rounded-full bg-surface text-h3 font-medium text-leaf-text transition-colors duration-150 group-hover:bg-leaf-soft"
                   >
                     <span className="group-open:hidden">+</span>
                     <span className="hidden group-open:inline">−</span>

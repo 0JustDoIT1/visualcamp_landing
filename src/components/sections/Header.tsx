@@ -50,7 +50,7 @@ export function Header() {
         <a
           href="#hero"
           onClick={closeMenu}
-          className="inline-flex items-center gap-2 rounded-control text-h3 font-bold text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-leaf"
+          className="inline-flex items-center gap-2 rounded-control text-h3 font-bold text-ink transition-opacity duration-150 hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-leaf"
         >
           <Sprout className="size-7" />
           천지문
@@ -83,7 +83,7 @@ export function Header() {
           aria-controls={MENU_ID}
           aria-label={menuOpen ? "메뉴 닫기" : "메뉴 열기"}
           onClick={() => setMenuOpen((open) => !open)}
-          className="relative -mr-2 inline-flex size-11 items-center justify-center rounded-control focus-visible:outline-2 focus-visible:outline-leaf md:hidden"
+          className="relative -mr-2 inline-flex size-11 cursor-pointer items-center justify-center rounded-control transition-colors duration-150 hover:bg-leaf-soft focus-visible:outline-2 focus-visible:outline-leaf md:hidden"
         >
           <span aria-hidden className="flex w-6 flex-col gap-1.5">
             <span

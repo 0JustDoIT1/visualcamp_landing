@@ -108,7 +108,7 @@ export function ApplicationForm({ eventId, period }: ApplicationFormProps) {
         </label>
         {/* 자세히: 폼 높이를 늘리지 않게 말풍선으로 띄운다 (옆 열의 타임라인이 밀려 내려가지 않게) */}
         <details className="relative mt-1.5 ml-8 text-caption text-muted">
-          <summary className="w-fit cursor-pointer rounded-control underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-leaf">
+          <summary className="w-fit cursor-pointer rounded-control underline underline-offset-4 transition-colors duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-leaf">
             자세히
           </summary>
           <dl className="absolute top-full left-0 z-10 mt-2 grid w-72 grid-cols-[5rem_1fr] gap-x-2 gap-y-1 rounded-control border border-border bg-surface p-4 shadow-[0_12px_32px_-12px_rgb(19_35_63/0.35)]">

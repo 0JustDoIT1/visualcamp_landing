@@ -488,3 +488,5 @@ src/
 - 2026-12-01 | 신청 성공 시 폼을 완료 화면으로 바꾸지 않고 토스트(제목 + "앱에서 확인해 보세요" 보조 문구)로 알린 뒤 폼을 비움, 동의 "자세히"는 말풍선 | 사용자: 랜딩 페이지라 폼은 그대로가 낫다. 자세히를 펼치면 폼이 길어져 옆 열 타임라인이 밀림
 - 2026-12-01 | 폴더 정리: `components/form` → `components/application`(lib/applications와 짝), `assets/app` → `assets/app-screens`(app 라우트 폴더와 혼동 방지), `lib/applications/server-errors.ts` → `response.ts`(클라이언트 응답 해석임을 이름으로), `lib/passage-domains.ts`는 How 안으로 | 목적이 이름에 드러나게, 한 곳에서만 쓰는 상수는 쓰는 곳 옆에. 전면 기능별 개편은 범위 대비 이점이 작아 하지 않음
 - 2026-12-01 | `assets/app-screens` → `assets/images`, 폴더 구조는 현재(app / components: sections·application·gaze·ui / lib: 도메인별) 유지 | 사용자 결정. 기능 폴더 안 components·hooks·types 분리는 파일이 1~2개라 깊이만 늘어 하지 않음
+- 2026-12-01 | 호버·커서 정리(버튼 손가락 커서·채운 버튼 살짝 떠오름·글자 링크 글자색, 로고·햄버거·FAQ 아이콘(연두 배경으로 살짝)·자세히 호버), 성공 토스트를 흰 카드 + 초록 체크 + 폭 420px로 | 사용자: 호버 효과 점검, 토스트가 성공처럼 안 보이고 줄바꿈이 거슬림. Tailwind 4는 button 기본 커서가 화살표
+- 2026-12-01 | How STEP 02 칩 "전면 카메라로 시선만 기록" → "전면 카메라로 시선을 기록" | 기능 소개 자리라 무엇을 하는지를 말하고, "만"(개인정보 안심)은 FAQ가 맡음

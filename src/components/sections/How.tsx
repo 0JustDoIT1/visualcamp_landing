@@ -39,7 +39,7 @@ const STEPS: Step[] = [
     title: "멈춘 곳을 찾아요",
     description: "읽는 동안 시선을 따라가며, 멈칫하고 되돌아간 문장을 찾아요.",
     screen: { src: appReading, alt: "천지문 읽기 코칭 화면: 시선 추적 중 표시와 지문" },
-    chips: ["전면 카메라로 시선만 기록"],
+    chips: ["전면 카메라로 시선을 기록"],
     float: (
       <FloatCard label="다시 읽은 문장 (예시)">
         <p className="mt-1.5 leading-6 text-ink">

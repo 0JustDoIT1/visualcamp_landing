@@ -31,9 +31,16 @@ export type ButtonProps = LinkButtonProps | ActionButtonProps;
 
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf";
 
+// Tailwind 4는 <button> 기본 커서가 화살표라 손가락 커서를 직접 준다
 const BASE =
-  "inline-flex items-center justify-center gap-2 font-bold whitespace-nowrap transition-colors duration-150 " +
+  "inline-flex cursor-pointer items-center justify-center gap-2 font-bold whitespace-nowrap " +
+  "transition-[color,background-color,text-decoration-color,translate,box-shadow] duration-150 " +
   `${FOCUS} disabled:cursor-not-allowed disabled:opacity-50`;
+
+/** 채운 버튼 호버: 살짝 떠오르며 그림자 (움직임 줄이기면 떠오르지 않음) */
+const LIFT =
+  "hover:shadow-[0_10px_24px_-12px_rgb(19_35_63/0.45)] motion-safe:hover:-translate-y-0.5 " +
+  "disabled:hover:translate-y-0 disabled:hover:shadow-none";
 
 // 같은 속성의 클래스는 적힌 순서가 아니라 CSS 생성 순서로 이기므로, className으로 덮어쓰지 말고 size로 고른다.
 const SIZES: Record<Size, string> = {
@@ -42,11 +49,11 @@ const SIZES: Record<Size, string> = {
 };
 
 const VARIANTS: Record<Variant, string> = {
-  primary: "rounded-chip bg-primary text-ink hover:bg-primary-strong disabled:hover:bg-primary",
-  dark: "rounded-chip bg-navy text-primary hover:bg-navy-strong disabled:hover:bg-navy",
+  primary: `rounded-chip bg-primary text-ink hover:bg-primary-strong disabled:hover:bg-primary ${LIFT}`,
+  dark: `rounded-chip bg-navy text-primary hover:bg-navy-strong disabled:hover:bg-navy ${LIFT}`,
   link:
     "rounded-control text-body text-ink underline decoration-border decoration-2 underline-offset-8 " +
-    "hover:decoration-leaf",
+    "hover:text-leaf-text hover:decoration-leaf",
 };
 
 /**

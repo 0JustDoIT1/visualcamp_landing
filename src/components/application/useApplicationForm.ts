@@ -75,7 +75,7 @@ export function useApplicationForm(eventId: string) {
         // 랜딩 페이지라 폼을 완료 화면으로 바꾸지 않고, 토스트로 알린 뒤 폼을 비운다.
         // 같은 이메일로 다시 내면 서버가 "이미 신청했어요"로 막는다 (중복 저장 없음).
         toast.success("수능 비문학 다시 읽기에 신청됐어요", {
-          description: "올해 수능 지문과 시선 리포트를 앱에서 확인해 보세요.",
+          description: "지문과 시선 리포트는 앱에서 확인해요.",
         });
         form.reset(DEFAULT_VALUES);
         break;

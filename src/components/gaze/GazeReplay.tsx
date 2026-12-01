@@ -40,11 +40,11 @@ const READ_FULL_WIDTH = LAYOUT.textWidth + READ_PAD * 2;
  * 앱의 "시선 추적 중" 표시를 붙인다. 시선이 낱말을 따라 읽어 나가다 3줄에서 멈칫하고 2줄로 되돌아가 다시 읽는다.
  * 지나간 자리가 칠해지고, 다시 읽은 구절은 가장 진하게 + "눈이 멈춘 곳" 표시 (Hero 제목 "어디서 멈췄을까"에 대한 답).
  * 카드 아래 한 줄이 문제 제기("시간이 모자란 이유는 다시 읽기")를 맡아, 재생이 보여 준 장면을 짚는다 (Problem 섹션을 합침).
- * 화면에 들어오면 한 번(약 4초) 재생하고 완성 상태로 멈춘다. 움직임 줄이기면 완성 상태만.
+ * 화면에 보이는 동안 반복 재생한다(완성 상태로 머문 뒤 칠이 페이드아웃되고 처음부터). 움직임 줄이기면 완성 상태만.
  */
 export function GazeReplay() {
   const cardRef = useRef<HTMLDivElement>(null);
-  const { index, done, reducedMotion } = useGazePlayer(DURATIONS, cardRef);
+  const { index, done, fading, reducedMotion } = useGazePlayer(DURATIONS, cardRef);
 
   const phraseStates = phraseStatesUpTo(FIXATIONS, index);
   const readEnds = lineReadEndsUpTo(FIXATIONS, index);
@@ -92,36 +92,39 @@ export function GazeReplay() {
             지문 출처는 {PASSAGE_SOURCE}.
           </desc>
 
-          {/* 읽은 자리: 시선이 지나간 낱말까지 줄 배경이 차오른다 (폭 대신 scaleX로 늘려 모든 브라우저에서 부드럽게) */}
-          {readEnds.map((end, line) => (
-            <rect
-              key={line}
-              x={READ_LEFT}
-              y={baseline(line) - 28}
-              width={READ_FULL_WIDTH}
-              height="38"
-              rx="9"
-              style={{ transform: `scaleX(${end === null ? 0 : (end + READ_PAD - READ_LEFT) / READ_FULL_WIDTH})` }}
-              className="origin-left fill-highlight transition-transform duration-200 ease-out [transform-box:fill-box] motion-reduce:transition-none"
-            />
-          ))}
-
-          {/* 구절 칠하기 (읽은 자리 위, 글자 뒤) */}
-          {PHRASE_IDS.map((id) => {
-            const { line, text } = PHRASES[id];
-            const [start, end] = wordSpan(line, text);
-            return (
+          {/* 칠(읽은 자리 + 구절): 반복 사이에 함께 페이드아웃 */}
+          <g className={`transition-opacity duration-500 motion-reduce:transition-none ${fading ? "opacity-0" : "opacity-100"}`}>
+            {/* 읽은 자리: 시선이 지나간 낱말까지 줄 배경이 차오른다 (폭 대신 scaleX로 늘려 모든 브라우저에서 부드럽게) */}
+            {readEnds.map((end, line) => (
               <rect
-                key={id}
-                x={start - 8}
+                key={line}
+                x={READ_LEFT}
                 y={baseline(line) - 28}
-                width={end - start + 16}
+                width={READ_FULL_WIDTH}
                 height="38"
                 rx="9"
-                className={`transition-[opacity,fill] duration-300 ease-out motion-reduce:transition-none ${PHRASE_FILL[phraseStates[id]]}`}
+                style={{ transform: `scaleX(${end === null ? 0 : (end + READ_PAD - READ_LEFT) / READ_FULL_WIDTH})` }}
+                className="origin-left fill-highlight transition-transform duration-200 ease-out [transform-box:fill-box] motion-reduce:transition-none"
               />
-            );
-          })}
+            ))}
+
+            {/* 구절 칠하기 (읽은 자리 위, 글자 뒤) */}
+            {PHRASE_IDS.map((id) => {
+              const { line, text } = PHRASES[id];
+              const [start, end] = wordSpan(line, text);
+              return (
+                <rect
+                  key={id}
+                  x={start - 8}
+                  y={baseline(line) - 28}
+                  width={end - start + 16}
+                  height="38"
+                  rx="9"
+                  className={`transition-[opacity,fill] duration-300 ease-out motion-reduce:transition-none ${PHRASE_FILL[phraseStates[id]]}`}
+                />
+              );
+            })}
+          </g>
 
           {/* 지문 */}
           {LINES.map((line, i) => (
@@ -153,12 +156,17 @@ export function GazeReplay() {
           {done && (
             <span
               aria-hidden
+              className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${fading ? "opacity-0" : "opacity-100"}`}
+            >
+            <span
+              aria-hidden
               style={{ left: chipLeft, top: chipTop, ...LABEL_FADE }}
               className="absolute -translate-x-1/2 -translate-y-full rounded-chip bg-leaf-text px-2 py-0.5 text-[11px] font-bold md:px-2.5 md:py-1 whitespace-nowrap text-surface shadow-[0_4px_12px_-4px_rgb(19_35_63/0.35)] motion-safe:animate-gaze-fade md:text-[13px]"
             >
               눈이 멈춘 곳
               {/* 말풍선 꼬리 */}
               <span className="absolute top-full left-1/2 size-2 -translate-x-1/2 -translate-y-1 rotate-45 bg-leaf-text" />
+            </span>
             </span>
           )}
         </div>

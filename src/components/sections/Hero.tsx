@@ -27,7 +27,7 @@ export function Hero() {
       {/* 연두 띠가 Hero 전체를 덮고, 카드까지 띠 안에 둔다. 위아래 여백을 넉넉히 둬 첫 화면을 Hero가 채운다. */}
       <Leaves corner="top-right" />
 
-      <Container className="relative grid items-center gap-12 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] xl:gap-12">
+      <Container className="relative grid items-center gap-12 xl:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] xl:gap-16">
         <div className="md:text-center xl:text-left">
           <Chip tone="outline">시선추적 기반 국어 비문학 학습 앱</Chip>
           <h1 id="hero-title" className="mt-6 text-display text-ink">
@@ -51,8 +51,8 @@ export function Hero() {
           </div>
         </div>
 
-        {/* 카드가 아래로 내려가는 1280px 미만에서는 폭 상한을 둬 지문이 지나치게 커지지 않게 */}
-        <div className="w-full max-w-xl min-w-0 md:mx-auto xl:mx-0 xl:max-w-none">
+        {/* 지문은 배경 역할이라 카드 폭을 줄여 글자가 과하게 커지지 않게 (2열에서도 30rem 상한, 오른쪽 정렬) */}
+        <div className="w-full max-w-lg min-w-0 md:mx-auto xl:mx-0 xl:max-w-[30rem] xl:justify-self-end">
           <GazeReplay />
         </div>
       </Container>

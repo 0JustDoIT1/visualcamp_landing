@@ -61,9 +61,9 @@ export function GazeReplay() {
         className="rounded-[1.5rem] border border-border bg-surface p-5 shadow-[0_20px_48px_-28px_rgb(19_35_63/0.35)] md:p-7"
       >
         {/* 시험지 머리 (적당히만): 가운데 "국어 영역" + 굵은 줄·얇은 줄 */}
-        <div className="relative border-b-[3px] border-ink pb-2 text-center">
+        <div className="border-b-[3px] border-ink pb-2 text-center">
           <p className="text-h3 font-extrabold tracking-[0.3em] text-ink">국어 영역</p>
-          <p className="mt-1 text-[11px] text-muted sm:absolute sm:right-0 sm:bottom-2.5 sm:mt-0 md:text-caption">
+          <p className="mt-1 text-[11px] text-muted md:text-caption">
             2013학년도 6월 모의평가
           </p>
         </div>
@@ -78,7 +78,8 @@ export function GazeReplay() {
           </span>
         </div>
 
-        <div className="relative mt-4">
+        {/* 지문 텍스트 박스 (시험지의 지문 상자처럼 검정 테두리) */}
+        <div className="relative mt-4 border border-ink px-1 py-2 md:px-2">
         <svg
           viewBox={`0 0 ${LAYOUT.viewWidth} ${LAYOUT.viewHeight}`}
           role="img"

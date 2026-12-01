@@ -6,9 +6,9 @@ import { Container } from "@/components/ui/Container";
 import { Sprout } from "@/components/ui/Sprout";
 
 const NAV_LINKS = [
-  { href: "#how", label: "학습 방식" },
+  { href: "#how", label: "이용 방법" },
   { href: "#event", label: "수능 이벤트" },
-  { href: "#faq", label: "FAQ" },
+  { href: "#faq", label: "자주 묻는 질문" },
 ] as const;
 
 const MENU_ID = "mobile-menu";
@@ -16,6 +16,11 @@ const MENU_ID = "mobile-menu";
 const NAV_LINK_CLASS =
   "rounded-control text-body font-medium text-ink transition-colors duration-150 hover:text-leaf-text " +
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-leaf";
+
+/** 데스크톱 메뉴: 구분점 없이 알약 영역으로 눌리는 탭임을 보여 준다 */
+const DESKTOP_NAV_LINK_CLASS =
+  "inline-flex rounded-chip px-4 py-2 text-body font-semibold text-ink transition-colors duration-150 " +
+  "hover:bg-leaf-soft hover:text-leaf-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf";
 
 /**
  * 고정 헤더. 데스크톱은 메뉴 + 신청 CTA, 모바일은 햄버거 메뉴(신청은 하단 고정 CTA가 맡는다).
@@ -53,15 +58,10 @@ export function Header() {
 
         {/* 데스크톱 메뉴 */}
         <nav aria-label="주요 메뉴" className="hidden md:block">
-          <ul className="flex items-center gap-3">
-            {NAV_LINKS.map((link, index) => (
-              <li key={link.href} className="flex items-center gap-3">
-                {index > 0 && (
-                  <span aria-hidden className="text-muted">
-                    ·
-                  </span>
-                )}
-                <a href={link.href} className={NAV_LINK_CLASS}>
+          <ul className="flex items-center gap-1">
+            {NAV_LINKS.map((link) => (
+              <li key={link.href}>
+                <a href={link.href} className={DESKTOP_NAV_LINK_CLASS}>
                   {link.label}
                 </a>
               </li>

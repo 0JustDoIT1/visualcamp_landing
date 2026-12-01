@@ -54,27 +54,30 @@ export function Event() {
   const period = event ? formatApplyPeriod(event) : null;
 
   return (
-    <section id="event" aria-labelledby="event-title" className="relative overflow-hidden pb-section">
+    <section id="event" aria-labelledby="event-title" className="relative overflow-hidden bg-bg py-section">
 
-      <Container className="relative grid gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-14">
-        <div>
-          <p className="inline-flex rounded-chip bg-leaf-soft px-4 py-1.5 text-caption font-semibold text-leaf-text">
-            2027학년도 수능 · 무료 이벤트
-          </p>
-          <h2 id="event-title" className="mt-6 text-display text-ink">
-            수능 비문학,
-            <br />
-            내 눈으로 다시 읽기
-          </h2>
-          <Swoosh className="mt-1 w-56 md:w-72" />
+      {/* 1024px+: 두 열을 같은 높이로 늘려 위·아래 끝을 맞춘다 (왼쪽은 머리 위·타임라인 아래로 벌림) */}
+      <Container className="relative grid gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:items-stretch lg:gap-14">
+        <div className="lg:flex lg:flex-col lg:justify-between">
+          <div>
+            <p className="inline-flex rounded-chip bg-leaf-soft px-4 py-1.5 text-caption font-semibold text-leaf-text">
+              2027학년도 수능 · 무료 이벤트
+            </p>
+            <h2 id="event-title" className="mt-6 text-display text-ink">
+              수능 비문학,
+              <br />
+              내 눈으로 다시 읽기
+            </h2>
+            <Swoosh className="mt-1 w-56 md:w-72" />
 
-          <div className="mt-6 flex flex-wrap gap-3">
-            {period && (
-              <Chip tone="outline">
-                <span className="font-bold">신청 기간</span>
-                <span className="font-normal">{period}</span>
-              </Chip>
-            )}
+            <div className="mt-6 flex flex-wrap gap-3">
+              {period && (
+                <Chip tone="outline">
+                  <span className="font-bold">신청 기간</span>
+                  <span className="font-normal">{period}</span>
+                </Chip>
+              )}
+            </div>
           </div>
 
           <ol className="relative mt-10">
@@ -113,7 +116,7 @@ export function Event() {
         {/* 신청 폼. 헤더·Hero·CTA 띠·모바일 하단 버튼의 신청 CTA가 이 위치(#apply)로 바로 온다. */}
         <div
           id="apply"
-          className="self-start rounded-card border border-border bg-surface p-6 shadow-[0_12px_32px_-20px_rgb(19_35_63/0.35)] md:p-8"
+          className="rounded-card border border-border bg-surface p-6 shadow-[0_12px_32px_-20px_rgb(19_35_63/0.35)] md:p-8"
         >
           <h3 className="border-l-4 border-leaf pl-3 text-h2 text-ink">무료 신청</h3>
           <ApplicationForm eventId={EVENT_ID} period={period} />

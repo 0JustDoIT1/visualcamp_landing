@@ -28,13 +28,13 @@ const FAQS = [
  */
 export function Faq() {
   return (
-    <section id="faq" aria-labelledby="faq-title" className="pb-section">
+    <section id="faq" aria-labelledby="faq-title" className="py-section">
       <Container>
         {/* How(오프화이트 패널)와 번갈아 연두 패널로 묶는다 */}
         <div className="rounded-panel bg-leaf-soft/50 px-4 py-10 md:px-10 md:py-16">
           <SectionHeading
             id="faq-title"
-            eyebrow="FAQ"
+            eyebrow="자주 묻는 질문"
             eyebrowStyle="chip"
             title="시작하기 전에, 궁금한 점을 확인해 보세요."
             align="center"

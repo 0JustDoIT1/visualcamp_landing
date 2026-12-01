@@ -42,7 +42,7 @@
   --text-caption--line-height: 1.5;
 
   /* 간격: 기본 4px 단위(--spacing)는 Tailwind 기본값 그대로, 섹션 사이만 통일 */
-  --spacing-section: clamp(3.5rem, 2.48rem + 4.42vw, 6rem); /* 56 → 96px (위아래 섹션 여백이 겹쳐도 과하지 않게) */
+  --spacing-section: clamp(4rem, 2.6rem + 6vw, 7.5rem); /* 64 → 120px (섹션마다 위아래로 둬 영역 구분을 뚜렷하게) */
 
   /* 모션: Hero "눈이 멈춘 곳" 라벨 등장 (motion-safe에서만 쓴다) */
   --animate-gaze-fade: gaze-fade 0.3s ease-out both;

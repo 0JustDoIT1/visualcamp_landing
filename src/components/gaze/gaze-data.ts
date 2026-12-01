@@ -14,19 +14,19 @@ export const LINES = [
   "분해된다.",
 ] as const;
 
-/** SVG 좌표 (viewBox 520 × 340) */
+/** SVG 좌표 (viewBox 520 × 304) */
 export const LAYOUT = {
   viewWidth: 520,
-  viewHeight: 340,
+  viewHeight: 304,
   textX: 36,
   textWidth: 448,
   fontSize: 23,
 } as const;
 
 /**
- * 줄 기준선 y. 1·2줄 사이만 넓혀(76) "눈이 멈춘 곳" 칩이 1줄 글자를 가리지 않게 하고, 나머지는 58 간격.
+ * 줄 기준선 y. 모두 58 간격. "눈이 멈춘 곳" 칩은 1줄 아래쪽을 살짝 덮어도 된다(지문보다 표시가 중요).
  */
-const BASELINES = [62, 138, 196, 254, 312] as const;
+const BASELINES = [52, 110, 168, 226, 284] as const;
 
 /** 마지막 줄은 짧아 자연 폭으로 두고, 나머지는 textLength로 같은 폭에 맞춘다. */
 export const LAST_LINE = LINES.length - 1;

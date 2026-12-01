@@ -170,7 +170,7 @@ src/
 ```text
 src/
 ├─ app/                            page·layout·메타데이터(아이콘·OG)·API 라우트
-├─ assets/app-screens/             How에 쓰는 실제 앱 캡처
+├─ assets/images/                  How에 쓰는 실제 앱 캡처 (정적 import: 크기·흐린 미리보기 자동, 파일명 해시)
 └─ components/
    ├─ sections/                    페이지 섹션 (Header, Hero, How, Event, Faq, CtaBand, Footer, MobileCta)
    ├─ application/                 신청 폼 화면(ApplicationForm) + 폼 로직 훅(useApplicationForm)
@@ -487,3 +487,4 @@ src/
 - 2026-12-01 | 글꼴을 Pretendard 메인 + 설명 문장만 나눔스퀘어라운드(400 하나)로 조정(Hero 한 줄 설명, 섹션 설명, How 단계 설명, Event 항목, FAQ 답변, CTA 띠 설명) | 사용자: 전체를 둥근 글꼴로 하니 너무 가벼움. 힘이 필요한 곳은 단단하게, 설명만 부드럽게
 - 2026-12-01 | 신청 성공 시 폼을 완료 화면으로 바꾸지 않고 토스트(제목 + "앱에서 확인해 보세요" 보조 문구)로 알린 뒤 폼을 비움, 동의 "자세히"는 말풍선 | 사용자: 랜딩 페이지라 폼은 그대로가 낫다. 자세히를 펼치면 폼이 길어져 옆 열 타임라인이 밀림
 - 2026-12-01 | 폴더 정리: `components/form` → `components/application`(lib/applications와 짝), `assets/app` → `assets/app-screens`(app 라우트 폴더와 혼동 방지), `lib/applications/server-errors.ts` → `response.ts`(클라이언트 응답 해석임을 이름으로), `lib/passage-domains.ts`는 How 안으로 | 목적이 이름에 드러나게, 한 곳에서만 쓰는 상수는 쓰는 곳 옆에. 전면 기능별 개편은 범위 대비 이점이 작아 하지 않음
+- 2026-12-01 | `assets/app-screens` → `assets/images`, 폴더 구조는 현재(app / components: sections·application·gaze·ui / lib: 도메인별) 유지 | 사용자 결정. 기능 폴더 안 components·hooks·types 분리는 파일이 1~2개라 깊이만 늘어 하지 않음

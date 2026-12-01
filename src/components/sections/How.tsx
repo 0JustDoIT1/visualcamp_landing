@@ -1,8 +1,8 @@
 import Image, { type StaticImageData } from "next/image";
 import type { ReactNode } from "react";
-import appHome from "@/assets/app-screens/app-home.webp";
-import appReading from "@/assets/app-screens/app-reading.webp";
-import appWeekly from "@/assets/app-screens/app-weekly.webp";
+import appHome from "@/assets/images/app-home.webp";
+import appReading from "@/assets/images/app-reading.webp";
+import appWeekly from "@/assets/images/app-weekly.webp";
 import { GazeTrail } from "@/components/gaze/GazeTrail";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";

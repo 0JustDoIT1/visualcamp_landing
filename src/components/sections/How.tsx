@@ -74,8 +74,12 @@ const STEPS: Step[] = [
  */
 export function How() {
   return (
-    <section id="how" aria-labelledby="how-title" className="py-section">
-      <Container>
+    <section id="how" aria-labelledby="how-title" className="relative overflow-clip py-section">
+      {/* 흰 바탕 장식(정적): 번진 빛 두 개를 아주 옅게. 넘친 빛은 overflow-clip으로 자른다
+          (overflow-hidden은 섹션을 스크롤 영역으로 만들어 아래 스크롤 연동 등장 효과가 멈춘다) */}
+      <div aria-hidden className="pointer-events-none absolute rounded-full blur-3xl top-24 -left-40 size-[34rem] bg-primary/5" />
+      <div aria-hidden className="pointer-events-none absolute rounded-full blur-3xl -right-40 bottom-32 size-[30rem] bg-sprout/5" />
+      <Container className="relative">
         <SectionHeading
           id="how-title"
           eyebrow="이용 방법"
@@ -108,7 +112,9 @@ export function How() {
 function StepRow({ step, index }: { step: Step; index: number }) {
   const screenFirst = index % 2 === 1;
   // 패널 색을 단계마다 번갈아 (오프화이트 / 연두)
-  const panel = index % 2 === 1 ? "bg-accent-soft/50" : "bg-bg";
+  // 단계마다 방향을 번갈아, 흰색 → 연보라로 은은하게 넘어가는 대각선 그라데이션 (준 듯 만 듯)
+  const panel =
+    index % 2 === 1 ? "bg-linear-to-br from-surface to-accent-soft/35" : "bg-linear-to-bl from-surface to-accent-soft/35";
 
   return (
     <div className={`grid items-center gap-8 rounded-panel px-6 pt-10 max-md:overflow-hidden md:grid-cols-2 md:gap-12 md:px-12 md:py-0 ${panel}`}>

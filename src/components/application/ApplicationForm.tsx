@@ -13,7 +13,7 @@ type ApplicationFormProps = {
 
 // 테두리 없는 연한 칸. 포커스 링을 칸 가장자리에 겹쳐(안쪽 1px) 그리고, 포커스 중에는 흰 바탕으로 바뀐다.
 const FIELD_CONTROL =
-  "h-12 w-full rounded-control border px-4 text-body text-ink transition-colors duration-150 " +
+  "h-11 w-full rounded-control border px-4 text-body text-ink transition-colors duration-150 " +
   "placeholder:text-muted/70 focus-visible:bg-surface focus-visible:outline-2 focus-visible:-outline-offset-1";
 
 /** 오류 칸은 빨강 테두리·연한 빨강 바탕·빨강 포커스 링, 평소에는 테두리 없이 연한 바탕 + 초록 포커스 링 */
@@ -33,7 +33,7 @@ export function ApplicationForm({ eventId, period }: ApplicationFormProps) {
   if (status === "closed") return <ClosedState period={period} />;
 
   return (
-    <form onSubmit={onSubmit} noValidate className="mt-7 flex flex-col gap-1">
+    <form onSubmit={onSubmit} noValidate className="mt-5 flex flex-col gap-0.5">
       {/* 폼 전체 안내 (요청 제한·서버·네트워크 오류). 스크린리더가 바뀔 때 읽는다. */}
       <div aria-live="polite">
         {formError && (
@@ -78,7 +78,7 @@ export function ApplicationForm({ eventId, period }: ApplicationFormProps) {
           {GRADES.map((grade) => (
             <label key={grade} className="cursor-pointer">
               <input type="radio" value={grade} className="peer sr-only" {...register("grade")} />
-              <span className="inline-flex h-10 items-center rounded-chip bg-bg px-4 text-body font-semibold text-ink transition-colors duration-150 hover:bg-accent-soft peer-checked:bg-navy peer-checked:text-surface peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent">
+              <span className="inline-flex h-9 items-center rounded-chip bg-bg px-4 text-body font-semibold text-ink transition-colors duration-150 hover:bg-accent-soft peer-checked:bg-navy peer-checked:text-surface peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent">
                 {GRADE_LABELS[grade]}
               </span>
             </label>
@@ -95,7 +95,7 @@ export function ApplicationForm({ eventId, period }: ApplicationFormProps) {
         </label>
       </div>
 
-      <div className="rounded-control bg-bg px-4 py-3.5">
+      <div className="rounded-control bg-bg px-4 py-3">
         <label className="flex cursor-pointer items-start gap-3 text-body text-ink">
           <input
             type="checkbox"
@@ -125,7 +125,7 @@ export function ApplicationForm({ eventId, period }: ApplicationFormProps) {
         {errors.agreePrivacy?.message}
       </FieldError>
 
-      <div className="mt-3 flex flex-col items-center gap-3">
+      <div className="mt-1 flex flex-col items-center gap-2.5">
         <Button type="submit" disabled={isSubmitting} className="w-full">
           {isSubmitting ? (
             "신청하는 중…"

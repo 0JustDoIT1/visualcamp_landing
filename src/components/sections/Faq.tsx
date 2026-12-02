@@ -28,10 +28,13 @@ const FAQS = [
  */
 export function Faq() {
   return (
-    <section id="faq" aria-labelledby="faq-title" className="py-section">
-      <Container>
+    <section id="faq" aria-labelledby="faq-title" className="relative overflow-clip py-section">
+      {/* 흰 바탕 장식(정적): 패널 뒤로 번진 빛 */}
+      <div aria-hidden className="pointer-events-none absolute rounded-full blur-3xl -top-10 -right-32 size-[28rem] bg-primary/5" />
+      <div aria-hidden className="pointer-events-none absolute rounded-full blur-3xl -bottom-24 -left-32 size-[26rem] bg-sprout/5" />
+      <Container className="relative">
         {/* How(오프화이트 패널)와 번갈아 연두 패널로 묶는다 */}
-        <div className="rounded-panel bg-accent-soft/50 px-4 py-10 md:px-10 md:py-16">
+        <div className="rounded-panel bg-linear-to-br from-accent-soft/40 to-surface px-4 py-10 md:px-10 md:py-16">
           <SectionHeading
             id="faq-title"
             eyebrow="자주 묻는 질문"

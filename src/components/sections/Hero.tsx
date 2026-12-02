@@ -24,7 +24,14 @@ export function Hero() {
       aria-labelledby="hero-title"
       className="relative overflow-hidden bg-accent-soft/70 py-16 md:py-24 xl:py-28"
     >
-      {/* 연두 띠가 Hero 전체를 덮고, 카드까지 띠 안에 둔다. 위아래 여백을 넉넉히 둬 첫 화면을 Hero가 채운다. */}
+      {/* 연보라 띠가 Hero 전체를 덮고, 카드까지 띠 안에 둔다. 위아래 여백을 넉넉히 둬 첫 화면을 Hero가 채운다. */}
+      {/* 배경 장식(정적): 번진 색 빛 두 개로 깊이감, 아주 옅은 공책 줄무늬로 "읽기·공부" 분위기. 위에서 아래로 흐려진다. */}
+      <div aria-hidden className="pointer-events-none absolute -top-32 -left-24 size-[30rem] rounded-full bg-primary/10 blur-3xl" />
+      <div aria-hidden className="pointer-events-none absolute -right-24 -bottom-40 size-[28rem] rounded-full bg-sprout/8 blur-3xl" />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(to_bottom,transparent_0,transparent_39px,var(--color-accent)_39px,var(--color-accent)_40px)] opacity-[0.07] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]"
+      />
       <Leaves corner="top-right" />
 
       <Container className="relative grid items-center gap-12 xl:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] xl:gap-16">

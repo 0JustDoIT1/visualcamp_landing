@@ -31,6 +31,9 @@ const PHRASE_FILL: Record<PhraseState, string> = {
 /** 라벨 등장: 재생이 끝나고 0.4초 쉬었다가 0.7초 동안 (gaze-fade의 지연·길이만 바꾼다) */
 const LABEL_FADE = { animationDelay: "0.4s", animationDuration: "0.7s" } as const;
 
+/** "다시 읽은 곳" 칩이 가리키는 낱말 (다시 읽은 구절 "파장의 가시광선이" 안) */
+const CHIP_ANCHOR = "가시";
+
 const READ_PAD = 8;
 const READ_LEFT = LAYOUT.textX - READ_PAD;
 const READ_FULL_WIDTH = LAYOUT.textWidth + READ_PAD * 2;
@@ -39,7 +42,7 @@ const READ_FULL_WIDTH = LAYOUT.textWidth + READ_PAD * 2;
  * Hero 지문 카드: 시험지 느낌(가운데 "국어 영역" + 굵은·얇은 줄, 굵은 지시문, 명조 지문)만 가볍게 빌리고,
  * 앱의 "시선 추적 중" 표시를 붙인다. 시선이 낱말을 따라 읽어 나가다 3줄에서 멈칫하고 2줄로 되돌아가 다시 읽는다.
  * 지나간 자리가 칠해지고, 다시 읽은 구절은 가장 진하게 + "다시 읽은 곳" 표시 (Hero 제목 "어디서 멈췄을까"에 대한 답).
- * 카드 아래 한 줄이 문제 제기("시간이 모자란 이유는 다시 읽기")를 맡아, 재생이 보여 준 장면을 짚는다 (Problem 섹션을 합침).
+ * 문제 제기("비문학 시간이 모자란 이유, 다시 읽는 데 있어요")는 Hero 제목 아래 설명이 맡고, 이 카드는 그 장면을 재생으로 보여 준다.
  * 화면에 들어올 때마다 한 번(약 4초) 재생하고 완성 상태로 멈춘다(반복 없음). 움직임 줄이기면 완성 상태만.
  */
 export function GazeReplay() {
@@ -49,10 +52,10 @@ export function GazeReplay() {
   const phraseStates = phraseStatesUpTo(FIXATIONS, index);
   const readEnds = lineReadEndsUpTo(FIXATIONS, index);
   const current = index >= 0 && !done ? fixationPoint(FIXATIONS[index]) : null;
-  // "다시 읽은 곳" 칩 위치: 다시 읽은 구절 끝에서 살짝 오른쪽 위. 칩 왼쪽 끝의 꼬리가 구절 끝을 가리킨다
+  // "다시 읽은 곳" 칩 위치: 다시 읽은 구절 안 "가시" 위 가운데. 칩 아래 가운데 꼬리가 그 낱말을 가리킨다
   // (SVG 좌표를 % 로 바꿔, 글자 크기는 화면 폭과 무관하게 유지)
-  const [, rereadEnd] = wordSpan(PHRASES.reread.line, PHRASES.reread.text);
-  const chipLeft = `${((rereadEnd - 6) / LAYOUT.viewWidth) * 100}%`;
+  const [anchorStart, anchorEnd] = wordSpan(PHRASES.reread.line, CHIP_ANCHOR);
+  const chipLeft = `${((anchorStart + anchorEnd) / 2 / LAYOUT.viewWidth) * 100}%`;
   const chipTop = `${((baseline(PHRASES.reread.line) - 30) / LAYOUT.viewHeight) * 100}%`;
 
   return (
@@ -163,36 +166,17 @@ export function GazeReplay() {
             <span
               aria-hidden
               style={{ left: chipLeft, top: chipTop, ...LABEL_FADE }}
-              className="absolute -translate-y-full rounded-chip bg-accent-text px-2 py-0.5 text-[11px] font-bold md:px-2.5 md:py-1 whitespace-nowrap text-surface shadow-[0_4px_12px_-4px_rgb(19_35_63/0.35)] motion-safe:animate-gaze-fade md:text-[13px]"
+              className="absolute -translate-x-1/2 -translate-y-full rounded-chip bg-accent-text px-2 py-0.5 text-[11px] font-bold md:px-2.5 md:py-1 whitespace-nowrap text-surface shadow-[0_4px_12px_-4px_rgb(19_35_63/0.35)] motion-safe:animate-gaze-fade md:text-[13px]"
             >
               다시 읽은 곳
-              {/* 말풍선 꼬리 */}
-              <span className="absolute top-full left-2.5 size-2 -translate-y-1 rotate-45 bg-accent-text" />
+              {/* 말풍선 꼬리: 테두리로 만든 아래 방향 삼각형 (돌린 네모는 둥근 모서리·그림자와 어긋나 보인다) */}
+              <span className="absolute top-full left-1/2 h-0 w-0 -translate-x-1/2 border-x-[5px] border-t-[6px] border-x-transparent border-t-accent-text" />
             </span>
             </span>
           )}
         </div>
 
       </div>
-
-      {/* 카드 밖 한 줄: 재생이 보여 준 장면을 짚는다 */}
-      <p className="mt-5 flex items-center justify-center gap-3 text-body font-bold text-ink xl:justify-start">
-        <EyeIcon />
-        <span>
-          비문학 시간이 모자란 이유,
-          <br className="sm:hidden" /> 다시 읽는 데 있어요.
-        </span>
-      </p>
     </div>
-  );
-}
-
-function EyeIcon() {
-  return (
-    <svg viewBox="0 0 28 18" aria-hidden focusable="false" className="h-5 w-7">
-      <path d="M1 9C5 2.5 9.5 1 14 1s9 1.5 13 8c-4 6.5-8.5 8-13 8S5 15.5 1 9Z" className="fill-accent" />
-      <circle cx="14" cy="9" r="4.5" className="fill-surface" />
-      <circle cx="14" cy="9" r="2.4" className="fill-accent" />
-    </svg>
   );
 }

@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { ApplicationForm } from "@/components/application/ApplicationForm";
 import { Chip } from "@/components/ui/Chip";
 import { Container } from "@/components/ui/Container";
+import { RuledLines } from "@/components/ui/RuledLines";
 import { Sprout, Swoosh } from "@/components/ui/Sprout";
 import { findEvent } from "@/lib/events/events";
 import { formatApplyPeriod, formatDotDate, formatMonthDay, lastOpenDay } from "@/lib/events/format";
@@ -59,7 +60,8 @@ export function Event() {
 
   return (
     <section id="event" aria-labelledby="event-title" className="relative overflow-hidden bg-bg py-section">
-      {/* 장식(정적): 신청 폼 뒤 번진 빛으로 시선이 폼으로 모이게 */}
+      {/* 장식(정적): Hero와 같은 공책 줄무늬(색이 있는 띠의 공통 장식) + 신청 폼 뒤 번진 빛으로 시선이 폼으로 모이게 */}
+      <RuledLines />
       <div aria-hidden className="pointer-events-none absolute rounded-full blur-3xl top-1/4 -right-24 size-[32rem] bg-primary/8" />
 
       {/* 1024px+: 두 열을 같은 높이로 늘려 위·아래 끝을 맞춘다 (왼쪽은 머리 위·타임라인 아래로 벌림) */}

@@ -4,10 +4,8 @@ import appHome from "@/assets/images/app-home.webp";
 import appReading from "@/assets/images/app-reading.webp";
 import appWeekly from "@/assets/images/app-weekly.webp";
 import { GazeTrail } from "@/components/gaze/GazeTrail";
-import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { PLAY_STORE_URL } from "@/lib/links";
 
 /** 천지문 기출 지문이 다루는 비문학 5개 분야 (STEP 01 칩). 지문 구성을 보여 주는 값이며, 분야별 분석 기능을 뜻하지 않는다. */
 const PASSAGE_DOMAINS = ["인문", "사회", "과학", "기술", "예술"] as const;
@@ -66,7 +64,7 @@ const STEPS: Step[] = [
 ];
 
 /**
- * 작동 방식. Hero 카드가 짚은 문제("비문학 시간이 모자란 이유, 다시 읽는 데 있어요")에 대한 해결("읽고, 찾고, 다시 연습해요")을
+ * 작동 방식. Hero가 짚은 문제("비문학 시간이 모자란 이유, 다시 읽는 데 있어요")에 대한 해결("읽고, 찾고, 다시 연습해요")을
  * 실제 앱 화면으로 보여 준다: 읽고 → 멈춘 곳을 찾고 → 약한 유형부터 연습한다.
  * 단계마다 연한 패널 위에 폰 화면이 패널 위아래로 살짝 걸치고, 글과 화면이 좌우로 번갈아 놓인다 (모바일은 글 → 화면).
  * 폰 옆에는 캡처 속 정보를 크게 보여 주는 작은 카드가 떠 있고, 글·폰·카드는 스크롤에 따라 떠오르며 나타난다(globals.css .reveal-*).
@@ -98,11 +96,6 @@ export function How() {
           ))}
         </ol>
 
-        <div className="mt-14 flex justify-center">
-          <Button href={PLAY_STORE_URL} variant="link" target="_blank" rel="noopener noreferrer">
-            나의 읽기 흐름, 천지문에서 보기 <span aria-hidden>↗</span>
-          </Button>
-        </div>
       </Container>
     </section>
   );

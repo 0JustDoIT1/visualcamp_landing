@@ -125,18 +125,15 @@ export function ApplicationForm({ eventId, period }: ApplicationFormProps) {
         {errors.agreePrivacy?.message}
       </FieldError>
 
-      <div className="mt-1 flex flex-col items-center gap-2.5">
-        <Button type="submit" disabled={isSubmitting} className="w-full">
-          {isSubmitting ? (
-            "신청하는 중…"
-          ) : (
-            <>
-              무료로 신청하기 <span aria-hidden>→</span>
-            </>
-          )}
-        </Button>
-        <p className="text-caption text-muted">휴대폰 번호 없이 신청할 수 있어요</p>
-      </div>
+      <Button type="submit" disabled={isSubmitting} className="mt-1 w-full">
+        {isSubmitting ? (
+          "신청하는 중…"
+        ) : (
+          <>
+            무료로 신청하기 <span aria-hidden>→</span>
+          </>
+        )}
+      </Button>
     </form>
   );
 }

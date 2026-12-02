@@ -38,9 +38,9 @@ const STEPS: Step[] = [
   {
     label: "STEP 2 · 이어서 14일",
     aside: (
-      <Chip tone="outline">
+      <span className="rounded-chip border border-accent px-3 py-1 text-caption font-semibold text-accent-text">
         {formatDotDate(CHALLENGE_START)} — {formatDotDate(CHALLENGE_END)}
-      </Chip>
+      </span>
     ),
     icon: <CalendarIcon />,
     items: ["틀린 문항을 3·7·14일 간격으로 다시 풀어요", "완주하면 프리미엄 1개월"],
@@ -60,9 +60,10 @@ export function Event() {
 
   return (
     <section id="event" aria-labelledby="event-title" className="relative overflow-hidden bg-bg py-section">
-      {/* 장식(정적): Hero와 같은 공책 줄무늬(색이 있는 띠의 공통 장식) + 신청 폼 뒤 번진 빛으로 시선이 폼으로 모이게 */}
+      {/* 장식(정적): Hero와 같은 공책 줄무늬(색이 있는 띠의 공통 장식) + 신청 폼 뒤 번진 빛으로 시선이 폼으로 모이게.
+          빛은 폼이 옆에 있는 1024px+만 (모바일은 폼이 아래라 빛이 타임라인에 깔려 연보라 배지가 묻힌다) */}
       <RuledLines />
-      <div aria-hidden className="pointer-events-none absolute rounded-full blur-3xl top-1/4 -right-24 size-[32rem] bg-primary/8" />
+      <div aria-hidden className="pointer-events-none absolute top-1/4 -right-24 hidden size-[32rem] rounded-full bg-primary/8 blur-3xl lg:block" />
 
       {/* 1024px+: 두 열을 같은 높이로 늘려 위·아래 끝을 맞춘다 (왼쪽은 머리 위·타임라인 아래로 벌림) */}
       <Container className="relative grid gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:items-stretch lg:gap-14">
@@ -78,7 +79,7 @@ export function Event() {
             </h2>
             <Swoosh className="mt-1 w-56 md:w-72" />
 
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="mt-5 flex flex-wrap gap-3">
               {period && (
                 <Chip tone="outline">
                   <span className="font-bold">신청 기간</span>
@@ -88,11 +89,11 @@ export function Event() {
             </div>
           </div>
 
-          <ol className="relative mt-8">
+          <ol className="relative mt-5">
             {/* 세로 타임라인 선 */}
             <span aria-hidden className="absolute top-14 bottom-6 left-7 w-0.5 bg-accent/40" />
             {STEPS.map((step) => (
-              <li key={step.label} className="relative flex gap-5 pb-8 last:pb-0">
+              <li key={step.label} className="relative flex gap-5 pb-7 last:pb-0">
                 <span
                   aria-hidden
                   className="relative z-10 flex size-14 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent-text"
@@ -115,8 +116,8 @@ export function Event() {
                 </div>
               </li>
             ))}
-            <li aria-hidden className="relative -mt-2 flex w-14 justify-center">
-              <Sprout className="size-8" />
+            <li aria-hidden className="relative -mt-4 flex w-14 justify-center">
+              <Sprout className="size-7" />
             </li>
           </ol>
         </div>

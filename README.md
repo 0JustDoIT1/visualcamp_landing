@@ -1,7 +1,8 @@
 # 🌱 천지문 — 2027학년도 수능 비문학, 내 눈으로 다시 읽기
 
+<!-- picture로 감싸 GitHub이 이미지에 원본 링크를 자동으로 걸지 않게 한다 -->
 <p align="center">
-  <img src="src/app/opengraph-image.png" alt="천지문 2027학년도 수능 비문학, 내 눈으로 다시 읽기 이벤트 미리보기" width="720" />
+  <picture><img src="src/app/opengraph-image.png" alt="천지문 2027학년도 수능 비문학, 내 눈으로 다시 읽기 이벤트 미리보기" width="720" /></picture>
 </p>
 
 <p align="center">
@@ -184,7 +185,6 @@ route.ts → container.ts → handler.ts → service.ts → repository.ts
 ### 제약사항
 
 - **저장은 서버 메모리**입니다. 서버가 재시작되거나 Vercel에서 다른 인스턴스가 요청을 받으면 신청 기록과 요청 제한 기록이 이어지지 않습니다. 운영에서는 `ApplicationRepository` 구현을 DB(또는 KV)로, 요청 제한을 공유 저장소로 바꾸면 됩니다.
-- 요청 제한은 **접속한 사람의 IP 주소(인터넷 주소)마다** 1분에 5번까지 셉니다. Vercel처럼 앞단 서버(프록시)를 거쳐 들어오면 실제 접속 주소는 요청 머리글 `x-forwarded-for`에 담겨 오므로 그 값을 먼저 읽습니다.
 
 ---
 

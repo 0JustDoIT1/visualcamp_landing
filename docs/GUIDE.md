@@ -410,7 +410,7 @@ src/
 - [x] **F0-4. 디자인 다듬기 [Claude]** — headless Chrome으로 데스크톱(1440)·모바일(390, iframe) 화면을 직접 찍어 대조: 한글 낱말 단위 줄바꿈(`word-break: keep-all`), 섹션 여백 56→96px·Hero 다음 섹션은 아래 여백만(섹션 사이 96px), 지문 글자 23px(Problem 22px)·줄별 폭으로 자간 정상화, Hero 카드 머리 줄바꿈, "눈이 멈춘 곳"을 HTML 칩(진한 초록, 글자 크기 고정)으로·1·2줄 사이 간격 확보
 - [ ] **F1. 반응형·접근성 점검 [Claude + 직접]** — 375·768·1280px, 실제 휴대폰(프로덕션 URL), 키보드 탐색 순서, focus 표시, 대비, reduced-motion. 발견한 문제는 목록으로 받고 하나씩 수정. Claude 몫 완료(axe 자동 검사 도입, 포커스 가림·버튼 줄바꿈·본문 바로가기·체크박스 링 수정), **실제 휴대폰 확인은 직접**
 - [x] **F2. 메타데이터 [Claude]** — title, description, Open Graph, favicon. `app/` 파일 규칙: `icon.svg`(헤더 새싹)·`favicon.ico`(16·32·48)·`apple-icon.png`(마스코트 180)·`opengraph-image.png`(1200×630, HTML 템플릿을 Chrome으로 렌더링) + `.alt.txt`. `metadataBase`는 `VERCEL_PROJECT_PRODUCTION_URL`(없으면 localhost), 테마 색 bg
-- [ ] **F3. README [Claude]** — 아래 목차로 초안 → 직접 다듬기
+- [x] **F3. README [Claude]** — 아래 목차로 초안 → 직접 다듬기. 초안 후 사용자 피드백 반영(이벤트 의도 두 가지, 개인 경험 기반 메시지, 결정 표 정리, 제약사항, 14일 과정)
   1. 프로젝트 소개, 배포 URL
   2. 의도: 타깃(왜 예비 고3이고 왜 지금인가), 톤, 주요 결정과 이유 (하나의 이벤트에 두 단계, 시선 경로 비주얼, 개인정보 최소 수집, DB 미사용)
   3. API 설계: 엔드포인트, 오류 형식, 처리 순서, 인메모리 제약 한 줄

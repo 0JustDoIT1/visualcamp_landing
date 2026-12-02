@@ -38,7 +38,7 @@ const READ_FULL_WIDTH = LAYOUT.textWidth + READ_PAD * 2;
 /**
  * Hero 지문 카드: 시험지 느낌(가운데 "국어 영역" + 굵은·얇은 줄, 굵은 지시문, 명조 지문)만 가볍게 빌리고,
  * 앱의 "시선 추적 중" 표시를 붙인다. 시선이 낱말을 따라 읽어 나가다 3줄에서 멈칫하고 2줄로 되돌아가 다시 읽는다.
- * 지나간 자리가 칠해지고, 다시 읽은 구절은 가장 진하게 + "눈이 멈춘 곳" 표시 (Hero 제목 "어디서 멈췄을까"에 대한 답).
+ * 지나간 자리가 칠해지고, 다시 읽은 구절은 가장 진하게 + "다시 읽은 곳" 표시 (Hero 제목 "어디서 멈췄을까"에 대한 답).
  * 카드 아래 한 줄이 문제 제기("시간이 모자란 이유는 다시 읽기")를 맡아, 재생이 보여 준 장면을 짚는다 (Problem 섹션을 합침).
  * 화면에 들어올 때마다 한 번(약 4초) 재생하고 완성 상태로 멈춘다(반복 없음). 움직임 줄이기면 완성 상태만.
  */
@@ -49,9 +49,10 @@ export function GazeReplay() {
   const phraseStates = phraseStatesUpTo(FIXATIONS, index);
   const readEnds = lineReadEndsUpTo(FIXATIONS, index);
   const current = index >= 0 && !done ? fixationPoint(FIXATIONS[index]) : null;
-  // "눈이 멈춘 곳" 칩 위치: 다시 읽은 구절 끝 위 (SVG 좌표를 % 로 바꿔, 글자 크기는 화면 폭과 무관하게 유지)
+  // "다시 읽은 곳" 칩 위치: 다시 읽은 구절 끝에서 살짝 오른쪽 위. 칩 왼쪽 끝의 꼬리가 구절 끝을 가리킨다
+  // (SVG 좌표를 % 로 바꿔, 글자 크기는 화면 폭과 무관하게 유지)
   const [, rereadEnd] = wordSpan(PHRASES.reread.line, PHRASES.reread.text);
-  const chipLeft = `${(rereadEnd / LAYOUT.viewWidth) * 100}%`;
+  const chipLeft = `${((rereadEnd - 6) / LAYOUT.viewWidth) * 100}%`;
   const chipTop = `${((baseline(PHRASES.reread.line) - 30) / LAYOUT.viewHeight) * 100}%`;
 
   return (
@@ -89,7 +90,7 @@ export function GazeReplay() {
           <title id="gaze-title">지문을 읽는 시선 흐름 (예시)</title>
           <desc id="gaze-desc">
             수능 비문학 지문을 읽던 시선이 셋째 줄 &lsquo;프리즘을 통과시키면&rsquo;에서 둘째 줄 &lsquo;파장의
-            가시광선이&rsquo;로 되돌아가 다시 읽는 모습. 읽은 자리가 칠해지고, 다시 읽은 구절이 &lsquo;눈이 멈춘 곳&rsquo;으로 진하게 표시된다.
+            가시광선이&rsquo;로 되돌아가 다시 읽는 모습. 읽은 자리가 칠해지고, 다시 읽은 구절이 &lsquo;다시 읽은 곳&rsquo;으로 진하게 표시된다.
             지문 출처는 {PASSAGE_SOURCE}.
           </desc>
 
@@ -153,7 +154,7 @@ export function GazeReplay() {
 
         </svg>
 
-          {/* "눈이 멈춘 곳": 다시 읽기가 끝나고 잠시 뒤 천천히 떠오른다 (그림 설명에 같은 내용이 있어 숨김) */}
+          {/* "다시 읽은 곳": 다시 읽기가 끝나고 잠시 뒤 천천히 떠오른다 (그림 설명에 같은 내용이 있어 숨김) */}
           {done && (
             <span
               aria-hidden
@@ -162,11 +163,11 @@ export function GazeReplay() {
             <span
               aria-hidden
               style={{ left: chipLeft, top: chipTop, ...LABEL_FADE }}
-              className="absolute -translate-x-1/2 -translate-y-full rounded-chip bg-accent-text px-2 py-0.5 text-[11px] font-bold md:px-2.5 md:py-1 whitespace-nowrap text-surface shadow-[0_4px_12px_-4px_rgb(19_35_63/0.35)] motion-safe:animate-gaze-fade md:text-[13px]"
+              className="absolute -translate-y-full rounded-chip bg-accent-text px-2 py-0.5 text-[11px] font-bold md:px-2.5 md:py-1 whitespace-nowrap text-surface shadow-[0_4px_12px_-4px_rgb(19_35_63/0.35)] motion-safe:animate-gaze-fade md:text-[13px]"
             >
-              눈이 멈춘 곳
+              다시 읽은 곳
               {/* 말풍선 꼬리 */}
-              <span className="absolute top-full left-1/2 size-2 -translate-x-1/2 -translate-y-1 rotate-45 bg-accent-text" />
+              <span className="absolute top-full left-2.5 size-2 -translate-y-1 rotate-45 bg-accent-text" />
             </span>
             </span>
           )}
